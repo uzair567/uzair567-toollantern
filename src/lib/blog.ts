@@ -681,6 +681,46 @@ ${table(['Price per kWh', 'Per month', 'Per year'], [['$0.12', '$1.64', '$19.71'
       { q: 'Is it cheaper to leave a TV on standby or turn it off at the wall?', a: 'Turning it off at the wall saves only the standby power, usually under 0.5 W — less than $1 a year. It is fine to do, but the bigger savings come from the picture mode and switching the TV off when nobody is watching.' },
     ],
   },
+  {
+    slug: 'how-much-does-it-cost-to-run-a-ceiling-fan',
+    title: 'How Much Does It Cost to Run a Ceiling Fan?',
+    metaDescription: 'How much does it cost to run a ceiling fan per hour, day and year? Watts by fan type and speed, BLDC vs AC motors, light kits and fan vs AC.',
+    focusKeyword: 'cost to run a ceiling fan',
+    h1: 'How much does it cost to run a ceiling fan?',
+    published: '2026-11-29', updated: '2026-11-29',
+    tools: ['electricity-cost-calculator/ceiling-fan', 'electricity-cost-calculator/ac', 'electricity-cost-calculator'],
+    summary: 'A typical 60 W ceiling fan costs about 1¢ an hour at $0.17/kWh. Running it 10 hours a day uses 0.6 kWh — about 10¢ a day, $3.06 a month and $37 a year if it runs every day. An energy-saving BLDC fan at 30 W costs half that.',
+    body: [
+      { h2: 'The formula for ceiling fan running cost', html: `<p>A ceiling fan’s motor runs at a steady power for as long as it is switched on, so — unlike a fridge or an air conditioner — there is no compressor cycling on and off to allow for. You only need three numbers: the fan’s watts at the speed you use, the hours a day it runs, and your price per kilowatt-hour (kWh).</p>
+<p class="formula">Cost per day = watts × hours ÷ 1,000 × price per kWh</p>
+<p><strong>Example:</strong> a 60 W fan running 10 hours a day uses 60 × 10 = 600 Wh, which is 0.6 kWh. At $0.17/kWh that is 0.6 × 0.17 = <strong>10.2¢ a day</strong>. Over a 30-day month it is 18 kWh, or <strong>$3.06</strong>, and if it ran every day of the year it would use 219 kWh, or <strong>about $37</strong>.</p>
+<p>Per hour, the same fan uses 0.06 kWh, which is about 1¢. The ${L('electricity-cost-calculator/ceiling-fan', 'ceiling fan electricity cost calculator')} does the same sum and lets you multiply by the number of fans in the house.</p>` },
+      { h2: 'How many watts does a ceiling fan use?', html: `<p>The wattage is printed on the motor housing label or in the manual, and many fan boxes list it for each speed. Typical figures on high speed:</p>
+${table(['Fan type', 'Typical watts', 'kWh per year', 'Per month', 'Per year'], [['Small table fan', '25', '91', '$1.28', '$15.51'], ['BLDC (DC motor) ceiling fan', '30', '110', '$1.53', '$18.62'], ['Pedestal fan', '45', '164', '$2.30', '$27.92'], ['Standard 52 in ceiling fan (AC motor)', '60', '219', '$3.06', '$37.23'], ['Older or large AC-motor ceiling fan', '75', '274', '$3.83', '$46.54']])}
+<p>All at 10 hours a day, every day, and $0.17/kWh. Most people only run fans for part of the year: the same 60 W fan used 10 hours a day for a five-month summer (150 days) uses 90 kWh, or <strong>about $15</strong> for the season.</p>
+<p>Blade size matters less than motor type. A large fan turning slowly often moves more air for the same power than a small fan spinning fast, which is why ENERGY STAR rates ceiling fans by airflow per watt rather than by watts alone.</p>` },
+      { h2: 'Fan speed changes the cost', html: `<p>A fan on low uses far less than its rated top-speed wattage — often a quarter to a half. These are typical readings for a standard 52 inch AC-motor fan, run 8 hours a day:</p>
+${table(['Speed', 'Typical watts', 'Per month', 'Per year'], [['Low', '15', '$0.61', '$7.45'], ['Medium', '35', '$1.43', '$17.37'], ['High', '65', '$2.65', '$32.27']])}
+<p>At $0.17/kWh. If you leave the fan on low overnight and only use high on hot afternoons, your real cost will be well under the figure on the box. A plug-in energy meter works for pedestal and table fans; for a hard-wired ceiling fan, use the per-speed figures in the manual.</p>` },
+      { h2: 'BLDC fans vs older AC-motor fans', html: `<p>Brushless DC (BLDC) fans use a more efficient motor and electronic speed control. They usually draw 25–35 W on high for airflow similar to a 60–75 W AC-motor fan, and even less on the lower speeds.</p>
+<p>Swapping a 60 W fan for a 30 W BLDC fan saves 30 W. At 10 hours a day all year that is 30 × 10 × 365 ÷ 1,000 = 109.5 kWh, or <strong>about $18.60 a year per fan</strong> at $0.17/kWh. For a fan used only in summer the saving is closer to $8. That makes BLDC worth choosing when you are buying a fan anyway, or in a hot climate where fans run most of the year, but replacing a working fan purely to save power can take many years to pay back.</p>` },
+      { h2: 'Don’t forget the light kit', html: `<p>Many ceiling fans have built-in lights, and with old bulbs the light can cost far more than the fan. A light kit with three 60 W incandescent bulbs uses 180 W. On for 4 hours a day, that is 0.72 kWh a day — <strong>about $44.68 a year</strong> at $0.17/kWh, more than the fan motor itself.</p>
+<p>Replacing those bulbs with three 9 W LEDs cuts the light to 27 W and <strong>about $6.70 a year</strong>, a saving of roughly $38 for the price of three bulbs. It is the easiest ceiling fan saving there is. Check the fitting’s maximum wattage and whether it needs dimmable bulbs before you buy.</p>` },
+      { h2: 'Ceiling fan vs air conditioner', html: `<p>A fan does not lower the room’s temperature. It moves air across your skin so sweat evaporates faster, which makes you feel cooler. That is why it only helps while someone is in the room — a fan left spinning in an empty room is just using power.</p>
+<p>Compared with an AC the difference is large. A 1,200 W window AC running 8 hours a day with the compressor on 70% of the time uses 6.72 kWh a day, about <strong>$34 a month</strong> at $0.17/kWh. Four 60 W ceiling fans running the same 8 hours cost about <strong>$9.80 a month</strong> between them.</p>
+<p>The best saving usually comes from using both. The US Department of Energy says a ceiling fan lets you raise the thermostat about 4 °F with no loss of comfort, so the AC runs less while the fan costs only a cent or so an hour. Our guide to ${L('blog/how-much-does-it-cost-to-run-an-air-conditioner', 'what an air conditioner costs to run')} shows how raising the thermostat cuts the AC’s cost, and you can compare your own AC with the ${L('electricity-cost-calculator/ac', 'AC electricity cost calculator')}.</p>` },
+      { h2: 'How your electricity rate changes the answer', html: `<p>For a 60 W fan running 10 hours a day:</p>
+${table(['Price per kWh', 'Per month', 'Per year (every day)'], [['$0.12', '$2.16', '$26.28'], ['$0.17', '$3.06', '$37.23'], ['$0.25', '$4.50', '$54.75'], ['$0.35', '$6.30', '$76.65']])}
+<p>Find your rate by dividing the energy charge on your bill by the kWh used. And longer hours scale the cost in a straight line: the same fan costs $14.89 a year at 4 hours a day, $29.78 at 8 hours and $89.35 if it never switches off.</p>` },
+      { h2: 'Ways to make a fan cost less', html: `<ul><li><strong>Switch it off when you leave the room</strong> — it cools people, not rooms.</li><li><strong>Use a lower speed</strong> overnight; it can use half the power or less.</li><li><strong>Change light-kit bulbs to LED.</strong></li><li><strong>Run it in reverse (clockwise, on low) in winter</strong> to push warm air down from the ceiling, so the heating can be set a little lower. If you heat with a portable heater, our ${L('blog/how-much-does-it-cost-to-run-a-space-heater', 'space heater running cost guide')} shows what each hour costs.</li><li><strong>Keep the blades clean and balanced</strong> so the motor isn’t working against drag and wobble.</li></ul>
+<p>Check anything else in the house with the ${L('electricity-cost-calculator', 'electricity cost calculator')}.</p>` },
+    ],
+    faqs: [
+      { q: 'How much does it cost to run a ceiling fan all night?', a: 'A 60 W fan on high for 8 hours uses 0.48 kWh, about 8¢ at $0.17/kWh. On low speed at around 15 W, the same night costs about 2¢.' },
+      { q: 'Is it cheaper to run a ceiling fan or an AC?', a: 'A ceiling fan, by a wide margin. A fan costs about 1¢ an hour, while a 1,200 W window AC with its compressor on 70% of the time averages about 14¢ an hour at $0.17/kWh. Using a fan lets you set the AC a few degrees higher.' },
+      { q: 'Does a ceiling fan use a lot of electricity?', a: 'No. Most ceiling fans use 30–75 W on high, similar to one or two light bulbs. Even running 10 hours every day, a 60 W fan costs about $37 a year. A light kit with old incandescent bulbs can cost more than the fan itself.' },
+    ],
+  },
 ];
 
 export const postBySlug = new Map(posts.map((p) => [p.slug, p]));

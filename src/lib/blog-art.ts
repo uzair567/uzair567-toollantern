@@ -379,6 +379,33 @@ function tv() {
     `<path d="M1040 150 L1000 240 L1035 240 L1015 330 L1090 210 L1052 210 L1075 150 Z" fill="${AMBER}" ${S}/>`);
 }
 
+function ceilingFan() {
+  const blade = (rot: number) =>
+    `<g transform="rotate(${rot} 600 250)"><path d="M620 238 L640 232 Q840 205 900 236 Q905 258 880 268 Q760 290 640 270 L620 262 Z" fill="#c9a27a" ${S} vector-effect="non-scaling-stroke"/><path d="M660 250 Q760 244 860 246" fill="none" stroke="${INK}" stroke-width="3" opacity=".25"/></g>`;
+  return wrap('#d8f1ef',
+    // ceiling
+    `<rect x="0" y="0" width="1200" height="60" fill="#fff" opacity=".7"/><path d="M0 60 L1200 60" stroke="${INK}" stroke-width="6"/>` +
+    // downrod and canopy
+    `<path d="M560 60 L640 60 L625 90 L575 90 Z" fill="#fff" ${S}/><rect x="591" y="88" width="18" height="120" fill="#fff" ${S}/>` +
+    // blades (foreshortened ellipse layout)
+    `<g transform="translate(600 250) scale(1 0.32) translate(-600 -250)">` + blade(20) + blade(110) + blade(200) + blade(290) + `</g>` +
+    // motor housing
+    `<ellipse cx="600" cy="250" rx="95" ry="42" fill="#fff" ${S}/><rect x="520" y="225" width="160" height="30" fill="#fff"/><path d="M505 250 L505 232 Q600 196 695 232 L695 250" fill="#fff" ${S}/>` +
+    // light kit
+    `<path d="M560 290 L640 290 L620 330 L580 330 Z" fill="#fff" ${S}/><circle cx="600" cy="352" r="30" fill="#fff4c2" ${S}/>` +
+    `<circle cx="600" cy="352" r="70" fill="${AMBER}" opacity=".18"/>` +
+    // pull chain
+    `<path d="M650 285 L650 360" stroke="${INK}" stroke-width="4" stroke-dasharray="4 6"/><circle cx="650" cy="368" r="8" fill="${AMBER}" ${S}/>` +
+    // airflow lines
+    `<path d="M430 420 q20 30 0 60 q-20 30 0 60" fill="none" stroke="${BLUE}" stroke-width="7" stroke-linecap="round" opacity=".7"/>` +
+    `<path d="M600 430 q20 30 0 60 q-20 30 0 60" fill="none" stroke="${BLUE}" stroke-width="7" stroke-linecap="round" opacity=".7"/>` +
+    `<path d="M770 420 q20 30 0 60 q-20 30 0 60" fill="none" stroke="${BLUE}" stroke-width="7" stroke-linecap="round" opacity=".7"/>` +
+    // plug, coin and bolt
+    `<rect x="150" y="440" width="54" height="48" rx="10" fill="${AMBER}" ${S}/><path d="M150 452 L124 452 M150 476 L124 476" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><path d="M204 464 Q260 470 280 520" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>` +
+    `<circle cx="180" cy="270" r="66" fill="${AMBER}" ${S}/><circle cx="180" cy="270" r="42" fill="none" stroke="${INK}" stroke-width="5" opacity=".35"/>` +
+    `<path d="M1040 170 L1000 260 L1035 260 L1015 350 L1090 230 L1052 230 L1075 170 Z" fill="${AMBER}" ${S}/>`);
+}
+
 export const covers: Record<string, { svg: () => string; alt: string }> = {
   'how-many-bags-of-mulch-in-a-yard': { svg: mulch, alt: 'Illustration of a mulch pile next to 2 and 3 cubic foot mulch bags and a one-cubic-yard cube' },
   'how-many-tons-of-gravel-in-a-yard': { svg: gravel, alt: 'Illustration of a dump truck carrying gravel beside a small gravel pile' },
@@ -399,6 +426,7 @@ export const covers: Record<string, { svg: () => string; alt: string }> = {
   'how-much-paint-do-i-need': { svg: paint, alt: 'Illustration of a wall half painted in a fresh teal colour with an open paint can, a roller and a paint tray' },
   'how-much-concrete-do-i-need': { svg: concrete, alt: 'Illustration of a freshly poured concrete slab in wooden forms with a bull float, a stack of premix bags and a wheelbarrow' },
   'how-much-does-it-cost-to-run-a-refrigerator': { svg: refrigerator, alt: 'Illustration of a fridge-freezer with its door open to shelves of food, a plug, a coin, snowflakes and an electricity bolt' },
+  'how-much-does-it-cost-to-run-a-ceiling-fan': { svg: ceilingFan, alt: 'Illustration of a ceiling fan with wooden blades and a glowing light kit hanging from the ceiling, with air flowing down, a plug, a coin and an electricity bolt' },
   'how-much-does-it-cost-to-run-a-tv': { svg: tv, alt: 'Illustration of a flat-screen TV showing a sunny landscape on a media stand, with a remote, a plug, a coin and an electricity bolt' },
   'how-much-electricity-does-a-dishwasher-use': { svg: dishwasher, alt: 'Illustration of an open dishwasher with plates in the rack, bubbles and an electricity bolt' },
 };
@@ -515,5 +543,8 @@ export const figures: Record<string, Record<string, { svg: string; caption: stri
   },
   'how-much-does-it-cost-to-run-a-tv': {
     'How many watts does a TV use by screen size?': { svg: barChart([{ label: '32 inch', value: 9.31, text: '$9' }, { label: '43 inch', value: 17.06, text: '$17' }, { label: '55 inch', value: 27.92, text: '$28' }, { label: '65 inch', value: 37.23, text: '$37' }, { label: '75 inch', value: 49.64, text: '$50' }, { label: '85 inch', value: 65.15, text: '$65' }], ' /yr'), caption: 'Yearly cost of typical LED TVs at 5 hours a day and $0.17/kWh.', alt: 'Bar chart of yearly TV running cost: $9 for 32 inch, $17 for 43, $28 for 55, $37 for 65, $50 for 75 and $65 for 85 inch' },
+  },
+  'how-much-does-it-cost-to-run-a-ceiling-fan': {
+    'How many watts does a ceiling fan use?': { svg: barChart([{ label: 'Table fan 25 W', value: 15.51, text: '$16' }, { label: 'BLDC fan 30 W', value: 18.62, text: '$19' }, { label: 'Pedestal 45 W', value: 27.92, text: '$28' }, { label: 'Standard 60 W', value: 37.23, text: '$37' }, { label: 'Older fan 75 W', value: 46.54, text: '$47' }], ' /yr'), caption: 'Yearly cost at 10 hours a day, every day, and $0.17/kWh.', alt: 'Bar chart of yearly fan running cost: $16 table fan, $19 BLDC fan, $28 pedestal fan, $37 standard ceiling fan and $47 for an older 75 W fan' },
   },
 };

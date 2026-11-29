@@ -18,9 +18,11 @@ Drafts are created in Gmail and sent by Uzair. Never contact the same address tw
 | 2026-11-27 | ECPI University — Culinary Arts LibGuide (Shannon Simmons) | https://ecpi.libguides.com/Culinary | ssimmons@ecpi.edu | Oven temperature and weight converters for the Culinary Arts guide |
 | 2026-11-28 | University of Alaska Fairbanks Cooperative Extension Service | https://uaf.edu/ces/publications/database/energy/calculating-appliance-energy.php | ces@alaska.edu | A free calculator to go with "Calculating Appliance Energy Costs in Alaska" |
 | 2026-11-28 | Virginia Cooperative Extension — Home Energy (John Ignosh) | https://ext.vt.edu/natural-resources/energy/home-energy.html | jignosh@vt.edu | An appliance running-cost calculator for the "Home Energy" resources page |
+| 2026-11-29 | Middlebury College Libraries — Reference guide "Time, Weather, & Measurements" (Research Desk) | https://middlebury.libguides.com/reference/time-weather-measurements | researchdesk@middlebury.edu | Unit converters for the "Time, Weather, & Measurements" reference guide |
 
 Prospects with contact forms only (Uzair can paste a message himself):
 - Cleveland State University Michael Schwartz Library "Virtual Reference Desk: Converters & Calculators" — https://library.csuohio.edu/research/vrd/converters.html (no email on the page)
 - Iowa State Yard and Garden — https://yardandgarden.extension.iastate.edu/how-to/how-determine-amount-mulch-needed-garden-bed (links to two small mulch calculators; "Ask a Question" form)
 - IU Indianapolis Library — https://iu.libguides.com/factsandfigures/factsandfigures_calculators (Calculators & Converters guide; phone/contact page only, no email)
+- University of Missouri Libraries "Engineering Tool Box" — https://libraryguides.missouri.edu/generalengineering/toolbox (links EngineeringToolBox and eCalc; report-a-problem form only, no email)
 - Auburn University Libraries "Calculations and Conversion Tools" — https://libguides.auburn.edu/conversions (has a Suggestions/Feedback form: aub.ie/lib-suggestions)
