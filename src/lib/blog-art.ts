@@ -406,6 +406,31 @@ function ceilingFan() {
     `<path d="M1040 170 L1000 260 L1035 260 L1015 350 L1090 230 L1052 230 L1075 170 Z" fill="${AMBER}" ${S}/>`);
 }
 
+function washingMachine() {
+  const bubbles = [[540, 330, 16], [575, 300, 10], [650, 320, 13], [620, 285, 7], [690, 350, 9], [515, 380, 8]]
+    .map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="3" opacity=".9"/>`).join('');
+  return wrap('#d9ecff',
+    `<ellipse cx="600" cy="565" rx="300" ry="22" fill="${INK}" opacity=".08"/>` +
+    // body and control panel
+    `<rect x="390" y="100" width="420" height="450" rx="36" fill="#fff" ${S}/><line x1="390" y1="190" x2="810" y2="190" ${S}/>` +
+    `<rect x="420" y="128" width="120" height="36" rx="10" fill="${CREAM}" ${S}/><circle cx="740" cy="146" r="24" fill="#fff" ${S}/><path d="M740 146 L752 130" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>` +
+    `<circle cx="580" cy="146" r="8" fill="${BLUE}"/><circle cx="610" cy="146" r="8" fill="${AMBER}"/><circle cx="640" cy="146" r="8" fill="${INK}" opacity=".25"/>` +
+    // door and drum with water
+    `<circle cx="600" cy="365" r="140" fill="#e9eef6" stroke="${INK}" stroke-width="8"/>` +
+    `<clipPath id="wmdrum"><circle cx="600" cy="365" r="108"/></clipPath><circle cx="600" cy="365" r="108" fill="#f4f7fb" stroke="${INK}" stroke-width="5"/>` +
+    `<g clip-path="url(#wmdrum)"><path d="M480 365 Q520 340 560 365 T640 365 T720 365 L720 480 L480 480 Z" fill="${BLUE}" opacity=".75"/>` +
+    `<path d="M520 420 Q560 380 610 405 Q650 425 690 400 L700 480 L510 480 Z" fill="#ffb3c7" stroke="${INK}" stroke-width="4"/></g>` +
+    bubbles + `<path d="M520 300 Q560 265 600 262" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".8"/>` +
+    // thermometer (cold wash)
+    `<rect x="935" y="200" width="44" height="220" rx="22" fill="#fff" ${S}/><circle cx="957" cy="440" r="38" fill="${BLUE}" ${S}/><rect x="947" y="330" width="20" height="100" fill="${BLUE}"/>` +
+    [250, 290, 330, 370].map((y) => `<path d="M979 ${y} L1000 ${y}" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`).join('') +
+    // detergent bottle, coin and bolt
+    `<path d="M200 330 L200 300 Q200 280 222 280 L262 280 L262 250 L292 250 L292 280 Q320 280 320 310 L320 520 Q320 540 300 540 L220 540 Q200 540 200 520 Z" fill="${AMBER}" ${S}/><rect x="222" y="380" width="76" height="90" rx="12" fill="#fff" ${S}/>` +
+    `<circle cx="257" cy="425" r="20" fill="${BLUE}" opacity=".6"/>` +
+    `<circle cx="180" cy="170" r="58" fill="${AMBER}" ${S}/><circle cx="180" cy="170" r="36" fill="none" stroke="${INK}" stroke-width="5" opacity=".35"/>` +
+    `<path d="M1030 520 L1000 590 L1028 590 L1012 640 L1070 560 L1040 560 L1058 520 Z" fill="${AMBER}" ${S} transform="translate(0 -80)"/>`);
+}
+
 export const covers: Record<string, { svg: () => string; alt: string }> = {
   'how-many-bags-of-mulch-in-a-yard': { svg: mulch, alt: 'Illustration of a mulch pile next to 2 and 3 cubic foot mulch bags and a one-cubic-yard cube' },
   'how-many-tons-of-gravel-in-a-yard': { svg: gravel, alt: 'Illustration of a dump truck carrying gravel beside a small gravel pile' },
@@ -428,6 +453,7 @@ export const covers: Record<string, { svg: () => string; alt: string }> = {
   'how-much-does-it-cost-to-run-a-refrigerator': { svg: refrigerator, alt: 'Illustration of a fridge-freezer with its door open to shelves of food, a plug, a coin, snowflakes and an electricity bolt' },
   'how-much-does-it-cost-to-run-a-ceiling-fan': { svg: ceilingFan, alt: 'Illustration of a ceiling fan with wooden blades and a glowing light kit hanging from the ceiling, with air flowing down, a plug, a coin and an electricity bolt' },
   'how-much-does-it-cost-to-run-a-tv': { svg: tv, alt: 'Illustration of a flat-screen TV showing a sunny landscape on a media stand, with a remote, a plug, a coin and an electricity bolt' },
+  'how-much-does-it-cost-to-run-a-washing-machine': { svg: washingMachine, alt: 'Illustration of a front-loading washing machine with water, bubbles and laundry in the drum, beside a detergent bottle, a cold-wash thermometer, a coin and an electricity bolt' },
   'how-much-electricity-does-a-dishwasher-use': { svg: dishwasher, alt: 'Illustration of an open dishwasher with plates in the rack, bubbles and an electricity bolt' },
 };
 
@@ -546,5 +572,8 @@ export const figures: Record<string, Record<string, { svg: string; caption: stri
   },
   'how-much-does-it-cost-to-run-a-ceiling-fan': {
     'How many watts does a ceiling fan use?': { svg: barChart([{ label: 'Table fan 25 W', value: 15.51, text: '$16' }, { label: 'BLDC fan 30 W', value: 18.62, text: '$19' }, { label: 'Pedestal 45 W', value: 27.92, text: '$28' }, { label: 'Standard 60 W', value: 37.23, text: '$37' }, { label: 'Older fan 75 W', value: 46.54, text: '$47' }], ' /yr'), caption: 'Yearly cost at 10 hours a day, every day, and $0.17/kWh.', alt: 'Bar chart of yearly fan running cost: $16 table fan, $19 BLDC fan, $28 pedestal fan, $37 standard ceiling fan and $47 for an older 75 W fan' },
+  },
+  'how-much-does-it-cost-to-run-a-washing-machine': {
+    'How many kWh does a wash use?': { svg: barChart([{ label: 'Cold / 20 °C', value: 13.26, text: '$13' }, { label: '30 °C', value: 19.89, text: '$20' }, { label: '40 °C', value: 28.73, text: '$29' }, { label: '60 °C', value: 53.04, text: '$53' }, { label: '90 °C', value: 97.24, text: '$97' }], ' /yr'), caption: 'Yearly cost of five loads a week at each wash temperature, at $0.17/kWh, for a machine that heats its own water.', alt: 'Bar chart of yearly washing machine running cost: $13 cold, $20 at 30 °C, $29 at 40 °C, $53 at 60 °C and $97 at 90 °C' },
   },
 };

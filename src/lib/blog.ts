@@ -721,6 +721,44 @@ ${table(['Price per kWh', 'Per month', 'Per year (every day)'], [['$0.12', '$2.1
       { q: 'Does a ceiling fan use a lot of electricity?', a: 'No. Most ceiling fans use 30–75 W on high, similar to one or two light bulbs. Even running 10 hours every day, a 60 W fan costs about $37 a year. A light kit with old incandescent bulbs can cost more than the fan itself.' },
     ],
   },
+  {
+    slug: 'how-much-does-it-cost-to-run-a-washing-machine',
+    title: 'How Much Does It Cost to Run a Washing Machine?',
+    metaDescription: 'How much does it cost to run a washing machine per load and per year? kWh by wash temperature, hot water costs, top vs front loaders and rates.',
+    focusKeyword: 'cost to run a washing machine',
+    h1: 'How much does it cost to run a washing machine?',
+    published: '2026-11-30', updated: '2026-11-30',
+    tools: ['electricity-cost-calculator/washing-machine', 'electricity-cost-calculator/water-heater', 'electricity-cost-calculator/dryer'],
+    summary: 'A typical 40 °C (warm) wash uses about 0.65 kWh, which costs about 11¢ a load at $0.17/kWh — roughly $29 a year at five loads a week. A cold wash costs about 3–5¢. Hot washes cost the most because heating water takes most of the energy, not the motor.',
+    body: [
+      { h2: 'The formula for washing machine running cost', html: `<p>A washing machine doesn’t draw a steady power like a fan or a TV. It heats water for a few minutes, then turns the drum slowly, then spins fast. The easiest way to get its cost is to work per load:</p>
+<p class="formula">Cost per load = kWh per load × price per kWh</p>
+<p>If you only know the average watts and the cycle length, kWh per load = watts × hours ÷ 1,000. A machine averaging 500 W over a one-hour cycle uses 0.5 kWh.</p>
+<p><strong>Example:</strong> 0.5 kWh × $0.17 = <strong>8.5¢ a load</strong>. At five loads a week that is 260 loads and 130 kWh a year — about <strong>$22 a year</strong>, or $1.84 a month. The ${L('electricity-cost-calculator/washing-machine', 'washing machine cost calculator')} does the same sum: enter kWh per load × 1,000 as the watts and 1 as the hours.</p>
+<p>The kWh figure is the one that matters, and it depends far more on the wash temperature than on the brand or size of the machine.</p>` },
+      { h2: 'How many kWh does a wash use?', html: `<p>Most front-loading machines outside North America heat their own water with an element of around 2,000 W. The motor only uses a few hundred watts, so the temperature you choose sets the cost. Typical figures for a 7–8 kg load:</p>
+${table(['Programme', 'Typical kWh per load', 'Cost per load', 'Per year (5 loads a week)'], [['Cold / 20 °C', '0.30', '5.1¢', '$13.26'], ['30 °C', '0.45', '7.7¢', '$19.89'], ['40 °C', '0.65', '11.1¢', '$28.73'], ['60 °C', '1.20', '20.4¢', '$53.04'], ['90 °C', '2.20', '37.4¢', '$97.24']])}
+<p>At $0.17/kWh. A 90 °C wash costs about seven times as much as a cold one for the same load. Your machine’s manual or energy label usually lists kWh for each programme; the eco 40–60 programme often uses less than the plain 40 °C cycle because it soaks longer at a lower temperature.</p>` },
+      { h2: 'Machines that use hot water from your water heater', html: `<p>Most US top-loaders and many US front-loaders have no heater of their own. They take hot water from the house supply, so the washer itself only uses about 0.1–0.2 kWh per load for the motor and controls. The real cost of a warm or hot wash shows up on your ${L('electricity-cost-calculator/water-heater', 'water heater')} instead.</p>
+<p>Heating water takes 8.34 BTU per gallon for every 1 °F, and 1 kWh is 3,412 BTU. Raising 20 gallons from 50 °F to 120 °F therefore needs 20 × 8.34 × 70 ÷ 3,412 = 3.42 kWh with an electric water heater. Adding 0.15 kWh for the machine gives these typical costs:</p>
+${table(['Washer and setting', 'Hot water used', 'kWh per load', 'Cost per load', 'Per year (260 loads)'], [['Top-loader with agitator, hot', '~20 gal', '3.57', '60.7¢', '$157.88'], ['Top-loader with agitator, warm', '~10 gal', '1.86', '31.6¢', '$82.26'], ['HE front-loader, hot', '~7 gal', '1.35', '22.9¢', '$59.57'], ['HE front-loader, warm', '~3.5 gal', '0.75', '12.7¢', '$33.10'], ['Any washer, cold', '0 gal', '0.15', '2.6¢', '$6.63']])}
+<p>Electric water heater, $0.17/kWh, ignoring tank standby losses. A gas water heater costs less per gallon heated, but the pattern is the same: the motor is cheap, hot water is not. This is why ENERGY STAR says most of the energy a washer uses goes to heating water.</p>` },
+      { h2: 'Top-loader vs front-loader', html: `<p>An old top-loader with a central agitator fills the tub so the clothes float, which can mean 30–40 gallons of water a load. A high-efficiency (HE) front-loader tumbles the clothes through a shallow pool and typically uses 10–15 gallons. On a cold wash the electricity difference is tiny, but on warm and hot washes the front-loader heats far less water.</p>
+<p>Using the table above, switching from warm washes in an agitator top-loader to warm washes in an HE front-loader saves about 1.1 kWh a load — <strong>about $49 a year</strong> at five loads a week. Front-loaders also spin faster, which leaves less water in the clothes for the dryer to remove.</p>` },
+      { h2: 'How your electricity rate changes the answer', html: `<p>For a 40 °C wash using 0.65 kWh, five times a week:</p>
+${table(['Price per kWh', 'Cost per load', 'Per year'], [['$0.12', '7.8¢', '$20.28'], ['$0.17', '11.1¢', '$28.73'], ['$0.25', '16.2¢', '$42.25'], ['$0.35', '22.7¢', '$59.15']])}
+<p>Find your rate by dividing the energy charge on your bill by the kWh you used. If you are on a time-of-use plan, a delay-start timer that runs the wash overnight can cut the cost of each load without changing anything else.</p>` },
+      { h2: 'Don’t forget the dryer', html: `<p>For many homes the dryer costs more than the wash. A 3,000 W electric dryer with its heater on for about 75% of a one-hour cycle uses 2.25 kWh — around <strong>38¢ a load</strong> at $0.17/kWh. Add an 11¢ warm wash and one load of laundry costs about 49¢, with three quarters of that in drying.</p>
+<p>The cheapest fix happens in the washer: choose the highest spin speed the fabric allows. Water spun out mechanically costs a fraction of what it costs to evaporate with heat. Our guide to ${L('blog/how-much-does-it-cost-to-run-a-dryer', 'what a dryer costs to run')} covers the rest, and you can check your own model with the ${L('electricity-cost-calculator/dryer', 'dryer cost calculator')}.</p>` },
+      { h2: 'Ways to make each wash cost less', html: `<ul><li><strong>Wash cold or at 30 °C</strong> for everyday loads; modern detergents are made for it. Moving from 40 °C to 30 °C saves about 0.2 kWh a load, or roughly $9 a year at five loads a week.</li><li><strong>Run full loads.</strong> A half load uses nearly the same heat and power as a full one.</li><li><strong>Use the eco programme</strong> when you are not in a hurry — longer, but cooler.</li><li><strong>Keep hot washes for towels, bedding and heavily soiled items</strong>, where the higher temperature actually helps.</li><li><strong>Set the water heater to about 120 °F</strong> if your washer uses house hot water; the ${L('blog/electric-water-heater-cost-per-month', 'water heater cost guide')} explains why a lower setting saves money every day.</li><li><strong>Spin faster</strong> before drying, or line-dry when you can.</li></ul>
+<p>Compare the washer with everything else in the house using the ${L('electricity-cost-calculator', 'electricity cost calculator')}.</p>` },
+    ],
+    faqs: [
+      { q: 'How much does one load of washing cost?', a: 'A 40 °C wash using about 0.65 kWh costs about 11¢ at $0.17/kWh. A cold wash costs about 3–5¢ and a 90 °C wash about 37¢. If your washer uses hot water from an electric water heater, a hot wash in an older top-loader can cost 60¢ or more.' },
+      { q: 'Does a washing machine use a lot of electricity?', a: 'Not much on cold washes: the motor uses only about 0.1–0.3 kWh a load. Most of the energy goes into heating water, so warm and hot washes use several times more. At five loads a week a typical 40 °C wash adds up to about $29 a year at $0.17/kWh.' },
+      { q: 'Is it cheaper to wash at night?', a: 'Only if you pay a lower price per kWh at night, as on a time-of-use or economy plan. On a flat rate, each load costs the same whenever it runs; the temperature and load size matter much more.' },
+    ],
+  },
 ];
 
 export const postBySlug = new Map(posts.map((p) => [p.slug, p]));
