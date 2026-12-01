@@ -431,6 +431,35 @@ function washingMachine() {
     `<path d="M1030 520 L1000 590 L1028 590 L1012 640 L1070 560 L1040 560 L1058 520 Z" fill="${AMBER}" ${S} transform="translate(0 -80)"/>`);
 }
 
+function freezer() {
+  const flake = (x: number, y: number, r: number) => [0, 60, 120].map((a) => { const t = (a * Math.PI) / 180, dx = Math.cos(t) * r, dy = Math.sin(t) * r; return `<path d="M${(x - dx).toFixed(1)} ${(y - dy).toFixed(1)} L${(x + dx).toFixed(1)} ${(y + dy).toFixed(1)}" stroke="${BLUE}" stroke-width="6" stroke-linecap="round"/>`; }).join('');
+  const packs = [[470, 330, 90, 50, '#9ad4c2'], [575, 320, 70, 60, AMBER], [660, 335, 100, 45, '#ff8a65'], [760, 325, 60, 55, '#fff']]
+    .map(([x, y, w, h, c]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${c}" stroke="${INK}" stroke-width="4"/>`).join('');
+  return wrap('#e3eefc',
+    `<ellipse cx="620" cy="560" rx="330" ry="22" fill="${INK}" opacity=".08"/>` +
+    // open lid, tilted back
+    `<path d="M430 300 L470 110 L830 110 L850 300 Z" fill="#fff" ${S}/><path d="M480 135 L820 135 L835 280 L455 280 Z" fill="#e8efff" stroke="${INK}" stroke-width="4"/>` +
+    // body
+    `<rect x="410" y="300" width="460" height="250" rx="26" fill="#fff" ${S}/>` +
+    `<clipPath id="fzbox"><rect x="440" y="300" width="400" height="90"/></clipPath><rect x="440" y="300" width="400" height="90" fill="#cfe0f7" stroke="${INK}" stroke-width="4"/>` +
+    `<g clip-path="url(#fzbox)">${packs}</g>` +
+    `<path d="M440 390 L840 390" ${S}/>` +
+    `<rect x="470" y="430" width="70" height="26" rx="8" fill="${CREAM}" stroke="${INK}" stroke-width="4"/><circle cx="800" cy="443" r="9" fill="${BLUE}"/>` +
+    `<rect x="440" y="545" width="34" height="14" rx="4" fill="${INK}"/><rect x="806" y="545" width="34" height="14" rx="4" fill="${INK}"/>` +
+    // cold mist above
+    `<path d="M520 270 Q540 240 520 210 M640 260 Q660 225 640 190 M760 270 Q780 240 760 210" fill="none" stroke="${BLUE}" stroke-width="6" stroke-linecap="round" opacity=".55"/>` +
+    // thermometer (cold)
+    `<rect x="975" y="190" width="44" height="210" rx="22" fill="#fff" ${S}/><circle cx="997" cy="420" r="38" fill="${BLUE}" ${S}/><rect x="987" y="350" width="20" height="60" fill="${BLUE}"/>` +
+    [230, 270, 310, 350].map((y) => `<path d="M1019 ${y} L1040 ${y}" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`).join('') +
+    // plug and cord
+    `<path d="M410 500 Q330 520 300 470 Q270 420 230 430" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>` +
+    `<rect x="190" y="410" width="44" height="40" rx="8" fill="${AMBER}" ${S}/><path d="M190 420 L170 420 M190 440 L170 440" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>` +
+    // coin and bolt
+    `<circle cx="270" cy="250" r="70" fill="${AMBER}" ${S}/><circle cx="270" cy="250" r="46" fill="none" stroke="${INK}" stroke-width="5" opacity=".35"/>` +
+    `<path d="M1070 470 L1040 540 L1068 540 L1052 590 L1110 510 L1080 510 L1098 470 Z" fill="${AMBER}" ${S} transform="translate(-20 -20)"/>` +
+    flake(930, 120, 24) + flake(350, 110, 16) + flake(930, 520, 18));
+}
+
 export const covers: Record<string, { svg: () => string; alt: string }> = {
   'how-many-bags-of-mulch-in-a-yard': { svg: mulch, alt: 'Illustration of a mulch pile next to 2 and 3 cubic foot mulch bags and a one-cubic-yard cube' },
   'how-many-tons-of-gravel-in-a-yard': { svg: gravel, alt: 'Illustration of a dump truck carrying gravel beside a small gravel pile' },
@@ -453,6 +482,7 @@ export const covers: Record<string, { svg: () => string; alt: string }> = {
   'how-much-does-it-cost-to-run-a-refrigerator': { svg: refrigerator, alt: 'Illustration of a fridge-freezer with its door open to shelves of food, a plug, a coin, snowflakes and an electricity bolt' },
   'how-much-does-it-cost-to-run-a-ceiling-fan': { svg: ceilingFan, alt: 'Illustration of a ceiling fan with wooden blades and a glowing light kit hanging from the ceiling, with air flowing down, a plug, a coin and an electricity bolt' },
   'how-much-does-it-cost-to-run-a-tv': { svg: tv, alt: 'Illustration of a flat-screen TV showing a sunny landscape on a media stand, with a remote, a plug, a coin and an electricity bolt' },
+  'how-much-does-it-cost-to-run-a-freezer': { svg: freezer, alt: 'Illustration of an open chest freezer full of frozen food packs with cold mist rising, beside a cold thermometer, a plug, a coin, snowflakes and an electricity bolt' },
   'how-much-does-it-cost-to-run-a-washing-machine': { svg: washingMachine, alt: 'Illustration of a front-loading washing machine with water, bubbles and laundry in the drum, beside a detergent bottle, a cold-wash thermometer, a coin and an electricity bolt' },
   'how-much-electricity-does-a-dishwasher-use': { svg: dishwasher, alt: 'Illustration of an open dishwasher with plates in the rack, bubbles and an electricity bolt' },
 };
@@ -572,6 +602,9 @@ export const figures: Record<string, Record<string, { svg: string; caption: stri
   },
   'how-much-does-it-cost-to-run-a-ceiling-fan': {
     'How many watts does a ceiling fan use?': { svg: barChart([{ label: 'Table fan 25 W', value: 15.51, text: '$16' }, { label: 'BLDC fan 30 W', value: 18.62, text: '$19' }, { label: 'Pedestal 45 W', value: 27.92, text: '$28' }, { label: 'Standard 60 W', value: 37.23, text: '$37' }, { label: 'Older fan 75 W', value: 46.54, text: '$47' }], ' /yr'), caption: 'Yearly cost at 10 hours a day, every day, and $0.17/kWh.', alt: 'Bar chart of yearly fan running cost: $16 table fan, $19 BLDC fan, $28 pedestal fan, $37 standard ceiling fan and $47 for an older 75 W fan' },
+  },
+  'how-much-does-it-cost-to-run-a-freezer': {
+    'What different freezers cost to run': { svg: barChart([{ label: 'Small chest 5 cu ft', value: 34, text: '$34' }, { label: 'Chest 15 cu ft', value: 56.1, text: '$56' }, { label: 'Upright manual', value: 68, text: '$68' }, { label: 'Upright frost-free', value: 102, text: '$102' }, { label: '20-year-old chest', value: 119, text: '$119' }], ' /yr'), caption: 'Yearly running cost at $0.17/kWh, using typical label kWh for each freezer type.', alt: 'Bar chart of yearly freezer running cost: $34 small chest, $56 15 cu ft chest, $68 manual-defrost upright, $102 frost-free upright and $119 for a 20-year-old chest freezer' },
   },
   'how-much-does-it-cost-to-run-a-washing-machine': {
     'How many kWh does a wash use?': { svg: barChart([{ label: 'Cold / 20 °C', value: 13.26, text: '$13' }, { label: '30 °C', value: 19.89, text: '$20' }, { label: '40 °C', value: 28.73, text: '$29' }, { label: '60 °C', value: 53.04, text: '$53' }, { label: '90 °C', value: 97.24, text: '$97' }], ' /yr'), caption: 'Yearly cost of five loads a week at each wash temperature, at $0.17/kWh, for a machine that heats its own water.', alt: 'Bar chart of yearly washing machine running cost: $13 cold, $20 at 30 °C, $29 at 40 °C, $53 at 60 °C and $97 at 90 °C' },

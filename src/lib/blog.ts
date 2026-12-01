@@ -759,6 +759,44 @@ ${table(['Price per kWh', 'Cost per load', 'Per year'], [['$0.12', '7.8¢', '$20
       { q: 'Is it cheaper to wash at night?', a: 'Only if you pay a lower price per kWh at night, as on a time-of-use or economy plan. On a flat rate, each load costs the same whenever it runs; the temperature and load size matter much more.' },
     ],
   },
+  {
+    slug: 'how-much-does-it-cost-to-run-a-freezer',
+    title: 'How Much Does It Cost to Run a Freezer?',
+    metaDescription: 'How much does it cost to run a freezer per day, month and year? kWh for chest and upright freezers, garage use, old models and rates.',
+    focusKeyword: 'cost to run a freezer',
+    h1: 'How much does it cost to run a freezer?',
+    published: '2026-12-01', updated: '2026-12-01',
+    tools: ['electricity-cost-calculator/freezer', 'electricity-cost-calculator/refrigerator', 'electricity-cost-calculator'],
+    summary: 'A modern 15 cu ft chest freezer uses about 330 kWh a year, which is about $56 a year or $4.67 a month at $0.17/kWh. A 120 W freezer whose compressor runs 35% of the time uses about 1 kWh a day — roughly 17¢ a day and $63 a year. Large frost-free uprights and old freezers can cost $100–120 a year.',
+    body: [
+      { h2: 'The formula for freezer running cost', html: `<p>A freezer is plugged in all day, every day, but its compressor switches on and off to hold the temperature. So the cost depends on the running watts and on how much of the time the compressor is actually on (its duty cycle):</p>
+<p class="formula">kWh per day = watts × 24 × duty cycle ÷ 1,000<br>Cost per year = kWh per day × 365 × price per kWh</p>
+<p><strong>Example:</strong> a chest freezer drawing 120 W while running, with the compressor on 35% of the time: 120 × 24 × 0.35 ÷ 1,000 = <strong>1.01 kWh a day</strong>. That is about 368 kWh a year. At $0.17/kWh it costs about <strong>17¢ a day, $5.21 a month and $62.55 a year</strong>.</p>
+<p>If your freezer has an energy label, it is easier and usually more accurate to start from the label’s kWh per year: multiply it by your price per kWh. The ${L('electricity-cost-calculator/freezer', 'freezer electricity cost calculator')} handles either method — enter the watts and a duty cycle, or enter the label kWh ÷ 365 × 1,000 ÷ 24 as the watts with 100% load.</p>` },
+      { h2: 'What different freezers cost to run', html: `<p>Size, layout and age matter far more than brand. These are typical label figures for current models in a room around 70 °F (21 °C); check your own label where you can.</p>
+${table(['Freezer type', 'Typical kWh per year', 'kWh per day', 'Per month', 'Per year'], [['Small chest (5 cu ft)', '200', '0.55', '$2.83', '$34.00'], ['Chest (7 cu ft)', '220', '0.60', '$3.12', '$37.40'], ['Chest (15 cu ft)', '330', '0.90', '$4.67', '$56.10'], ['Upright, manual defrost (14 cu ft)', '400', '1.10', '$5.67', '$68.00'], ['Upright, frost-free (20 cu ft)', '600', '1.64', '$8.50', '$102.00'], ['20-year-old chest (15 cu ft)', 'about 700', '1.92', '$9.92', '$119.00']])}
+<p>At $0.17/kWh. Even the biggest modern freezer costs well under 30¢ a day. An old one is the main exception: seals harden, insulation loses some of its effect and older compressors were less efficient, so a freezer from the early 2000s can use twice what a new one of the same size does.</p>` },
+      { h2: 'Chest vs upright, manual vs frost-free', html: `<p><strong>Chest freezers</strong> usually cost less to run than uprights of the same capacity. Cold air is heavier than warm air, so when you lift a chest lid most of the cold stays inside. Open an upright door and the cold air spills out at the bottom, and the compressor has to replace it. Chest freezers also tend to have thicker walls.</p>
+<p><strong>Frost-free (auto-defrost) freezers</strong> have a small heater that melts frost off the evaporator several times a day, plus a fan. That convenience typically adds a fifth to two fifths to the yearly kWh compared with a manual-defrost model of the same size. A manual freezer stays efficient only if you defrost it, though: ice more than about a quarter of an inch thick acts as insulation on the cooling surfaces and makes the compressor run longer.</p>` },
+      { h2: 'Freezers in a garage or a hot room', html: `<p>The warmer the room, the more heat leaks in and the longer the compressor runs. The same 120 W freezer at different duty cycles:</p>
+${table(['Where it sits', 'Duty cycle', 'kWh per day', 'kWh per year', 'Per year'], [['Cool basement', '30%', '0.86', '315', '$53.61'], ['Kitchen or utility room', '35%', '1.01', '368', '$62.55'], ['Warm room or summer garage', '45%', '1.30', '473', '$80.42'], ['Hot garage in summer', '60%', '1.73', '631', '$107.22']])}
+<p>At $0.17/kWh. A freezer in a hot garage can cost 70% more than the same unit indoors. Very cold garages cause a different problem: some models are only rated down to about 50–55 °F, and below that the thermostat may not run the compressor enough to keep food frozen. Look for a “garage ready” rating in the manual if the freezer lives in an unheated space.</p>` },
+      { h2: 'How your electricity rate changes the answer', html: `<p>For a 15 cu ft chest freezer using 330 kWh a year:</p>
+${table(['Price per kWh', 'Per month', 'Per year'], [['$0.12', '$3.30', '$39.60'], ['$0.17', '$4.67', '$56.10'], ['$0.25', '$6.88', '$82.50'], ['$0.35', '$9.62', '$115.50']])}
+<p>To find your rate, divide the energy charge on your bill by the kWh used that month. A time-of-use plan makes little difference for a freezer, because it runs around the clock and you can’t shift its load.</p>` },
+      { h2: 'Is it worth replacing an old freezer?', html: `<p>Work out the yearly saving, then divide the price of a new freezer by it:</p>
+<p class="formula">Payback in years = price of new freezer ÷ (old kWh − new kWh) × price per kWh</p>
+<p>Replacing a 20-year-old chest freezer using about 700 kWh a year with a new one using 330 kWh saves 370 kWh — about <strong>$62.90 a year</strong> at $0.17/kWh. A $350 freezer would pay for itself in about 5.6 years, sooner at higher rates. If the old one is a half-empty second freezer, unplugging it saves the whole $119 a year.</p>
+<p>To measure an old freezer rather than guess, plug it into a plug-in energy meter for a full week and divide the kWh by 7. Then enter the result in the ${L('electricity-cost-calculator', 'electricity cost calculator')}.</p>` },
+      { h2: 'How to make a freezer cost less to run', html: `<ul><li><strong>Set it to 0 °F (−18 °C).</strong> Colder than that uses more power without making food safer.</li><li><strong>Keep it reasonably full.</strong> Frozen food holds the cold when the lid opens; fill large gaps with bottles of water.</li><li><strong>Check the seal</strong> by closing the lid on a sheet of paper. If it slides out easily, clean or replace the gasket.</li><li><strong>Defrost manual freezers</strong> before the ice reaches a quarter of an inch.</li><li><strong>Leave space around it</strong> and keep it out of direct sun and away from the oven or boiler.</li><li><strong>Let hot food cool</strong> before freezing it, and open the lid only as long as needed.</li></ul>
+<p>Your fridge-freezer adds its own cost on top; our guide to ${L('blog/how-much-does-it-cost-to-run-a-refrigerator', 'what a fridge costs to run')} uses the same method, and the ${L('blog/how-much-does-it-cost-to-run-an-air-conditioner', 'air conditioner running cost guide')} shows why a hot room or garage costs more to keep cool.</p>` },
+    ],
+    faqs: [
+      { q: 'How much does it cost to run a chest freezer per month?', a: 'A modern 7 cu ft chest freezer uses about 220 kWh a year, which is about $3.12 a month at $0.17/kWh. A 15 cu ft chest freezer is about $4.67 a month. Multiply your label’s kWh per year by your price per kWh and divide by 12 for your own figure.' },
+      { q: 'Does a freezer use more electricity than a fridge?', a: 'A standalone chest freezer usually uses less than a fridge-freezer: about 200–330 kWh a year against 400–650 kWh. A large frost-free upright freezer can use as much as a fridge. Per cubic foot, freezers work harder, but chest models lose less cold when opened.' },
+      { q: 'Is it cheaper to run an empty or a full freezer?', a: 'A full freezer is slightly cheaper to run per item and keeps its temperature better when opened, because frozen food holds the cold. An empty freezer still uses most of its normal energy, so if you rarely use a second freezer, unplugging it saves more than filling it.' },
+    ],
+  },
 ];
 
 export const postBySlug = new Map(posts.map((p) => [p.slug, p]));
