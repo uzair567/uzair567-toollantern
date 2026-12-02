@@ -21,8 +21,11 @@ Drafts are created in Gmail and sent by Uzair. Never contact the same address tw
 | 2026-11-29 | Middlebury College Libraries — Reference guide "Time, Weather, & Measurements" (Research Desk) | https://middlebury.libguides.com/reference/time-weather-measurements | researchdesk@middlebury.edu | Unit converters for the "Time, Weather, & Measurements" reference guide |
 | 2026-11-30 | Cornell Cooperative Extension Tioga County — "Energy Saving Tips" (Eileen Hanrahan, Community Energy Advisor) | https://tioga.cce.cornell.edu/your-home/energy-saving-tips | eeh85@cornell.edu | A running-cost calculator for the "Energy Saving Tips" page |
 | 2026-11-30 | Ithaca College Library — Mathematics guide "Calculators & Tools" (Abby Juda) | https://libguides.ithaca.edu/math/tools | ajuda@ithaca.edu | Suggestion for the Mathematics "Calculators & Tools" guide |
+| 2026-12-02 | Central Michigan University Libraries — Consumer Health Resources "Health Tools" | https://libguides.cmich.edu/consumerhealth/tools | libref@cmich.edu | A suggestion for the Consumer Health "Health Tools" page |
+| 2026-12-02 | MCPHS University Library — Consumer Health "Personal Health Tools" (Erin Wentz) | https://mcphs.libguides.com/Consumer_Health/personal_health_tools | erin.wentz@mcphs.edu | Calorie and BMR calculators for the "Personal Health Tools" page |
 
 Prospects with contact forms only (Uzair can paste a message himself):
+- Bowling Green State University Libraries "Food and Nutrition: Nutrition Basics & Calculators" — https://libguides.bgsu.edu/nutrition/basics (links CDC/NHLBI BMI calculators; Ask Us page only, no email)
 - Cleveland State University Michael Schwartz Library "Virtual Reference Desk: Converters & Calculators" — https://library.csuohio.edu/research/vrd/converters.html (no email on the page)
 - Iowa State Yard and Garden — https://yardandgarden.extension.iastate.edu/how-to/how-determine-amount-mulch-needed-garden-bed (links to two small mulch calculators; "Ask a Question" form)
 - IU Indianapolis Library — https://iu.libguides.com/factsandfigures/factsandfigures_calculators (Calculators & Converters guide; phone/contact page only, no email)

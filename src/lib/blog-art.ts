@@ -460,6 +460,37 @@ function freezer() {
     flake(930, 120, 24) + flake(350, 110, 16) + flake(930, 520, 18));
 }
 
+function bmr() {
+  return wrap('#ffe6d6',
+    `<ellipse cx="560" cy="565" rx="420" ry="22" fill="${INK}" opacity=".08"/>` +
+    // bed frame and mattress
+    `<rect x="200" y="250" width="40" height="300" rx="14" fill="#b47b52" ${S}/><rect x="860" y="360" width="36" height="190" rx="14" fill="#b47b52" ${S}/>` +
+    `<rect x="230" y="420" width="640" height="70" rx="20" fill="#fff" ${S}/>` +
+    `<rect x="240" y="490" width="620" height="26" rx="8" fill="#b47b52" ${S}/>` +
+    // pillow and sleeping head
+    `<rect x="255" y="350" width="150" height="70" rx="34" fill="${CREAM}" ${S}/>` +
+    `<circle cx="345" cy="350" r="52" fill="#f2c9a5" ${S}/>` +
+    `<path d="M318 352 q12 10 24 0 M358 352 q12 10 24 0" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>` +
+    `<path d="M300 318 q40 -46 92 -6" fill="none" stroke="${INK}" stroke-width="16" stroke-linecap="round"/>` +
+    // blanket
+    `<path d="M395 330 Q560 300 850 360 L860 430 L390 430 Z" fill="${BLUE}" ${S}/>` +
+    `<path d="M470 340 L470 430 M600 330 L600 430 M730 345 L730 430" stroke="#fff" stroke-width="5" opacity=".5"/>` +
+    // breath curves
+    `<path d="M410 290 q20 -14 40 0 M430 255 q24 -16 48 0 M450 220 q28 -18 56 0" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round" opacity=".35"/>` +
+    // heart monitor
+    `<rect x="640" y="90" width="300" height="170" rx="22" fill="#fff" ${S}/>` +
+    `<rect x="664" y="114" width="252" height="122" rx="10" fill="${INK}"/>` +
+    `<path d="M676 180 L730 180 L746 150 L764 214 L782 128 L800 196 L812 180 L904 180" fill="none" stroke="#6ee7a8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>` +
+    `<path d="M790 260 L790 300" stroke="${INK}" stroke-width="10"/>` +
+    // heart
+    `<path d="M1010 330 C1010 290 1060 285 1070 318 C1080 285 1130 290 1130 330 C1130 370 1070 400 1070 420 C1070 400 1010 370 1010 330 Z" fill="#ff6b6b" ${S}/>` +
+    // flame (energy burned) in coin
+    `<circle cx="1000" cy="500" r="62" fill="${AMBER}" ${S}/>` +
+    `<path d="M1000 452 C1030 485 1036 505 1026 526 C1018 542 982 542 974 526 C966 508 980 490 990 478 C992 494 1002 498 1006 490 C1010 478 1004 466 1000 452 Z" fill="#ff8a3d" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>` +
+    // slippers
+    `<ellipse cx="560" cy="545" rx="44" ry="16" fill="${AMBER}" ${S}/><ellipse cx="650" cy="545" rx="44" ry="16" fill="${AMBER}" ${S}/>`);
+}
+
 export const covers: Record<string, { svg: () => string; alt: string }> = {
   'how-many-bags-of-mulch-in-a-yard': { svg: mulch, alt: 'Illustration of a mulch pile next to 2 and 3 cubic foot mulch bags and a one-cubic-yard cube' },
   'how-many-tons-of-gravel-in-a-yard': { svg: gravel, alt: 'Illustration of a dump truck carrying gravel beside a small gravel pile' },
@@ -473,6 +504,7 @@ export const covers: Record<string, { svg: () => string; alt: string }> = {
   'how-much-gravel-for-a-driveway': { svg: driveway, alt: 'Illustration of a gravel driveway leading up to a house between two trees' },
   'how-much-does-it-cost-to-run-a-space-heater': { svg: spaceHeater, alt: 'Illustration of an oil-filled space heater giving off heat beside a thermometer and a coin' },
   'how-much-topsoil-do-i-need': { svg: topsoil, alt: 'Illustration of a wheelbarrow full of topsoil next to a raised bed with seedlings' },
+  'how-to-calculate-bmr': { svg: bmr, alt: 'Illustration of a person asleep in bed under a blue blanket, with a heart-rate monitor, a heart and a flame inside a coin for energy burned at rest' },
   'how-to-calculate-tdee': { svg: tdee, alt: 'Illustration of a calorie gauge with a flame, an apple and a dumbbell' },
   'how-to-calculate-days-between-two-dates': { svg: dateDiff, alt: 'Illustration of a calendar page with a start and end date circled and the days between them highlighted, next to a clock and an hourglass' },
   'how-much-flooring-do-i-need': { svg: flooring, alt: 'Illustration of a floor of staggered wooden planks with an open box of boards and a tape measure' },
@@ -572,6 +604,9 @@ export const figures: Record<string, Record<string, { svg: string; caption: stri
   },
   'how-much-topsoil-do-i-need': {
     'How deep should topsoil be?': { svg: barChart([{ label: '1 inch', value: 324, text: '324' }, { label: '2 inches', value: 162, text: '162' }, { label: '4 inches', value: 81, text: '81' }, { label: '6 inches', value: 54, text: '54' }, { label: '12 inches', value: 27, text: '27' }], ' sq ft'), caption: 'Area one cubic yard of topsoil covers at each depth.', alt: 'Bar chart of square feet covered by one cubic yard of topsoil at different depths' },
+  },
+  'how-to-calculate-bmr': {
+    'Mifflin-St Jeor vs Harris-Benedict': { svg: barChart([{ label: 'Mifflin-St Jeor', value: 1780, text: '1,780' }, { label: 'Katch-McArdle (18% fat)', value: 1787, text: '1,787' }, { label: 'Revised Harris-Benedict', value: 1854, text: '1,854' }, { label: 'Original Harris-Benedict', value: 1865, text: '1,865' }], ' kcal'), caption: 'BMR for the same 30-year-old man (80 kg, 180 cm) with each equation.', alt: 'Bar chart of BMR for one man by equation: Mifflin-St Jeor 1,780 kcal, Katch-McArdle 1,787, revised Harris-Benedict 1,854 and original Harris-Benedict 1,865' },
   },
   'how-to-calculate-tdee': {
     'Step 2: multiply by your activity level': { svg: barChart([{ label: 'Sedentary ×1.2', value: 2091, text: '2,091' }, { label: 'Light ×1.375', value: 2396, text: '2,396' }, { label: 'Moderate ×1.55', value: 2701, text: '2,701' }, { label: 'Very active ×1.725', value: 3006, text: '3,006' }], ' kcal'), caption: 'TDEE for the example man (BMR 1,743 kcal) at each activity level.', alt: 'Bar chart of TDEE by activity level from 2,091 to 3,006 kcal' },

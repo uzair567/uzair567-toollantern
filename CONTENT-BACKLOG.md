@@ -4,7 +4,6 @@ Rules: one guide per day at most, each tied to an existing calculator, 900–1,3
 original cover + figure in src/lib/blog-art.ts. Remove a line once its guide is published. Skip any topic that an
 existing guide already covers (check src/lib/blog.ts first).
 
-- how to calculate BMR (Mifflin-St Jeor vs Harris-Benedict) → bmr-calculator
 - how to calculate macros → macro-calculator
 - how much protein do I need per day → protein-calculator
 - how to calculate one rep max (Epley vs Brzycki) → one-rep-max-calculator

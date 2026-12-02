@@ -797,6 +797,53 @@ ${table(['Price per kWh', 'Per month', 'Per year'], [['$0.12', '$3.30', '$39.60'
       { q: 'Is it cheaper to run an empty or a full freezer?', a: 'A full freezer is slightly cheaper to run per item and keeps its temperature better when opened, because frozen food holds the cold. An empty freezer still uses most of its normal energy, so if you rarely use a second freezer, unplugging it saves more than filling it.' },
     ],
   },
+  {
+    slug: 'how-to-calculate-bmr',
+    title: 'How to Calculate BMR: Mifflin-St Jeor vs Harris-Benedict',
+    metaDescription: 'How to calculate BMR step by step with the Mifflin-St Jeor and Harris-Benedict equations, worked examples in kg and lb, and which one to trust.',
+    focusKeyword: 'how to calculate bmr',
+    h1: 'How to calculate BMR (Mifflin-St Jeor vs Harris-Benedict)',
+    published: '2026-12-02', updated: '2026-12-02',
+    tools: ['bmr-calculator', 'tdee-calculator', 'body-fat-calculator'],
+    summary: 'BMR (Mifflin-St Jeor) = 10 × weight in kg + 6.25 × height in cm − 5 × age, then + 5 for men or − 161 for women. A 30-year-old man of 80 kg and 180 cm has a BMR of about 1,780 kcal a day; the Harris-Benedict equation gives about 1,854 kcal for the same man.',
+    body: [
+      { h2: 'What BMR is (and what it is not)', html: `<p><strong>Basal metabolic rate</strong> is the energy your body uses in a day at complete rest: lying still, awake, in a warm room, hours after your last meal. It pays for breathing, circulation, keeping your body temperature steady and repairing cells. For most adults it is the largest part of daily energy use, often 60–70% of the total.</p>
+<p>BMR is <em>not</em> what you burn on a normal day. Walking, working, exercise and digesting food all come on top, and that bigger number is your total daily energy expenditure (TDEE). You will also see <strong>RMR</strong> (resting metabolic rate). It is measured under slightly looser conditions and runs a little higher than BMR, but the equations below are used for both and the difference is small for everyday planning.</p>
+<p>Only a lab can measure BMR directly, using a mask that measures oxygen use. Everyone else uses an equation based on weight, height, age and sex. The two you will meet most often are Mifflin-St Jeor and Harris-Benedict.</p>` },
+      { h2: 'The Mifflin-St Jeor equation, step by step', html: `<p>Published in 1990, this is the equation most dietitians and calculators use today:</p>
+<p class="formula">Men: BMR = 10 × weight (kg) + 6.25 × height (cm) − 5 × age + 5</p>
+<p class="formula">Women: BMR = 10 × weight (kg) + 6.25 × height (cm) − 5 × age − 161</p>
+<p><strong>Example 1 — a 30-year-old man, 80 kg, 180 cm:</strong></p>
+<ol><li>10 × 80 = 800</li><li>6.25 × 180 = 1,125</li><li>5 × 30 = 150</li><li>800 + 1,125 − 150 + 5 = <strong>1,780 kcal a day</strong></li></ol>
+<p>That is about 74 kcal an hour, around the clock, just to stay alive.</p>
+<p><strong>Example 2 — a 45-year-old woman, 68 kg, 163 cm:</strong> 680 + 1,018.75 − 225 − 161 = <strong>1,313 kcal a day</strong>.</p>
+<p>The ${L('bmr-calculator', 'BMR calculator')} runs these steps for you and shows the working, in metric or in pounds and feet.</p>` },
+      { h2: 'The Harris-Benedict equation', html: `<p>Harris-Benedict is much older. The original version dates from 1919 and was revised in 1984 using newer data. Both versions use separate equations for men and women with different weights on each measurement:</p>
+${table(['Version', 'Men', 'Women'], [['Original (1919)', '66.473 + 13.7516 × kg + 5.0033 × cm − 6.755 × age', '655.0955 + 9.5634 × kg + 1.8496 × cm − 4.6756 × age'], ['Revised (1984)', '88.362 + 13.397 × kg + 4.799 × cm − 5.677 × age', '447.593 + 9.247 × kg + 3.098 × cm − 4.330 × age']])}
+<p>For the same man (30, 80 kg, 180 cm), the revised equation gives 88.362 + 1,071.76 + 863.82 − 170.31 = <strong>1,854 kcal</strong>, and the original gives <strong>1,865 kcal</strong>. For the 45-year-old woman, the revised version gives <strong>1,387 kcal</strong> and the original <strong>1,396 kcal</strong>.</p>` },
+      { h2: 'Mifflin-St Jeor vs Harris-Benedict', html: `<p>Put the two side by side and a pattern appears: Harris-Benedict comes out higher, here by about 70–85 kcal a day.</p>
+${table(['Person', 'Mifflin-St Jeor', 'Revised Harris-Benedict', 'Original Harris-Benedict'], [['Man, 30, 80 kg, 180 cm', '1,780', '1,854', '1,865'], ['Woman, 45, 68 kg, 163 cm', '1,313', '1,387', '1,396'], ['Woman, 28, 150 lb, 5 ft 5 in', '1,411', '1,467', '—']])}
+<p>When researchers have compared the equations against measured resting metabolism, Mifflin-St Jeor has usually come out as the most reliable for healthy adults, with more people landing within 10% of their measured value. Harris-Benedict was built on a smaller group of mostly young, lean volunteers a century ago and tends to overestimate for many people today. That is why the ${L('bmr-calculator', 'BMR calculator')} leads with Mifflin-St Jeor and shows the revised Harris-Benedict figure underneath for comparison.</p>
+<p>Keep the size of the gap in proportion. Both equations estimate an average for people like you, and any one person can sit 10% or more above or below it. A 75 kcal difference between formulas is smaller than that natural spread.</p>` },
+      { h2: 'Katch-McArdle: if you know your body fat', html: `<p>Weight-based equations cannot tell muscle from fat, and lean tissue uses more energy at rest. If you have a reasonable body fat estimate, the Katch-McArdle equation uses lean mass instead of weight, height, age and sex:</p>
+<p class="formula">BMR = 370 + 21.6 × lean body mass (kg)</p>
+<p>For our 80 kg man at 18% body fat, lean mass is 80 × 0.82 = 65.6 kg, so BMR = 370 + 21.6 × 65.6 = <strong>1,787 kcal</strong>, almost the same as Mifflin-St Jeor. The answer changes more for very muscular people, who may sit above the weight-based estimate. It is only as good as the body fat figure behind it. The ${L('body-fat-calculator', 'body fat calculator')} estimates it from tape measurements, and our ${L('blog/navy-tape-test-body-fat', 'Navy tape test guide')} explains how to measure.</p>` },
+      { h2: 'Calculating BMR in pounds and inches', html: `<p>If you think in pounds and inches, you can convert first (1 lb = 0.4536 kg, 1 in = 2.54 cm) or use the imperial form of Mifflin-St Jeor directly:</p>
+<p class="formula">BMR = 4.536 × weight (lb) + 15.875 × height (in) − 5 × age + 5 (men) or − 161 (women)</p>
+<p><strong>Example — a 28-year-old woman, 150 lb, 5 ft 5 in (65 in):</strong> 4.536 × 150 = 680.4; 15.875 × 65 = 1,031.9; 5 × 28 = 140. So 680.4 + 1,031.9 − 140 − 161 = <strong>1,411 kcal a day</strong>.</p>` },
+      { h2: 'How BMR changes with age', html: `<p>In Mifflin-St Jeor, every extra year takes 5 kcal off, so each decade lowers BMR by 50 kcal if weight and height stay the same. Harris-Benedict takes off a little more per year for men and a little less for women.</p>
+${table(['Age', 'Man, 80 kg, 180 cm (MSJ)', 'Man (revised HB)', 'Woman, 68 kg, 163 cm (MSJ)', 'Woman (revised HB)'], [[20, '1,830', '1,910', '1,438', '1,495'], [30, '1,780', '1,854', '1,388', '1,451'], [40, '1,730', '1,797', '1,338', '1,408'], [50, '1,680', '1,740', '1,288', '1,365'], [60, '1,630', '1,683', '1,238', '1,322'], [70, '1,580', '1,627', '1,188', '1,278']])}
+<p>Part of the real-life drop comes from losing muscle with age, which is one reason strength training is often recommended for older adults.</p>` },
+      { h2: 'What to do with your BMR', html: `<p>BMR on its own is a floor, not an eating target. To estimate the calories you actually burn, multiply it by an activity factor, from 1.2 if you sit most of the day to about 1.9 for a physical job plus training. For the 30-year-old man, a sedentary day comes to 1,780 × 1.2 = 2,136 kcal.</p>
+<p>The ${L('tdee-calculator', 'TDEE calculator')} does that step, and our guide on ${L('blog/how-to-calculate-tdee', 'how to calculate TDEE')} explains the activity levels and how to check the result against your weight over a few weeks.</p>
+<p class="text-sm text-muted">Estimates for healthy adults, not medical advice. Talk to a doctor or registered dietitian before major diet changes, especially if you are pregnant, under 18 or have a health condition.</p>` },
+    ],
+    faqs: [
+      { q: 'What is the most accurate way to calculate BMR?', a: 'Measuring it in a clinic with indirect calorimetry is the only exact method. Of the equations, Mifflin-St Jeor is usually the most accurate for healthy adults; Katch-McArdle can be better if you have a reliable body fat percentage.' },
+      { q: 'Why is my Harris-Benedict BMR higher than Mifflin-St Jeor?', a: 'Harris-Benedict was built on older data from mostly young, lean adults and tends to overestimate for many people today. The gap is often 50–100 kcal a day, which is smaller than the normal person-to-person variation.' },
+      { q: 'Is it bad to eat less than my BMR?', a: 'Eating at or below BMR is a very low intake for most adults, because it leaves nothing for daily activity. Plan from your TDEE instead, and get medical advice before any very-low-calorie diet.' },
+    ],
+  },
 ];
 
 export const postBySlug = new Map(posts.map((p) => [p.slug, p]));
