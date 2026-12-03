@@ -844,6 +844,47 @@ ${table(['Age', 'Man, 80 kg, 180 cm (MSJ)', 'Man (revised HB)', 'Woman, 68 kg, 1
       { q: 'Is it bad to eat less than my BMR?', a: 'Eating at or below BMR is a very low intake for most adults, because it leaves nothing for daily activity. Plan from your TDEE instead, and get medical advice before any very-low-calorie diet.' },
     ],
   },
+  {
+    slug: 'how-to-calculate-macros',
+    title: 'How to Calculate Macros: Protein, Carbs and Fat',
+    metaDescription: 'How to calculate macros in four steps: set calories, protein from body weight, fat, then carbs. Worked examples, split tables and grams per meal.',
+    focusKeyword: 'how to calculate macros',
+    h1: 'How to calculate macros (protein, carbs and fat in grams)',
+    published: '2026-12-03', updated: '2026-12-03',
+    tools: ['macro-calculator', 'tdee-calculator', 'protein-calculator'],
+    summary: 'Set a daily calorie target, give protein 1.6–2.2 g per kg of body weight, give fat 20–35% of calories, and let carbs fill the rest. Protein and carbs have 4 kcal per gram and fat has 9. On 2,250 kcal, an 80 kg man would eat about 144 g protein, 63 g fat and 278 g carbs.',
+    body: [
+      { h2: 'What macros are, in calories per gram', html: `<p>“Macros” is short for macronutrients, the three parts of food that supply calories: <strong>protein</strong>, <strong>carbohydrate</strong> and <strong>fat</strong>. Calculating your macros means turning one daily calorie number into a gram target for each of them, which is what a food label or tracking app shows you.</p>
+<p>Everything rests on how many calories each gram provides:</p>
+${table(['Nutrient', 'kcal per gram', '100 kcal is about'], [['Protein', 4, '25 g'], ['Carbohydrate', 4, '25 g'], ['Fat', 9, '11 g'], ['Alcohol (not a macro you need)', 7, '14 g']])}
+<p>So the core conversion is always the same: <strong>grams = calories for that macro ÷ kcal per gram</strong>, and the other way round, <strong>calories = grams × kcal per gram</strong>. There are two ways to decide how many calories each macro gets: by body weight (more precise) or by percentage (quicker). Both are below.</p>` },
+      { h2: 'Step 1: set your daily calorie target', html: `<p>Macros only split a total, so you need the total first. Most people start from their total daily energy expenditure (TDEE): their basal metabolic rate multiplied by an activity factor. Eat at TDEE to maintain your weight, roughly 300–500 kcal below it to lose weight, or 200–300 kcal above it to gain slowly.</p>
+<p>For a 30-year-old man who weighs 80 kg, is 180 cm tall and is moderately active, the Mifflin-St Jeor BMR is 1,780 kcal and TDEE is 1,780 × 1.55 = <strong>2,759 kcal</strong>. Taking 500 kcal off for fat loss gives about <strong>2,250 kcal a day</strong>, the number we split in the worked example. The ${L('tdee-calculator', 'TDEE calculator')} gives you this number, and our guide on ${L('blog/how-to-calculate-tdee', 'how to calculate TDEE')} explains the activity levels.</p>` },
+      { h2: 'Step 2: set protein from your body weight', html: `<p>Protein is the macro most tied to body size, so set it in grams per kilogram rather than as a percentage:</p>
+${table(['Situation', 'Protein per kg', 'Per lb', 'For an 80 kg (176 lb) person'], [['Minimum for healthy, inactive adults (RDA)', '0.8 g', '0.36 g', '64 g'], ['Regular exercise', '1.2–1.6 g', '0.55–0.73 g', '96–128 g'], ['Building muscle or losing fat while training', '1.6–2.2 g', '0.73–1.0 g', '128–176 g']])}
+<p>Our man lifts weights and wants to keep muscle while he loses fat, so he picks 1.8 g/kg: 1.8 × 80 = <strong>144 g of protein</strong>, which is 144 × 4 = <strong>576 kcal</strong>. If you carry a lot of body fat, base protein on a goal weight or lean mass rather than total weight, or the number gets unrealistically high. The ${L('protein-calculator', 'protein calculator')} shows the range for your weight and goal.</p>` },
+      { h2: 'Step 3: set fat as a share of calories', html: `<p>Fat is needed for hormones and for absorbing vitamins A, D, E and K, so it should not drop too low. US dietary guidance puts the acceptable range for adults at <strong>20–35% of calories</strong>. Pick a point in that range that suits how you like to eat: around 25% leaves more room for carbs, 30–35% suits people who prefer eggs, nuts, cheese and oils.</p>
+<p>At 25% of 2,250 kcal, fat gets 562.5 kcal. Divide by 9: <strong>62.5 g, rounded to 63 g of fat</strong>.</p>` },
+      { h2: 'Step 4: give the rest to carbohydrates', html: `<p>Carbohydrate is the flexible macro. Whatever calories are left after protein and fat go here:</p>
+<p class="formula">Carbs (g) = (calorie target − protein kcal − fat kcal) ÷ 4</p>
+<p>2,250 − 576 − 562.5 = 1,111.5 kcal, and 1,111.5 ÷ 4 = <strong>278 g of carbs</strong>. That is 49% of calories, inside the 45–65% range in US guidance. If you train hard or do endurance sport, more carbs usually help; if you prefer lower-carb eating, move calories from carbs to fat and keep protein where it is.</p>` },
+      { h2: 'Worked example: a 2,250 kcal plan', html: `<p>Putting the four steps together for the 80 kg man, and a second example for a 35-year-old woman of 65 kg and 165 cm who is lightly active and wants to maintain her weight (BMR 1,345 kcal × 1.375 ≈ 1,850 kcal), with protein at 1.6 g/kg and fat at 30%:</p>
+${table(['', 'Man, 2,250 kcal (cut)', 'Woman, 1,850 kcal (maintain)'], [['Protein', '144 g · 576 kcal · 26%', '104 g · 416 kcal · 22%'], ['Fat', '63 g · 563 kcal · 25%', '62 g · 555 kcal · 30%'], ['Carbs', '278 g · 1,112 kcal · 49%', '220 g · 879 kcal · 48%'], ['Check: grams back to kcal', '144×4 + 63×9 + 278×4 = 2,255', '104×4 + 62×9 + 220×4 = 1,854']])}
+<p>The check row adds up a few calories over the target only because the grams are rounded, which is fine. To spread the day out, divide by your number of meals. On four meals, the man eats about 36 g protein, 16 g fat and 70 g carbs per meal; on three, about 48 g, 21 g and 93 g.</p>` },
+      { h2: 'The quicker way: macros by percentage', html: `<p>If you would rather not work in grams per kilo, pick a percentage split and convert each share with the same rule: <strong>calories × percentage ÷ kcal per gram</strong>. These are the four splits in the ${L('macro-calculator', 'macro calculator')}, worked out at 2,000 and 2,200 kcal:</p>
+${table(['Split (protein / carbs / fat)', '2,000 kcal', '2,200 kcal'], [['Balanced 30 / 40 / 30', '150 g · 200 g · 67 g', '165 g · 220 g · 73 g'], ['High protein 40 / 30 / 30', '200 g · 150 g · 67 g', '220 g · 165 g · 73 g'], ['Higher carb 25 / 50 / 25', '125 g · 250 g · 56 g', '138 g · 275 g · 61 g'], ['Lower carb 30 / 20 / 50', '150 g · 100 g · 111 g', '165 g · 110 g · 122 g']])}
+<p>The drawback is that percentages ignore body size. 40% protein on a 3,000 kcal plan is 300 g, far more than anyone needs, while 25% on a 1,500 kcal plan is only 94 g. A good habit is to use the percentage result as a starting point, then check the protein grams against the per-kilogram table above and adjust.</p>` },
+      { h2: 'Tracking and adjusting your macros', html: `<p>Hitting your targets exactly every day is not necessary. Being within about 5–10 g of each, averaged over the week, is close enough for most goals, and the calorie total matters more than the exact split for weight change. Protein is the one worth being consistent with.</p>
+<ul><li><strong>Weigh for a week or two.</strong> A kitchen scale shows how far “a portion” is from the label’s serving size.</li><li><strong>Watch the trend, not single days.</strong> If your weekly average weight is not moving as planned after 2–3 weeks, change calories by 100–200 kcal, mostly from carbs or fat.</li><li><strong>Recalculate after a big change</strong> in weight (around 5 kg) or activity.</li><li><strong>Remember alcohol.</strong> At 7 kcal per gram it is usually counted against your carb or fat allowance.</li></ul>
+<p>Not sure where your calorie number came from? Our guide on ${L('blog/how-to-calculate-bmr', 'how to calculate BMR')} explains the first step.</p>
+<p class="text-sm text-muted">Estimates for healthy adults, not medical advice. Talk to a doctor or registered dietitian before major diet changes, especially if you are pregnant, under 18 or have a health condition such as kidney disease or diabetes.</p>` },
+    ],
+    faqs: [
+      { q: 'What is the easiest way to calculate macros?', a: 'Start from your daily calories, choose a split such as 30% protein, 40% carbs and 30% fat, then divide each share by 4 for protein and carbs or 9 for fat. On 2,000 kcal that gives 150 g protein, 200 g carbs and 67 g fat.' },
+      { q: 'Should I calculate macros by percentage or by body weight?', a: 'Body weight is more precise for protein: 1.6–2.2 g per kg suits most people who train. Percentages are quicker but can give too much protein on high-calorie plans and too little on low ones. Many people set protein by weight, fat as a percentage and carbs as the remainder.' },
+      { q: 'How do I convert macros in grams back to calories?', a: 'Multiply protein and carb grams by 4 and fat grams by 9, then add them up. For example, 144 g protein, 63 g fat and 278 g carbs is 576 + 567 + 1,112 = 2,255 kcal.' },
+    ],
+  },
 ];
 
 export const postBySlug = new Map(posts.map((p) => [p.slug, p]));

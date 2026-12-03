@@ -23,6 +23,8 @@ Drafts are created in Gmail and sent by Uzair. Never contact the same address tw
 | 2026-11-30 | Ithaca College Library — Mathematics guide "Calculators & Tools" (Abby Juda) | https://libguides.ithaca.edu/math/tools | ajuda@ithaca.edu | Suggestion for the Mathematics "Calculators & Tools" guide |
 | 2026-12-02 | Central Michigan University Libraries — Consumer Health Resources "Health Tools" | https://libguides.cmich.edu/consumerhealth/tools | libref@cmich.edu | A suggestion for the Consumer Health "Health Tools" page |
 | 2026-12-02 | MCPHS University Library — Consumer Health "Personal Health Tools" (Erin Wentz) | https://mcphs.libguides.com/Consumer_Health/personal_health_tools | erin.wentz@mcphs.edu | Calorie and BMR calculators for the "Personal Health Tools" page |
+| 2026-12-03 | Ohio Dominican University Library — Nutrition Research Guide "Nutrition Information Sites" | https://ohiodominican.libguides.com/nutrition/sites | refdesk@ohiodominican.edu | A suggestion for the Nutrition Research Guide "Diet & Nutrition Tools" list |
+| 2026-12-03 | Bastyr University Library — "Nutrition Guidelines" (Calculators & Counters) | https://bastyr.libguides.com/nutrition/tools | library@bastyr.edu | Calorie and macro calculators for the Nutrition Guidelines "Calculators & Counters" box |
 
 Prospects with contact forms only (Uzair can paste a message himself):
 - Bowling Green State University Libraries "Food and Nutrition: Nutrition Basics & Calculators" — https://libguides.bgsu.edu/nutrition/basics (links CDC/NHLBI BMI calculators; Ask Us page only, no email)

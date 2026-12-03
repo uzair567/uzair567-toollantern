@@ -491,6 +491,32 @@ function bmr() {
     `<ellipse cx="560" cy="545" rx="44" ry="16" fill="${AMBER}" ${S}/><ellipse cx="650" cy="545" rx="44" ry="16" fill="${AMBER}" ${S}/>`);
 }
 
+function macros() {
+  // a plate split into three portions (protein, carbs, fat) beside a kitchen scale and a fork
+  const grains = Array.from({ length: 22 }, (_, i) => {
+    const a = (i * 137.5) % 360, d = 8 + ((i * 29) % 52);
+    const x = 560 + Math.cos((a * Math.PI) / 180) * d * 0.9 - 70, y = 360 + Math.sin((a * Math.PI) / 180) * d * 0.6 + 50;
+    return `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="9" ry="4" fill="#fff" stroke="${INK}" stroke-width="2" transform="rotate(${a.toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`;
+  }).join('');
+  return wrap('#e8e1ff',
+    `<ellipse cx="600" cy="560" rx="460" ry="22" fill="${INK}" opacity=".08"/>` +
+    // plate
+    `<ellipse cx="560" cy="380" rx="250" ry="170" fill="#fff" ${S}/><ellipse cx="560" cy="380" rx="200" ry="132" fill="${CREAM}" stroke="${INK}" stroke-width="4"/>` +
+    `<path d="M560 248 L560 380 L380 430 M560 380 L735 435" fill="none" stroke="${INK}" stroke-width="4" opacity=".35"/>` +
+    // carbs: rice mound (bottom left)
+    `<path d="M410 430 Q440 360 520 372 Q570 380 560 450 Q500 482 430 466 Z" fill="#f3ead6" stroke="${INK}" stroke-width="5"/>` + grains +
+    // protein: grilled fillet (top)
+    `<path d="M440 320 Q470 270 560 276 Q650 270 690 318 Q640 352 560 344 Q480 352 440 320 Z" fill="#d9894f" ${S}/>` +
+    `<path d="M480 300 L520 330 M530 292 L570 326 M585 292 L625 326 M635 298 L665 322" stroke="${INK}" stroke-width="5" opacity=".45" stroke-linecap="round"/>` +
+    // fat: avocado half (bottom right)
+    `<g transform="translate(650 420) rotate(-20)"><path d="M0 -60 C40 -60 56 -10 50 26 C44 60 -44 60 -50 26 C-56 -10 -40 -60 0 -60 Z" fill="#6ab04c" ${S}/><path d="M0 -44 C28 -44 40 -8 36 20 C32 46 -32 46 -36 20 C-40 -8 -28 -44 0 -44 Z" fill="#d8f0a0"/><circle cx="0" cy="12" r="20" fill="#8a5a3b" stroke="${INK}" stroke-width="4"/></g>` +
+    // fork
+    `<g transform="translate(250 230)"><rect x="-8" y="70" width="16" height="230" rx="8" fill="#c7ced8" ${S}/><path d="M-26 0 L-26 60 Q-26 86 0 86 Q26 86 26 60 L26 0" fill="none" ${S}/><path d="M-9 0 L-9 60 M9 0 L9 60" ${S}/></g>` +
+    // kitchen scale
+    `<g transform="translate(870 300)"><rect x="0" y="150" width="210" height="100" rx="24" fill="#fff" ${S}/><rect x="40" y="176" width="130" height="44" rx="10" fill="${INK}"/><rect x="56" y="190" width="70" height="16" rx="5" fill="#6ee7a8"/><circle cx="148" cy="198" r="8" fill="${AMBER}"/>` +
+    `<path d="M20 150 L190 150 L170 120 L40 120 Z" fill="#c7ced8" ${S}/><path d="M105 42 C80 22 46 34 48 72 C50 104 80 124 105 112 C130 124 160 104 162 72 C164 34 130 22 105 42 Z" fill="#ff6b6b" ${S}/><path d="M105 42 q4 -22 18 -30" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M110 30 q24 -20 40 0 q-22 12 -40 0z" fill="#6ab04c" stroke="${INK}" stroke-width="4"/></g>`);
+}
+
 export const covers: Record<string, { svg: () => string; alt: string }> = {
   'how-many-bags-of-mulch-in-a-yard': { svg: mulch, alt: 'Illustration of a mulch pile next to 2 and 3 cubic foot mulch bags and a one-cubic-yard cube' },
   'how-many-tons-of-gravel-in-a-yard': { svg: gravel, alt: 'Illustration of a dump truck carrying gravel beside a small gravel pile' },
@@ -504,6 +530,7 @@ export const covers: Record<string, { svg: () => string; alt: string }> = {
   'how-much-gravel-for-a-driveway': { svg: driveway, alt: 'Illustration of a gravel driveway leading up to a house between two trees' },
   'how-much-does-it-cost-to-run-a-space-heater': { svg: spaceHeater, alt: 'Illustration of an oil-filled space heater giving off heat beside a thermometer and a coin' },
   'how-much-topsoil-do-i-need': { svg: topsoil, alt: 'Illustration of a wheelbarrow full of topsoil next to a raised bed with seedlings' },
+  'how-to-calculate-macros': { svg: macros, alt: 'Illustration of a plate split into a grilled fillet, a mound of rice and half an avocado, with a fork and a kitchen scale weighing an apple' },
   'how-to-calculate-bmr': { svg: bmr, alt: 'Illustration of a person asleep in bed under a blue blanket, with a heart-rate monitor, a heart and a flame inside a coin for energy burned at rest' },
   'how-to-calculate-tdee': { svg: tdee, alt: 'Illustration of a calorie gauge with a flame, an apple and a dumbbell' },
   'how-to-calculate-days-between-two-dates': { svg: dateDiff, alt: 'Illustration of a calendar page with a start and end date circled and the days between them highlighted, next to a clock and an hourglass' },
@@ -604,6 +631,9 @@ export const figures: Record<string, Record<string, { svg: string; caption: stri
   },
   'how-much-topsoil-do-i-need': {
     'How deep should topsoil be?': { svg: barChart([{ label: '1 inch', value: 324, text: '324' }, { label: '2 inches', value: 162, text: '162' }, { label: '4 inches', value: 81, text: '81' }, { label: '6 inches', value: 54, text: '54' }, { label: '12 inches', value: 27, text: '27' }], ' sq ft'), caption: 'Area one cubic yard of topsoil covers at each depth.', alt: 'Bar chart of square feet covered by one cubic yard of topsoil at different depths' },
+  },
+  'how-to-calculate-macros': {
+    'Worked example: a 2,250 kcal plan': { svg: barChart([{ label: 'Protein 144 g', value: 576, text: '576' }, { label: 'Fat 63 g', value: 563, text: '563' }, { label: 'Carbs 278 g', value: 1112, text: '1,112' }], ' kcal'), caption: 'Where the 2,250 kcal go in the worked example: protein and fat are set first, carbs fill the rest.', alt: 'Bar chart of calories by macro for a 2,250 kcal plan: protein 144 g is 576 kcal, fat 63 g is 563 kcal and carbs 278 g is 1,112 kcal' },
   },
   'how-to-calculate-bmr': {
     'Mifflin-St Jeor vs Harris-Benedict': { svg: barChart([{ label: 'Mifflin-St Jeor', value: 1780, text: '1,780' }, { label: 'Katch-McArdle (18% fat)', value: 1787, text: '1,787' }, { label: 'Revised Harris-Benedict', value: 1854, text: '1,854' }, { label: 'Original Harris-Benedict', value: 1865, text: '1,865' }], ' kcal'), caption: 'BMR for the same 30-year-old man (80 kg, 180 cm) with each equation.', alt: 'Bar chart of BMR for one man by equation: Mifflin-St Jeor 1,780 kcal, Katch-McArdle 1,787, revised Harris-Benedict 1,854 and original Harris-Benedict 1,865' },
