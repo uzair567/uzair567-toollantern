@@ -5,7 +5,6 @@ original cover + figure in src/lib/blog-art.ts. Remove a line once its guide is 
 existing guide already covers (check src/lib/blog.ts first).
 
 - how much protein do I need per day → protein-calculator
-- how to calculate one rep max (Epley vs Brzycki) → one-rep-max-calculator
 - what is a healthy BMI and its limits → bmi-calculator
 - markup vs margin explained → profit-margin-calculator, markup-calculator
 - how to calculate break-even point → break-even-calculator

@@ -25,6 +25,8 @@ Drafts are created in Gmail and sent by Uzair. Never contact the same address tw
 | 2026-12-02 | MCPHS University Library — Consumer Health "Personal Health Tools" (Erin Wentz) | https://mcphs.libguides.com/Consumer_Health/personal_health_tools | erin.wentz@mcphs.edu | Calorie and BMR calculators for the "Personal Health Tools" page |
 | 2026-12-03 | Ohio Dominican University Library — Nutrition Research Guide "Nutrition Information Sites" | https://ohiodominican.libguides.com/nutrition/sites | refdesk@ohiodominican.edu | A suggestion for the Nutrition Research Guide "Diet & Nutrition Tools" list |
 | 2026-12-03 | Bastyr University Library — "Nutrition Guidelines" (Calculators & Counters) | https://bastyr.libguides.com/nutrition/tools | library@bastyr.edu | Calorie and macro calculators for the Nutrition Guidelines "Calculators & Counters" box |
+| 2026-12-04 | Monroe University Libraries — Nursing and Allied Health "Online Medical Tools" | https://monroeuniversity.libguides.com/health/medtools | library@monroeu.edu | A suggestion for the "Online Medical Tools" page |
+| 2026-12-04 | Madonna University Library — "Dietetics & Nutrition: Online Resources" (Email a Librarian) | https://library.madonna.edu/dietetics/onlineresources | ref@madonna.edu | Calorie and BMR calculators for the Dietetics & Nutrition "Online Resources" guide |
 
 Prospects with contact forms only (Uzair can paste a message himself):
 - Bowling Green State University Libraries "Food and Nutrition: Nutrition Basics & Calculators" — https://libguides.bgsu.edu/nutrition/basics (links CDC/NHLBI BMI calculators; Ask Us page only, no email)

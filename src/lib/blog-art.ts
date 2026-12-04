@@ -517,7 +517,40 @@ function macros() {
     `<path d="M20 150 L190 150 L170 120 L40 120 Z" fill="#c7ced8" ${S}/><path d="M105 42 C80 22 46 34 48 72 C50 104 80 124 105 112 C130 124 160 104 162 72 C164 34 130 22 105 42 Z" fill="#ff6b6b" ${S}/><path d="M105 42 q4 -22 18 -30" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M110 30 q24 -20 40 0 q-22 12 -40 0z" fill="#6ab04c" stroke="${INK}" stroke-width="4"/></g>`);
 }
 
+function oneRepMax() {
+  // a loaded barbell on a lifting platform, with a chalk bowl, a pair of dumbbells, a rep tally card and a rising strength arrow
+  const plate = (x: number, h: number, fill: string) =>
+    `<rect x="${x}" y="${300 - h / 2}" width="30" height="${h}" rx="10" fill="${fill}" ${S}/>`;
+  const side = (dir: 1 | -1, base: number) =>
+    plate(base, 230, '#ff6b6b') + plate(base + dir * 34, 190, BLUE) + plate(base + dir * 68, 140, AMBER);
+  const db = (x: number, y: number) =>
+    `<g transform="translate(${x} ${y})"><rect x="0" y="12" width="90" height="12" rx="6" fill="#c7ced8" ${S}/><rect x="-14" y="-4" width="24" height="44" rx="8" fill="${INK}"/><rect x="80" y="-4" width="24" height="44" rx="8" fill="${INK}"/></g>`;
+  return wrap('#ffe7cf',
+    `<ellipse cx="600" cy="540" rx="480" ry="26" fill="${INK}" opacity=".08"/>` +
+    // wooden platform
+    `<path d="M170 470 L1030 470 L1080 530 L120 530 Z" fill="#d9a06b" ${S}/><path d="M440 470 L410 530 M760 470 L790 530" stroke="${INK}" stroke-width="5" opacity=".35"/>` +
+    `<path d="M440 470 L760 470 L790 530 L410 530 Z" fill="#c78a55" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>` +
+    // barbell (sleeve + shaft)
+    `<rect x="160" y="290" width="880" height="20" rx="10" fill="#c7ced8" ${S}/>` +
+    `<path d="M520 290 L520 310 M540 290 L540 310 M660 290 L660 310 M680 290 L680 310" stroke="${INK}" stroke-width="3" opacity=".35"/>` +
+    `<rect x="300" y="276" width="18" height="48" rx="6" fill="${INK}"/><rect x="882" y="276" width="18" height="48" rx="6" fill="${INK}"/>` +
+    side(-1, 258) + side(1, 912) +
+    // stands under the plates (bar resting on the floor blocks)
+    `<rect x="230" y="415" width="120" height="55" rx="8" fill="#fff" ${S}/><rect x="850" y="415" width="120" height="55" rx="8" fill="#fff" ${S}/>` +
+    // chalk bowl
+    `<path d="M480 420 L720 420 Q710 468 600 468 Q490 468 480 420 Z" fill="#fff" ${S}/><path d="M500 420 Q560 398 620 412 Q680 398 700 420" fill="#f2f4f7" stroke="${INK}" stroke-width="4"/>` +
+    // dumbbells on the right
+    db(930, 482) +
+    // rep tally card (five marks)
+    `<g transform="translate(400 70) rotate(-6)"><rect x="0" y="0" width="190" height="130" rx="16" fill="#fff" ${S}/>` +
+    `<path d="M36 34 L36 98 M64 34 L64 98 M92 34 L92 98 M120 34 L120 98 M24 88 L136 42" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><circle cx="160" cy="66" r="12" fill="${AMBER}" stroke="${INK}" stroke-width="4"/></g>` +
+    // rising arrow (strength)
+    `<path d="M650 200 L720 150 L770 168 L840 96" fill="none" stroke="#6ab04c" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path d="M802 88 L852 84 L846 134 Z" fill="#6ab04c" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`);
+}
+
 export const covers: Record<string, { svg: () => string; alt: string }> = {
+  'how-to-calculate-one-rep-max': { svg: oneRepMax, alt: 'Illustration of a loaded barbell with red, blue and amber plates on a wooden lifting platform, with a chalk bowl, a dumbbell, a card tallying five reps and a rising green arrow' },
   'how-many-bags-of-mulch-in-a-yard': { svg: mulch, alt: 'Illustration of a mulch pile next to 2 and 3 cubic foot mulch bags and a one-cubic-yard cube' },
   'how-many-tons-of-gravel-in-a-yard': { svg: gravel, alt: 'Illustration of a dump truck carrying gravel beside a small gravel pile' },
   'how-much-does-it-cost-to-run-an-air-conditioner': { svg: ac, alt: 'Illustration of a wall air conditioner blowing cool air with a snowflake and a coin' },
@@ -631,6 +664,9 @@ export const figures: Record<string, Record<string, { svg: string; caption: stri
   },
   'how-much-topsoil-do-i-need': {
     'How deep should topsoil be?': { svg: barChart([{ label: '1 inch', value: 324, text: '324' }, { label: '2 inches', value: 162, text: '162' }, { label: '4 inches', value: 81, text: '81' }, { label: '6 inches', value: 54, text: '54' }, { label: '12 inches', value: 27, text: '27' }], ' sq ft'), caption: 'Area one cubic yard of topsoil covers at each depth.', alt: 'Bar chart of square feet covered by one cubic yard of topsoil at different depths' },
+  },
+  'how-to-calculate-one-rep-max': {
+    'Turning your 1RM into training weights': { svg: barChart([{ label: '60% · warm-up', value: 68.8, text: '69' }, { label: '70% · 10–12 reps', value: 80.2, text: '80' }, { label: '80% · 6–8 reps', value: 91.7, text: '92' }, { label: '85% · 4–6 reps', value: 97.4, text: '97' }, { label: '90% · 2–4 reps', value: 103.1, text: '103' }], ' kg'), caption: 'Training weights for the worked example: an estimated one-rep max of 114.6 kg from 100 kg × 5 reps.', alt: 'Bar chart of training weights from a 114.6 kg one-rep max: 69 kg at 60%, 80 kg at 70%, 92 kg at 80%, 97 kg at 85% and 103 kg at 90%' },
   },
   'how-to-calculate-macros': {
     'Worked example: a 2,250 kcal plan': { svg: barChart([{ label: 'Protein 144 g', value: 576, text: '576' }, { label: 'Fat 63 g', value: 563, text: '563' }, { label: 'Carbs 278 g', value: 1112, text: '1,112' }], ' kcal'), caption: 'Where the 2,250 kcal go in the worked example: protein and fat are set first, carbs fill the rest.', alt: 'Bar chart of calories by macro for a 2,250 kcal plan: protein 144 g is 576 kcal, fat 63 g is 563 kcal and carbs 278 g is 1,112 kcal' },

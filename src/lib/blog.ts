@@ -885,6 +885,50 @@ ${table(['Split (protein / carbs / fat)', '2,000 kcal', '2,200 kcal'], [['Balanc
       { q: 'How do I convert macros in grams back to calories?', a: 'Multiply protein and carb grams by 4 and fat grams by 9, then add them up. For example, 144 g protein, 63 g fat and 278 g carbs is 576 + 567 + 1,112 = 2,255 kcal.' },
     ],
   },
+  {
+    slug: 'how-to-calculate-one-rep-max',
+    title: 'How to Calculate One Rep Max: Epley vs Brzycki',
+    metaDescription: 'How to calculate one rep max from a set of reps with the Epley and Brzycki formulas, worked examples in kg and lb, and a training-weight table.',
+    focusKeyword: 'how to calculate one rep max',
+    h1: 'How to calculate your one rep max (Epley vs Brzycki)',
+    published: '2026-12-04', updated: '2026-12-04',
+    tools: ['one-rep-max-calculator', 'protein-calculator', 'macro-calculator'],
+    summary: 'Lift a weight for as many clean reps as you can (ideally 3–10), then use a formula. Epley: 1RM = weight × (1 + reps ÷ 30). Brzycki: 1RM = weight × 36 ÷ (37 − reps). 100 kg for 5 reps gives 116.7 kg with Epley and 112.5 kg with Brzycki, so a one-rep max of about 115 kg.',
+    body: [
+      { h2: 'What a one-rep max is', html: `<p>Your <strong>one-rep max (1RM)</strong> is the heaviest weight you can lift once, with good form, in a given exercise. Many strength programmes are written as percentages of it (“3 sets of 5 at 80%”), so knowing your 1RM turns a programme into actual numbers on the bar.</p>
+<p>You can find it two ways. A <strong>true max test</strong> means working up to a single heavy lift, which is tiring, needs a spotter or safety bars, and is not a good idea for beginners. An <strong>estimated max</strong> takes a set you already do, say 5 or 8 hard reps, and uses a formula to predict what you could lift once. For most people, most of the time, the estimate is the better choice.</p>
+<p>All you need is two numbers: the weight on the bar and the number of clean reps you completed. The ${L('one-rep-max-calculator', 'one rep max calculator')} takes those and shows both formulas below.</p>` },
+      { h2: 'The Epley formula, step by step', html: `<p>Boyd Epley’s formula, from 1985, adds one-thirtieth of the weight for every rep:</p>
+<p class="formula">1RM = weight × (1 + reps ÷ 30)</p>
+<p><strong>Example — 100 kg squatted for 5 reps:</strong></p>
+<ol><li>5 ÷ 30 = 0.1667</li><li>1 + 0.1667 = 1.1667</li><li>100 × 1.1667 = <strong>116.7 kg</strong></li></ol>
+<p>Epley is simple to do in your head: each rep adds about 3.3% to the weight. It tends to give a slightly higher answer than Brzycki for low rep counts.</p>` },
+      { h2: 'The Brzycki formula', html: `<p>Matt Brzycki’s formula, from 1993, uses a ratio instead:</p>
+<p class="formula">1RM = weight × 36 ÷ (37 − reps)</p>
+<p><strong>Same set — 100 kg for 5 reps:</strong> 37 − 5 = 32, and 100 × 36 ÷ 32 = <strong>112.5 kg</strong>.</p>
+<p>Brzycki is a little more conservative below 10 reps. The two formulas give exactly the same answer at 10 reps (both multiply by 1.333), and above 10 reps Brzycki climbs faster and becomes less reliable, because the bottom of the fraction gets small. With one rep, both formulas should simply return the weight you lifted.</p>
+<p>Because the two land either side of each other, a sensible estimate is their <strong>average</strong>: (116.7 + 112.5) ÷ 2 = <strong>114.6 kg</strong>, or about 115 kg. That is the headline figure the calculator shows.</p>` },
+      { h2: 'Epley vs Brzycki by number of reps', html: `<p>This table shows what each formula multiplies your weight by, and what share of your 1RM a set of that many reps usually is:</p>
+${table(['Reps done', 'Epley ×', 'Brzycki ×', 'Average ×', 'Weight as % of 1RM (avg)'], [[1, '1.000', '1.000', '1.000', '100%'], [2, '1.067', '1.029', '1.048', '95%'], [3, '1.100', '1.059', '1.079', '93%'], [4, '1.133', '1.091', '1.112', '90%'], [5, '1.167', '1.125', '1.146', '87%'], [6, '1.200', '1.161', '1.181', '85%'], [8, '1.267', '1.241', '1.254', '80%'], [10, '1.333', '1.333', '1.333', '75%'], [12, '1.400', '1.440', '1.420', '70%']])}
+<p>Two other formulas you may see give similar results for 5 reps at 100 kg: <strong>Lombardi</strong> (weight × reps<sup>0.10</sup>) gives 117.5 kg and <strong>O’Conner</strong> (weight × (1 + 0.025 × reps)) gives 112.5 kg. None is “correct” for everyone; they are all averages fitted to groups of lifters.</p>` },
+      { h2: 'Worked examples in kg and lb', html: `<p>The method is the same whatever unit you use, because the formulas only scale the weight:</p>
+${table(['Set', 'Epley', 'Brzycki', 'Estimated 1RM (avg)'], [['Squat 100 kg × 5', '116.7 kg', '112.5 kg', '115 kg'], ['Bench press 225 lb × 8', '285 lb', '279 lb', '282 lb'], ['Deadlift 140 kg × 3', '154 kg', '148 kg', '151 kg'], ['Overhead press 60 kg × 10', '80 kg', '80 kg', '80 kg'], ['Bench press 185 lb × 12', '259 lb', '266 lb', '263 lb']])}
+<p>Notice the last row: at 12 reps the formulas start to disagree the other way round and the gap widens. That is a sign to use a heavier set for your estimate.</p>
+<p>You can also run Epley backwards to see how many reps you should manage at a weight: <strong>reps = 30 × (1RM ÷ weight − 1)</strong>. With a 115 kg max, 100 kg works out at 4.5 reps, so 4 or 5 is about right.</p>` },
+      { h2: 'Turning your 1RM into training weights', html: `<p>Once you have a number, programmes use percentages of it for different goals. These are the usual ranges, with the training weights for our 114.6 kg example:</p>
+${table(['% of 1RM', 'Typical reps per set', 'Common use', 'From a 114.6 kg max'], [['60–65%', '12–15+', 'Warm-ups, technique, endurance', '69–75 kg'], ['70–75%', '8–12', 'Muscle growth', '80–86 kg'], ['80%', '6–8', 'Muscle growth and strength', '92 kg'], ['85%', '4–6', 'Strength', '97 kg'], ['90%', '2–4', 'Heavy strength work', '103 kg'], ['95%', '1–2', 'Peaking, testing', '109 kg']])}
+<p>Round to the plates you have, usually to the nearest 2.5 kg or 5 lb. Many coaches also base programmes on a <strong>training max</strong> of about 90% of your estimate, which leaves room for bad days: 0.9 × 114.6 = 103 kg.</p>` },
+      { h2: 'How to get an accurate estimate', html: `<ul><li><strong>Use a set of 3–10 reps.</strong> Estimates are most accurate close to the max. Above about 10–12 reps, endurance starts to matter more than strength and the formulas drift.</li><li><strong>Go close to failure.</strong> The formulas assume you could not have done another clean rep. If you stopped with three reps left, add them in your head or your estimate will be low.</li><li><strong>Count only clean reps.</strong> Half squats or bounced bench reps inflate the number.</li><li><strong>Estimate each lift separately.</strong> A squat max tells you nothing about your overhead press.</li><li><strong>Re-test every few weeks.</strong> Use a recent hard set, not one from months ago.</li></ul>
+<p>Expect the estimate to be within a few percent for most trained lifters on the main barbell lifts. It can be further off for beginners, whose technique limits them more than strength, and for very high-rep sets.</p>
+<p>Lifting is only part of getting stronger. Eating enough protein supports recovery; the ${L('protein-calculator', 'protein calculator')} gives a daily target for your weight, and our guide on ${L('blog/how-to-calculate-macros', 'how to calculate macros')} shows how protein fits into your calories. If you are not sure of your calorie needs, start with ${L('blog/how-to-calculate-tdee', 'how to calculate TDEE')}.</p>
+<p class="text-sm text-muted">General information for healthy adults, not medical or coaching advice. Use safety bars or a spotter for heavy sets, and talk to a doctor before starting heavy lifting if you have an injury or health condition.</p>` },
+    ],
+    faqs: [
+      { q: 'What is the most accurate one rep max formula?', a: 'No single formula wins for everyone. Epley and Brzycki are the most widely used and agree closely between about 3 and 10 reps; averaging them is a sensible estimate. Accuracy depends more on using a hard set of 3–10 clean reps than on the formula.' },
+      { q: 'How do I calculate my one rep max without testing it?', a: 'Do a set of 3–10 reps close to failure, then use Epley: weight × (1 + reps ÷ 30). For example, 80 kg for 6 reps is 80 × 1.2 = 96 kg. Brzycki gives 80 × 36 ÷ 31 = 92.9 kg, so your max is about 94 kg.' },
+      { q: 'What percentage of my one rep max should I lift?', a: 'Roughly 60–65% for warm-ups and technique, 70–80% for muscle growth in sets of 6–12, and 85–90% for strength in sets of 2–6. Many programmes take these percentages from a training max of about 90% of your estimated 1RM.' },
+    ],
+  },
 ];
 
 export const postBySlug = new Map(posts.map((p) => [p.slug, p]));
