@@ -549,7 +549,40 @@ function oneRepMax() {
     `<path d="M802 88 L852 84 L846 134 Z" fill="#6ab04c" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`);
 }
 
+function protein() {
+  // a shaker bottle, a carton of eggs, a salmon fillet on a board and a bowl of lentils
+  const r = rand(23);
+  const lentils = Array.from({ length: 34 }, () => {
+    const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 1;
+    const x = 840 + Math.cos(a) * d * 108, y = 392 + Math.sin(a) * d * 26;
+    return `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="8" ry="5" fill="${r() > 0.5 ? '#d9894f' : '#b8652f'}" stroke="${INK}" stroke-width="2"/>`;
+  }).join('');
+  const egg = (x: number, y: number) => `<ellipse cx="${x}" cy="${y}" rx="30" ry="38" fill="#fff4e0" ${S}/><ellipse cx="${x - 9}" cy="${y - 12}" rx="7" ry="11" fill="#fff" opacity=".9"/>`;
+  return wrap('#dff3ea',
+    `<ellipse cx="600" cy="560" rx="470" ry="22" fill="${INK}" opacity=".08"/>` +
+    // shaker bottle (left)
+    `<g transform="translate(170 150)"><rect x="18" y="0" width="104" height="44" rx="12" fill="${BLUE}" ${S}/><rect x="56" y="-26" width="28" height="30" rx="8" fill="${BLUE}" ${S}/>` +
+    `<path d="M0 50 L140 50 L128 400 Q126 412 112 412 L28 412 Q14 412 12 400 Z" fill="#fff" ${S}/><path d="M7 230 L133 230 L128 400 Q126 412 112 412 L28 412 Q14 412 12 400 Z" fill="#f3ead6" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>` +
+    `<path d="M24 110 L44 110 M24 160 L44 160 M24 210 L44 210" stroke="${INK}" stroke-width="4" stroke-linecap="round" opacity=".45"/></g>` +
+    // egg carton (back middle)
+    `<g transform="translate(400 160)"><path d="M0 120 L330 120 L310 200 L20 200 Z" fill="#c9b79c" ${S}/>` +
+    egg(60, 100) + egg(130, 96) + egg(200, 100) + egg(270, 96) +
+    `<path d="M-6 120 L336 120" ${S}/></g>` +
+    // salmon fillet on a cutting board
+    `<g transform="translate(420 380)"><rect x="0" y="40" width="330" height="110" rx="26" fill="#d9a066" ${S}/><circle cx="300" cy="95" r="10" fill="none" stroke="${INK}" stroke-width="5"/>` +
+    `<path d="M40 90 Q70 40 170 46 Q250 48 270 86 Q250 128 160 128 Q70 132 40 90 Z" fill="#ff8a65" ${S}/>` +
+    `<path d="M90 62 Q110 90 92 120 M135 54 Q155 88 138 126 M180 52 Q200 88 184 126 M225 60 Q242 88 228 118" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/></g>` +
+    // powder scoop
+    `<g transform="translate(300 480)"><path d="M0 0 L90 0 Q90 60 45 60 Q0 60 0 0 Z" fill="#fff" ${S}/><path d="M-6 0 Q45 -26 96 0" fill="#f3ead6" stroke="${INK}" stroke-width="5"/><rect x="88" y="14" width="80" height="16" rx="8" fill="#fff" ${S}/></g>` +
+    // bowl of lentils (right)
+    `<g><ellipse cx="840" cy="392" rx="130" ry="36" fill="#8a5a3b" ${S}/>${lentils}` +
+    `<path d="M710 392 Q720 500 840 506 Q960 500 970 392" fill="#fff" ${S}/><path d="M760 470 L920 470" stroke="${INK}" stroke-width="4" opacity=".2"/></g>` +
+    // spoon
+    `<g transform="translate(960 250) rotate(30)"><ellipse cx="0" cy="0" rx="26" ry="36" fill="#c7ced8" ${S}/><rect x="-8" y="34" width="16" height="140" rx="8" fill="#c7ced8" ${S}/></g>`);
+}
+
 export const covers: Record<string, { svg: () => string; alt: string }> = {
+  'how-much-protein-do-i-need-per-day': { svg: protein, alt: 'Illustration of high-protein foods: a shaker bottle with a scoop of powder, a carton of eggs, a salmon fillet on a cutting board and a bowl of lentils with a spoon' },
   'how-to-calculate-one-rep-max': { svg: oneRepMax, alt: 'Illustration of a loaded barbell with red, blue and amber plates on a wooden lifting platform, with a chalk bowl, a dumbbell, a card tallying five reps and a rising green arrow' },
   'how-many-bags-of-mulch-in-a-yard': { svg: mulch, alt: 'Illustration of a mulch pile next to 2 and 3 cubic foot mulch bags and a one-cubic-yard cube' },
   'how-many-tons-of-gravel-in-a-yard': { svg: gravel, alt: 'Illustration of a dump truck carrying gravel beside a small gravel pile' },
@@ -628,6 +661,9 @@ const navyFig = `<svg viewBox="0 0 640 360" role="img" xmlns="http://www.w3.org/
 <text x="370" y="258">Hips (women only)</text><text x="370" y="278" font-size="13" font-weight="500" opacity=".75">widest part of the buttocks</text></svg>`;
 
 export const figures: Record<string, Record<string, { svg: string; caption: string; alt: string }>> = {
+  'how-much-protein-do-i-need-per-day': {
+    'Protein needs by goal': { svg: barChart([{ label: 'Inactive (RDA)', value: 56, text: '56' }, { label: 'Regular exercise', value: 98, text: '77–98' }, { label: 'Endurance training', value: 112, text: '84–112' }, { label: 'Building muscle', value: 154, text: '112–154' }, { label: 'Losing fat, training', value: 168, text: '126–168' }], ' g'), caption: 'Daily protein for a 70 kg (154 lb) adult by goal. Bars show the top of each range.', alt: 'Bar chart of daily protein for a 70 kg adult: 56 g inactive, 77–98 g with regular exercise, 84–112 g for endurance, 112–154 g to build muscle and 126–168 g while losing fat' },
+  },
   'how-many-bags-of-mulch-in-a-yard': {
     'The short answer': { svg: cubeFig, caption: 'One cubic yard holds 27 cubic feet — 13.5 two-cubic-foot bags or 9 three-cubic-foot bags.', alt: 'Diagram of a 3 by 3 by 3 foot cube equal to 13.5 bags of 2 cubic feet or 9 bags of 3 cubic feet' },
     'Coverage per yard and per bag': { svg: barChart([{ label: '1 inch deep', value: 324, text: '324' }, { label: '2 inches deep', value: 162, text: '162' }, { label: '3 inches deep', value: 108, text: '108' }, { label: '4 inches deep', value: 81, text: '81' }], ' sq ft'), caption: 'Area one cubic yard of mulch covers at each depth.', alt: 'Bar chart: one cubic yard of mulch covers 324 sq ft at 1 inch, 162 at 2 inches, 108 at 3 inches and 81 at 4 inches' },

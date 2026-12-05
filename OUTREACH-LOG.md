@@ -27,6 +27,8 @@ Drafts are created in Gmail and sent by Uzair. Never contact the same address tw
 | 2026-12-03 | Bastyr University Library — "Nutrition Guidelines" (Calculators & Counters) | https://bastyr.libguides.com/nutrition/tools | library@bastyr.edu | Calorie and macro calculators for the Nutrition Guidelines "Calculators & Counters" box |
 | 2026-12-04 | Monroe University Libraries — Nursing and Allied Health "Online Medical Tools" | https://monroeuniversity.libguides.com/health/medtools | library@monroeu.edu | A suggestion for the "Online Medical Tools" page |
 | 2026-12-04 | Madonna University Library — "Dietetics & Nutrition: Online Resources" (Email a Librarian) | https://library.madonna.edu/dietetics/onlineresources | ref@madonna.edu | Calorie and BMR calculators for the Dietetics & Nutrition "Online Resources" guide |
+| 2026-12-05 | Iowa State University Extension — Spend Smart Eat Smart blog "How Much Protein Do I Need?" (Justine Hoover, RD) | https://spendsmart.extension.iastate.edu/spendsmart/2025/05/12/how-much-protein-do-i-need/ | foodsavings@iastate.edu | A resource for "How Much Protein Do I Need?" |
+| 2026-12-05 | Algonquin College Library — Fitness and Health Promotion "Web Resources" (website feedback address) | https://algonquincollege.libguides.com/fitness-health/web | library@algonquincollege.com | Suggestion for the Fitness and Health Promotion "Web Resources" guide |
 
 Prospects with contact forms only (Uzair can paste a message himself):
 - Bowling Green State University Libraries "Food and Nutrition: Nutrition Basics & Calculators" — https://libguides.bgsu.edu/nutrition/basics (links CDC/NHLBI BMI calculators; Ask Us page only, no email)

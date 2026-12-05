@@ -929,6 +929,48 @@ ${table(['% of 1RM', 'Typical reps per set', 'Common use', 'From a 114.6 kg max'
       { q: 'What percentage of my one rep max should I lift?', a: 'Roughly 60–65% for warm-ups and technique, 70–80% for muscle growth in sets of 6–12, and 85–90% for strength in sets of 2–6. Many programmes take these percentages from a training max of about 90% of your estimated 1RM.' },
     ],
   },
+  {
+    slug: 'how-much-protein-do-i-need-per-day',
+    title: 'How Much Protein Do I Need Per Day? By Weight & Goal',
+    metaDescription: 'How much protein do I need per day? Grams per kg and per lb for each goal, a body-weight table, a worked example, protein per meal and food amounts.',
+    focusKeyword: 'how much protein do i need per day',
+    h1: 'How much protein do I need per day?',
+    published: '2026-12-05', updated: '2026-12-05',
+    tools: ['protein-calculator', 'macro-calculator', 'tdee-calculator'],
+    summary: 'Multiply your body weight in kg by a factor for your goal: 0.8 g/kg if you are inactive (the RDA), about 1.1–1.4 g/kg with regular exercise, 1.6–2.2 g/kg to build muscle and 1.8–2.4 g/kg while losing fat. A 70 kg (154 lb) adult needs at least 56 g a day; the same person lifting weights to build muscle would aim for about 112–154 g.',
+    body: [
+      { h2: 'The short answer: grams per kilogram', html: `<p>Protein needs scale with body size, so they are given in <strong>grams of protein per kilogram of body weight per day</strong>. The calculation is one line:</p>
+<p class="formula">Protein (g/day) = body weight (kg) × grams per kg for your goal</p>
+<p>If you weigh yourself in pounds, divide by 2.205 to get kilograms first, or use the per-pound figures in the next table. The starting point for everyone is the <strong>Recommended Dietary Allowance (RDA) of 0.8 g/kg</strong>, set by the US National Academies. That is the amount that covers the basic needs of almost all healthy, inactive adults. It is a minimum, not an ideal: people who train, older adults and people losing weight usually do better with more.</p>
+<p>The ${L('protein-calculator', 'protein calculator')} does this sum for you and splits the total across your meals.</p>` },
+      { h2: 'Protein needs by goal', html: `<p>These are the ranges the calculator uses, drawn from the RDA and from sports-nutrition research such as the International Society of Sports Nutrition’s position stand and a 2018 meta-analysis that found muscle gains level off at around 1.6 g/kg, with 2.2 g/kg as a generous upper end:</p>
+${table(['Goal', 'Grams per kg', 'Grams per lb', 'For 70 kg (154 lb)'], [['Inactive adult (RDA)', '0.8', '0.36', '56 g'], ['Regular exercise', '1.1–1.4', '0.50–0.64', '77–98 g'], ['Endurance training', '1.2–1.6', '0.54–0.73', '84–112 g'], ['Building muscle', '1.6–2.2', '0.73–1.0', '112–154 g'], ['Losing fat while training', '1.8–2.4', '0.82–1.09', '126–168 g']])}
+<p>Why is the fat-loss range higher? When you eat fewer calories than you burn, the body is more likely to break down muscle along with fat. Extra protein, combined with resistance training, helps keep that muscle, and it also tends to keep you fuller on fewer calories.</p>
+<p>Older adults are a special case. Expert groups such as the PROT-AGE study group suggest <strong>1.0–1.2 g/kg</strong> for healthy people over 65, and more when they are active, because the body uses protein less efficiently with age.</p>` },
+      { h2: 'Daily protein by body weight', html: `<p>Find your weight to read off a daily range without doing the maths:</p>
+${table(['Body weight', 'Inactive (0.8)', 'Regular exercise (1.1–1.4)', 'Building muscle (1.6–2.2)', 'Fat loss (1.8–2.4)'], [['50 kg · 110 lb', '40 g', '55–70 g', '80–110 g', '90–120 g'], ['60 kg · 132 lb', '48 g', '66–84 g', '96–132 g', '108–144 g'], ['70 kg · 154 lb', '56 g', '77–98 g', '112–154 g', '126–168 g'], ['80 kg · 176 lb', '64 g', '88–112 g', '128–176 g', '144–192 g'], ['90 kg · 198 lb', '72 g', '99–126 g', '144–198 g', '162–216 g'], ['100 kg · 220 lb', '80 g', '110–140 g', '160–220 g', '180–240 g']])}
+<p>Most people do not need to sit at the top of a range. The lower end of the muscle-building range, 1.6 g/kg, captures most of the benefit for most lifters. The higher figures are mainly useful during a calorie deficit or if you find a higher-protein diet easier to stick to.</p>` },
+      { h2: 'Worked example: an 80 kg lifter', html: `<p>Take a man who weighs 80 kg (176 lb), lifts weights three or four times a week and wants to build muscle:</p>
+<ol><li>Low end: 80 × 1.6 = <strong>128 g</strong> a day.</li><li>High end: 80 × 2.2 = <strong>176 g</strong> a day.</li><li>He picks a middle-of-the-road target of 130 g, which is 130 × 4 = 520 kcal.</li><li>Spread over four meals, that is about <strong>32–33 g of protein per meal</strong>.</li></ol>
+<p>In pounds the sum is the same: 176 lb × 0.73 = 128 g. A common gym rule of thumb, “1 gram per pound”, gives 176 g here. That is the top of the evidence-based range, not a requirement.</p>
+<p>To see where those 520 kcal fit in a whole day, set a calorie target with the ${L('tdee-calculator', 'TDEE calculator')} and split it with the ${L('macro-calculator', 'macro calculator')}. Our guide on ${L('blog/how-to-calculate-macros', 'how to calculate macros')} shows protein, fat and carbs worked out together.</p>` },
+      { h2: 'Current weight or goal weight?', html: `<p>The per-kilogram ranges were measured mostly in people of average build. If you carry a lot of excess body fat, multiplying your full weight gives a number that is higher than you need and hard to eat.</p>
+<p>For example, someone who weighs 120 kg and aims to reach 90 kg, eating in a deficit at 1.8 g/kg, would get 216 g from their current weight but <strong>162 g</strong> from their goal weight. The goal-weight figure is the sensible one. If you know your body fat percentage, you can also base the target on lean body mass; the ${L('body-fat-calculator', 'body fat calculator')} estimates it with a tape measure.</p>` },
+      { h2: 'How much protein per meal', html: `<p>Your daily total matters most, but spreading it out helps. A practical target is <strong>about 0.4 g/kg per meal over three to five meals</strong>, which works out at roughly 20–40 g for most adults. For our 80 kg lifter, 0.4 × 80 = 32 g per meal, and four meals reach 128 g.</p>
+<p>Here is what about 130 g looks like as food. Amounts are typical label values and vary by brand and cut:</p>
+${table(['Meal', 'Food', 'Protein'], [['Breakfast', '3 large eggs + 1 cup (240 ml) milk', 'about 26 g'], ['Snack', '170 g pot of plain Greek yogurt', 'about 17 g'], ['Lunch', '150 g cooked chicken breast', 'about 46 g'], ['Dinner', '150 g cooked salmon', 'about 33 g'], ['Snack', '2 tbsp peanut butter', 'about 7 g'], ['Total', '', 'about 129 g']])}
+<p>Plant-based eaters can reach the same totals. One cup of cooked lentils has about 18 g of protein and 100 g of firm tofu around 15 g. Mixing sources over the day (beans, lentils, soy, grains, nuts) covers all the essential amino acids. A protein shake counts like any other food; one scoop of whey or plant powder is usually 20–25 g.</p>` },
+      { h2: 'Too little, too much and when to ask a doctor', html: `<p>Signs that intake may be too low include slow recovery from training, losing strength during a diet and feeling hungry soon after meals. For most healthy adults, intakes up to about 2 g/kg are well studied and considered safe. US dietary guidance puts protein at <strong>10–35% of calories</strong> for adults; 130 g on a 2,250 kcal plan is about 23%, comfortably inside that range.</p>
+<ul><li><strong>Kidney disease:</strong> follow your doctor’s protein advice rather than these ranges.</li><li><strong>Pregnancy and breastfeeding:</strong> needs go up; the RDA in pregnancy is about 71 g a day, and your midwife or doctor can advise.</li><li><strong>Children and teenagers</strong> have different requirements and should not use adult sports targets.</li></ul>
+<p>If you train for strength, our guide on ${L('blog/how-to-calculate-one-rep-max', 'how to calculate one rep max')} helps you set training weights to match.</p>
+<p class="text-sm text-muted">General information for healthy adults, not medical advice. Talk to a doctor or registered dietitian before major diet changes, especially if you have a health condition.</p>` },
+    ],
+    faqs: [
+      { q: 'How much protein do I need per day to build muscle?', a: 'About 1.6–2.2 g per kg of body weight (0.73–1.0 g per lb), combined with resistance training. For a 70 kg person that is 112–154 g a day. Most of the benefit comes by about 1.6 g/kg.' },
+      { q: 'Is 100 g of protein a day enough?', a: 'It depends on your weight and goal. 100 g is well above the RDA for anyone under 125 kg, and it covers regular exercise for most adults. For building muscle it suits someone around 60 kg; a heavier lifter would usually aim higher.' },
+      { q: 'How do I calculate protein per day in pounds?', a: 'Multiply your weight in pounds by 0.36 for the RDA, about 0.5–0.64 with regular exercise or 0.73–1.0 to build muscle. A 180 lb person building muscle needs about 131–180 g a day.' },
+    ],
+  },
 ];
 
 export const postBySlug = new Map(posts.map((p) => [p.slug, p]));
