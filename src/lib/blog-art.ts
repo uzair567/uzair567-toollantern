@@ -581,7 +581,44 @@ function protein() {
     `<g transform="translate(960 250) rotate(30)"><ellipse cx="0" cy="0" rx="26" ry="36" fill="#c7ced8" ${S}/><rect x="-8" y="34" width="16" height="140" rx="8" fill="#c7ced8" ${S}/></g>`);
 }
 
+function bmi() {
+  // a bathroom scale in front of a wall height chart, with a tape measure, a heart and a balance of two weights
+  const ticks = Array.from({ length: 15 }, (_, i) => {
+    const y = 110 + i * 26;
+    return `<path d="M246 ${y} L${i % 2 ? 266 : 284} ${y}" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
+  }).join('');
+  const dial = Array.from({ length: 9 }, (_, i) => {
+    const a = Math.PI * (1.1 + i * 0.1), x1 = 600 + Math.cos(a) * 62, y1 = 418 + Math.sin(a) * 62, x2 = 600 + Math.cos(a) * 76, y2 = 418 + Math.sin(a) * 76;
+    return `<path d="M${x1.toFixed(0)} ${y1.toFixed(0)} L${x2.toFixed(0)} ${y2.toFixed(0)}" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
+  }).join('');
+  return wrap('#e4e9ff',
+    `<ellipse cx="600" cy="548" rx="480" ry="24" fill="${INK}" opacity=".08"/>` +
+    // wall height chart (left)
+    `<rect x="210" y="90" width="110" height="420" rx="16" fill="#fff" ${S}/>` + ticks +
+    `<rect x="210" y="226" width="110" height="130" fill="#bfe8c9" opacity=".8"/><rect x="210" y="90" width="110" height="420" rx="16" fill="none" ${S}/>` +
+    // head-board slider
+    `<rect x="190" y="200" width="190" height="24" rx="8" fill="${AMBER}" ${S}/>` +
+    // bathroom scale (centre)
+    `<rect x="430" y="380" width="340" height="140" rx="40" fill="#fff" ${S}/>` +
+    `<path d="M524 418 A76 76 0 0 1 676 418 Z" fill="#f2f4f7" ${S}/>` + dial +
+    `<path d="M548 418 A52 52 0 0 1 572 374" fill="none" stroke="#9cc8ff" stroke-width="12"/><path d="M572 374 A52 52 0 0 1 630 372" fill="none" stroke="#6ab04c" stroke-width="12"/><path d="M630 372 A52 52 0 0 1 652 418" fill="none" stroke="#ff6b6b" stroke-width="12"/>` +
+    `<path d="M600 418 L622 372" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><circle cx="600" cy="418" r="9" fill="${INK}"/>` +
+    `<ellipse cx="520" cy="478" rx="44" ry="18" fill="#e4e9ff" stroke="${INK}" stroke-width="4"/><ellipse cx="680" cy="478" rx="44" ry="18" fill="#e4e9ff" stroke="${INK}" stroke-width="4"/>` +
+    // tape measure (front left)
+    `<g transform="translate(300 470)"><circle cx="0" cy="0" r="46" fill="${AMBER}" ${S}/><circle cx="0" cy="0" r="14" fill="#fff" stroke="${INK}" stroke-width="5"/>` +
+    `<path d="M40 22 L150 30 L148 52 L36 44 Z" fill="#ffe08a" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M62 28 L61 38 M84 30 L83 40 M106 31 L105 41 M128 33 L127 43" stroke="${INK}" stroke-width="3"/></g>` +
+    // heart (upper right)
+    `<path d="M880 230 C880 190 830 180 815 212 C800 180 750 190 750 230 C750 270 815 300 815 318 C815 300 880 270 880 230 Z" fill="#ff6b6b" ${S}/>` +
+    `<path d="M772 236 L798 236 L808 216 L822 256 L832 236 L858 236" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>` +
+    // balance with two kettlebell weights (right)
+    `<g transform="translate(900 330)"><path d="M70 0 L70 170 M30 170 L110 170" ${S}/><path d="M0 30 L140 30" ${S}/>` +
+    `<path d="M0 30 L-14 76 M0 30 L14 76 M140 30 L126 76 M140 30 L154 76" stroke="${INK}" stroke-width="4"/>` +
+    `<path d="M-24 76 L24 76 Q20 98 0 98 Q-20 98 -24 76 Z" fill="${BLUE}" ${S}/><path d="M116 76 L164 76 Q160 98 140 98 Q120 98 116 76 Z" fill="${BLUE}" ${S}/>` +
+    `<circle cx="70" cy="30" r="10" fill="${AMBER}" stroke="${INK}" stroke-width="5"/></g>`);
+}
+
 export const covers: Record<string, { svg: () => string; alt: string }> = {
+  'what-is-a-healthy-bmi': { svg: bmi, alt: 'Illustration of a bathroom scale with a dial pointing into the green zone, a wall height chart with a sliding head bar, a tape measure, a heart with a pulse line and a balance scale' },
   'how-much-protein-do-i-need-per-day': { svg: protein, alt: 'Illustration of high-protein foods: a shaker bottle with a scoop of powder, a carton of eggs, a salmon fillet on a cutting board and a bowl of lentils with a spoon' },
   'how-to-calculate-one-rep-max': { svg: oneRepMax, alt: 'Illustration of a loaded barbell with red, blue and amber plates on a wooden lifting platform, with a chalk bowl, a dumbbell, a card tallying five reps and a rising green arrow' },
   'how-many-bags-of-mulch-in-a-yard': { svg: mulch, alt: 'Illustration of a mulch pile next to 2 and 3 cubic foot mulch bags and a one-cubic-yard cube' },
@@ -661,6 +698,9 @@ const navyFig = `<svg viewBox="0 0 640 360" role="img" xmlns="http://www.w3.org/
 <text x="370" y="258">Hips (women only)</text><text x="370" y="278" font-size="13" font-weight="500" opacity=".75">widest part of the buttocks</text></svg>`;
 
 export const figures: Record<string, Record<string, { svg: string; caption: string; alt: string }>> = {
+  'what-is-a-healthy-bmi': {
+    'Healthy weight for your height': { svg: barChart([{ label: '5 ft 0 in · 152 cm', value: 57.8, text: '43–58' }, { label: '5 ft 3 in · 160 cm', value: 63.8, text: '47–64' }, { label: '5 ft 6 in · 168 cm', value: 70.0, text: '52–70' }, { label: '5 ft 9 in · 175 cm', value: 76.5, text: '57–77' }, { label: '6 ft 0 in · 183 cm', value: 83.3, text: '62–83' }, { label: '6 ft 3 in · 190 cm', value: 90.4, text: '67–90' }], ' kg'), caption: 'Weight range that gives a BMI of 18.5–24.9 at each height. Bars show the top of the range.', alt: 'Bar chart of healthy adult weight by height: 43–58 kg at 5 ft 0 in, 47–64 kg at 5 ft 3 in, 52–70 kg at 5 ft 6 in, 57–77 kg at 5 ft 9 in, 62–83 kg at 6 ft 0 in and 67–90 kg at 6 ft 3 in' },
+  },
   'how-much-protein-do-i-need-per-day': {
     'Protein needs by goal': { svg: barChart([{ label: 'Inactive (RDA)', value: 56, text: '56' }, { label: 'Regular exercise', value: 98, text: '77–98' }, { label: 'Endurance training', value: 112, text: '84–112' }, { label: 'Building muscle', value: 154, text: '112–154' }, { label: 'Losing fat, training', value: 168, text: '126–168' }], ' g'), caption: 'Daily protein for a 70 kg (154 lb) adult by goal. Bars show the top of each range.', alt: 'Bar chart of daily protein for a 70 kg adult: 56 g inactive, 77–98 g with regular exercise, 84–112 g for endurance, 112–154 g to build muscle and 126–168 g while losing fat' },
   },

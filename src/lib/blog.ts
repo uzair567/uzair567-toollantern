@@ -971,6 +971,45 @@ ${table(['Meal', 'Food', 'Protein'], [['Breakfast', '3 large eggs + 1 cup (240 m
       { q: 'How do I calculate protein per day in pounds?', a: 'Multiply your weight in pounds by 0.36 for the RDA, about 0.5–0.64 with regular exercise or 0.73–1.0 to build muscle. A 180 lb person building muscle needs about 131–180 g a day.' },
     ],
   },
+  {
+    slug: 'what-is-a-healthy-bmi',
+    title: 'What Is a Healthy BMI? Ranges, Chart and Limits',
+    metaDescription: 'What is a healthy BMI? The adult ranges, a healthy-weight-by-height chart, a worked example, lower Asian cut-offs and what BMI cannot tell you.',
+    focusKeyword: 'what is a healthy bmi',
+    h1: 'What is a healthy BMI?',
+    published: '2026-12-06', updated: '2026-12-06',
+    tools: ['bmi-calculator', 'body-fat-calculator', 'ideal-weight-calculator'],
+    summary: 'For most adults a healthy BMI is 18.5 to 24.9. Under 18.5 is underweight, 25 to 29.9 overweight and 30 or more obesity. Many health bodies use lower cut-offs (23 and 27.5) for people of South Asian, Chinese and some other Asian backgrounds. BMI is a screening number only: it cannot tell muscle from fat, so check your waist measurement too.',
+    body: [
+      { h2: 'The healthy BMI range for adults', html: `<p>Body mass index compares your weight with your height. The formula is:</p>
+<p class="formula">BMI = weight (kg) ÷ height (m)²</p>
+<p>In US units: <strong>BMI = 703 × weight (lb) ÷ height (in)²</strong>.</p>
+<p>The World Health Organization groups adult results like this, and most national health services use the same bands:</p>
+${table(['BMI', 'Category', 'What it usually means'], [['Below 18.5', 'Underweight', 'May point to too little energy or nutrition'], ['18.5–24.9', 'Healthy weight', 'Lowest average risk for most adults'], ['25–29.9', 'Overweight', 'Risk starts to rise, especially with a large waist'], ['30–34.9', 'Obesity class I', 'Clearly higher risk of type 2 diabetes and heart disease'], ['35–39.9', 'Obesity class II', 'Higher risk again'], ['40 and above', 'Obesity class III', 'Highest risk band']])}
+<p>So the short answer to “what is a healthy BMI?” is <strong>18.5 to 24.9</strong>. That band is not magic. It comes from large population studies in which people inside it had, on average, the lowest rates of weight-related illness. It tells you about risk across a group, not a verdict on one person. The ${L('bmi-calculator', 'BMI calculator')} shows your number, its band and the weight range that keeps you inside 18.5–24.9 at your height.</p>` },
+      { h2: 'Healthy weight for your height', html: `<p>Turning the range around gives a healthy weight band for any height: multiply your height in metres squared by 18.5 and by 24.9. Here it is worked out for common heights:</p>
+${table(['Height', 'Healthy weight (kg)', 'Healthy weight (lb)'], [['5 ft 0 in · 152 cm', '43.0–57.8 kg', '95–127 lb'], ['5 ft 3 in · 160 cm', '47.4–63.8 kg', '104–141 lb'], ['5 ft 6 in · 168 cm', '52.0–70.0 kg', '115–154 lb'], ['5 ft 9 in · 175 cm', '56.8–76.5 kg', '125–169 lb'], ['6 ft 0 in · 183 cm', '61.9–83.3 kg', '136–184 lb'], ['6 ft 3 in · 190 cm', '67.1–90.4 kg', '148–199 lb']])}
+<p>The band is wide on purpose. At 5 ft 9 in it spans more than 40 lb, because frame size, muscle and where you carry fat all vary. If you want one number instead of a range, the ${L('ideal-weight-calculator', 'ideal weight calculator')} compares the classic Devine, Robinson, Miller and Hamwi formulas, which usually land inside this band.</p>` },
+      { h2: 'Worked example: 165 cm and 72 kg', html: `<p>Take a woman who is 165 cm tall (about 5 ft 5 in) and weighs 72 kg (159 lb):</p>
+<ol><li>Height in metres squared: 1.65 × 1.65 = 2.7225.</li><li>BMI: 72 ÷ 2.7225 = <strong>26.4</strong>, which is in the overweight band.</li><li>Healthy range at her height: 2.7225 × 18.5 = 50.4 kg up to 2.7225 × 24.9 = <strong>67.8 kg</strong>.</li><li>Reaching the top of the healthy range would mean losing about 4.2 kg (9 lb), roughly 6% of her weight.</li></ol>
+<p>The same sum in US units: a man who is 5 ft 9 in (69 in) and weighs 190 lb has a BMI of 703 × 190 ÷ 69² = 703 × 190 ÷ 4,761 = <strong>28.1</strong>. The top of his healthy range is 24.9 × 4,761 ÷ 703 ≈ 169 lb.</p>
+<p>Before either of them sets a goal, though, the next two sections matter: a BMI of 26 or 28 means different things depending on waist size, muscle and ethnicity.</p>` },
+      { h2: 'Lower cut-offs for Asian adults', html: `<p>People of South Asian, Chinese, Japanese and some other Asian backgrounds tend to carry more body fat, and develop type 2 diabetes, at a lower BMI than white Europeans. A WHO expert consultation in 2004 therefore suggested extra action points at <strong>23</strong> and <strong>27.5</strong>. The UK’s NICE guidance (updated in 2022) recommends using 23–27.4 as overweight and 27.5 or above as obesity for people of South Asian, Chinese, other Asian, Middle Eastern, Black African and African-Caribbean family background.</p>
+<p>In practice, if one of those groups applies to you, a BMI of 23–24.9 is worth treating as an early warning rather than comfortably healthy. For the woman in the example above, that would mean an upper target of about 62.6 kg instead of 67.8 kg (2.7225 × 23).</p>` },
+      { h2: 'What BMI cannot tell you', html: `<p>BMI uses only two numbers, so it misses a lot:</p>
+<ul><li><strong>Muscle vs fat.</strong> A 1.80 m rugby player weighing 92 kg has a BMI of 28.4, “overweight”, even with little body fat. The ${L('body-fat-calculator', 'body fat calculator')} estimates fat percentage from a few tape measurements, which says far more for muscular people. Our guide to the ${L('blog/navy-tape-test-body-fat', 'Navy tape test')} explains how to measure.</li><li><strong>Where fat sits.</strong> Fat around the waist is more strongly linked to heart disease and diabetes than fat on the hips and thighs. Two people with the same BMI can have very different risk.</li><li><strong>Age.</strong> Older adults lose muscle, so a “healthy” BMI can hide low muscle mass. Some research suggests a BMI slightly above 25 is not linked to extra risk after about 65, but this is debated, and advice should come from a doctor.</li><li><strong>Children and teenagers.</strong> Under-18s are assessed with BMI-for-age percentile charts, not the adult bands.</li><li><strong>Pregnancy.</strong> BMI is not meaningful during pregnancy; pre-pregnancy BMI is used to guide weight gain instead.</li></ul>` },
+      { h2: 'Add a waist check', html: `<p>Because BMI misses fat distribution, health bodies pair it with a waist measurement. Measure around your middle, halfway between the bottom of your ribs and the top of your hip bones, after breathing out normally.</p>
+${table(['Measure', 'Lower risk', 'Higher risk'], [['Waist-to-height ratio (NICE)', 'Under 0.5', '0.5–0.59 raised; 0.6+ high'], ['Waist, men (US NIH)', '102 cm (40 in) or less', 'Over 102 cm (40 in)'], ['Waist, women (US NIH)', '88 cm (35 in) or less', 'Over 88 cm (35 in)']])}
+<p>The waist-to-height rule is easy to remember: <strong>keep your waist to less than half your height</strong>. For the 165 cm woman, that means under 82.5 cm. With a waist of 84 cm her ratio is 84 ÷ 165 = 0.51, just over the line. Together with a BMI of 26.4, that suggests modest weight loss would be worthwhile, which a BMI alone could not show as clearly.</p>
+<p>If you decide to change your weight, the ${L('tdee-calculator', 'TDEE calculator')} gives a daily calorie target, and our guide on ${L('blog/how-much-protein-do-i-need-per-day', 'how much protein you need per day')} helps keep muscle while you lose fat.</p>
+<p class="text-sm text-muted">General information for adults, not medical advice. A doctor can interpret your BMI alongside blood pressure, blood tests and family history.</p>` },
+    ],
+    faqs: [
+      { q: 'Is a BMI of 25 bad?', a: 'Not on its own. 25 is the start of the overweight band, where average risk begins to rise slowly. If your waist is under half your height and you are active, a BMI of 25 is usually not a concern. For people of Asian background, 23 is the suggested action point.' },
+      { q: 'What is a healthy BMI for a woman?', a: 'The same as for men: 18.5 to 24.9 for adults. Women naturally carry more body fat than men at the same BMI, which is why waist and body fat limits differ by sex while the BMI bands do not.' },
+      { q: 'Can you be healthy with a high BMI?', a: 'Sometimes. Muscular people often have a BMI over 25 with low body fat. But at a BMI of 30 or more, the average risk of diabetes, high blood pressure and joint problems is clearly higher, so it is worth checking waist size, blood pressure and blood tests with a doctor.' },
+    ],
+  },
 ];
 
 export const postBySlug = new Map(posts.map((p) => [p.slug, p]));

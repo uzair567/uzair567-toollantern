@@ -4,7 +4,6 @@ Rules: one guide per day at most, each tied to an existing calculator, 900–1,3
 original cover + figure in src/lib/blog-art.ts. Remove a line once its guide is published. Skip any topic that an
 existing guide already covers (check src/lib/blog.ts first).
 
-- what is a healthy BMI and its limits → bmi-calculator
 - markup vs margin explained → profit-margin-calculator, markup-calculator
 - how to calculate break-even point → break-even-calculator
 - PayPal fees explained (domestic vs international) → paypal-fee-calculator

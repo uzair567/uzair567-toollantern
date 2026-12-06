@@ -29,6 +29,8 @@ Drafts are created in Gmail and sent by Uzair. Never contact the same address tw
 | 2026-12-04 | Madonna University Library — "Dietetics & Nutrition: Online Resources" (Email a Librarian) | https://library.madonna.edu/dietetics/onlineresources | ref@madonna.edu | Calorie and BMR calculators for the Dietetics & Nutrition "Online Resources" guide |
 | 2026-12-05 | Iowa State University Extension — Spend Smart Eat Smart blog "How Much Protein Do I Need?" (Justine Hoover, RD) | https://spendsmart.extension.iastate.edu/spendsmart/2025/05/12/how-much-protein-do-i-need/ | foodsavings@iastate.edu | A resource for "How Much Protein Do I Need?" |
 | 2026-12-05 | Algonquin College Library — Fitness and Health Promotion "Web Resources" (website feedback address) | https://algonquincollege.libguides.com/fitness-health/web | library@algonquincollege.com | Suggestion for the Fitness and Health Promotion "Web Resources" guide |
+| 2026-12-06 | Midwestern State University (MSU Texas) Wellness Center — "Wellness Center Health Parameters Information" (Angie Reay) | https://msutexas.edu/student-life/wellness-center/health-parameters.php | angie.reay@msutexas.edu | A BMI resource for the Health Parameters page |
+| 2026-12-06 | Texas Tech University Hospitality Services — Smart Choices "Tips, Tools & Calculators" | https://www.depts.ttu.edu/hospitality/smartchoices/tips.php | hospitality@ttu.edu | Suggestion for the Smart Choices "Tips, Tools & Calculators" page |
 
 Prospects with contact forms only (Uzair can paste a message himself):
 - Bowling Green State University Libraries "Food and Nutrition: Nutrition Basics & Calculators" — https://libguides.bgsu.edu/nutrition/basics (links CDC/NHLBI BMI calculators; Ask Us page only, no email)
@@ -37,3 +39,4 @@ Prospects with contact forms only (Uzair can paste a message himself):
 - IU Indianapolis Library — https://iu.libguides.com/factsandfigures/factsandfigures_calculators (Calculators & Converters guide; phone/contact page only, no email)
 - University of Missouri Libraries "Engineering Tool Box" — https://libraryguides.missouri.edu/generalengineering/toolbox (links EngineeringToolBox and eCalc; report-a-problem form only, no email)
 - Auburn University Libraries "Calculations and Conversion Tools" — https://libguides.auburn.edu/conversions (has a Suggestions/Feedback form: aub.ie/lib-suggestions)
+- UGA FACS Extension "Get Moving and Manage Weight" — https://www.fcs.uga.edu/extension/health-lose-weight-exercise (links CDC BMI calculators and NIH Body Weight Planner; "Contact Us" form only, contact Alison Berg)
