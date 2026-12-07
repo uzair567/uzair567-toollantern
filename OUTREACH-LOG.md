@@ -31,6 +31,7 @@ Drafts are created in Gmail and sent by Uzair. Never contact the same address tw
 | 2026-12-05 | Algonquin College Library — Fitness and Health Promotion "Web Resources" (website feedback address) | https://algonquincollege.libguides.com/fitness-health/web | library@algonquincollege.com | Suggestion for the Fitness and Health Promotion "Web Resources" guide |
 | 2026-12-06 | Midwestern State University (MSU Texas) Wellness Center — "Wellness Center Health Parameters Information" (Angie Reay) | https://msutexas.edu/student-life/wellness-center/health-parameters.php | angie.reay@msutexas.edu | A BMI resource for the Health Parameters page |
 | 2026-12-06 | Texas Tech University Hospitality Services — Smart Choices "Tips, Tools & Calculators" | https://www.depts.ttu.edu/hospitality/smartchoices/tips.php | hospitality@ttu.edu | Suggestion for the Smart Choices "Tips, Tools & Calculators" page |
+| 2026-12-07 | UW-Madison Division of Extension — Farm Management "Price discovery and what to charge" (Andy Larson) | https://farms.extension.wisc.edu/articles/price-discovery-and-what-to-charge | farms@extension.wisc.edu | Margin and break-even calculators for "Price discovery and what to charge" |
 
 Prospects with contact forms only (Uzair can paste a message himself):
 - Bowling Green State University Libraries "Food and Nutrition: Nutrition Basics & Calculators" — https://libguides.bgsu.edu/nutrition/basics (links CDC/NHLBI BMI calculators; Ask Us page only, no email)
@@ -40,3 +41,5 @@ Prospects with contact forms only (Uzair can paste a message himself):
 - University of Missouri Libraries "Engineering Tool Box" — https://libraryguides.missouri.edu/generalengineering/toolbox (links EngineeringToolBox and eCalc; report-a-problem form only, no email)
 - Auburn University Libraries "Calculations and Conversion Tools" — https://libguides.auburn.edu/conversions (has a Suggestions/Feedback form: aub.ie/lib-suggestions)
 - UGA FACS Extension "Get Moving and Manage Weight" — https://www.fcs.uga.edu/extension/health-lose-weight-exercise (links CDC BMI calculators and NIH Body Weight Planner; "Contact Us" form only, contact Alison Berg)
+- University of Maryland Extension "Matching Prices to Market Outlets" (Ginger S. Myers) — https://extension.umd.edu/resource/matching-prices-market-outlets (explains cost-margin pricing; no email on the page)
+- NYPL "Pricing Your Business Product or Service" guide — https://libguides.nypl.org/pricing_your_business_product_or_service (lists pricing resources; no email on the page)

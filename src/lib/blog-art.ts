@@ -617,7 +617,35 @@ function bmi() {
     `<circle cx="70" cy="30" r="10" fill="${AMBER}" stroke="${INK}" stroke-width="5"/></g>`);
 }
 
+function markupMargin() {
+  // a price tag on a string, a two-part bar (cost + profit) beside a pie with a 40% slice, a coin stack and a calculator
+  const coins = Array.from({ length: 5 }, (_, i) => `<ellipse cx="0" cy="${-i * 22}" rx="62" ry="20" fill="${AMBER}" ${S}/><path d="M-62 ${-i * 22} L-62 ${-i * 22 + 14} Q0 ${-i * 22 + 44} 62 ${-i * 22 + 14} L62 ${-i * 22}" fill="#f59e0b" ${S}/>`).join('');
+  const keys = Array.from({ length: 12 }, (_, i) => `<rect x="${22 + (i % 3) * 46}" y="${98 + Math.floor(i / 3) * 40}" width="34" height="28" rx="7" fill="${i === 11 ? AMBER : '#f2f4f7'}" stroke="${INK}" stroke-width="4"/>`).join('');
+  // pie: 40% slice starting at top
+  const a = 2 * Math.PI * 0.4, r = 110, cx = 0, cy = 0;
+  const x = cx + r * Math.sin(a), y = cy - r * Math.cos(a);
+  return wrap('#ffe9c7',
+    `<ellipse cx="600" cy="548" rx="490" ry="24" fill="${INK}" opacity=".08"/>` +
+    // stacked bar: cost (blue) + profit (green)
+    `<g transform="translate(250 120)"><rect x="0" y="150" width="130" height="270" rx="14" fill="${BLUE}" ${S}/><rect x="0" y="20" width="130" height="130" rx="14" fill="#6ab04c" ${S}/>` +
+    `<path d="M160 20 L190 20 L190 150 L160 150" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>` +
+    `<path d="M-30 20 L-50 20 L-50 420 L-30 420" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" opacity=".45"/></g>` +
+    // pie with 40% slice pulled out
+    `<g transform="translate(620 250)"><circle cx="0" cy="0" r="${r}" fill="#fff" ${S}/>` +
+    `<path d="M0 0 L0 ${-r} A${r} ${r} 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)} Z" fill="#6ab04c" ${S} transform="translate(14 -8)"/></g>` +
+    // price tag on a string
+    `<g transform="translate(850 110) rotate(14)"><path d="M0 0 L150 0 L150 210 L75 260 L0 210 Z" fill="#fff" ${S} transform="rotate(180 75 130)"/>` +
+    `<circle cx="75" cy="40" r="14" fill="#ffe9c7" stroke="${INK}" stroke-width="5"/><rect x="30" y="110" width="90" height="16" rx="8" fill="${INK}" opacity=".2"/><rect x="30" y="148" width="60" height="16" rx="8" fill="${INK}" opacity=".2"/>` +
+    `<circle cx="75" cy="200" r="22" fill="${AMBER}" stroke="${INK}" stroke-width="5"/></g>` +
+    `<path d="M913 160 Q880 90 900 20" fill="none" stroke="${INK}" stroke-width="4"/>` +
+    // coin stack
+    `<g transform="translate(620 500)">${coins}</g>` +
+    // calculator
+    `<g transform="translate(860 360) rotate(-8)"><rect x="0" y="0" width="182" height="270" rx="22" fill="${INK}"/><rect x="18" y="20" width="146" height="58" rx="10" fill="#cdeee0"/>${keys}</g>`);
+}
+
 export const covers: Record<string, { svg: () => string; alt: string }> = {
+  'markup-vs-margin': { svg: markupMargin, alt: 'Illustration of a bar split into a blue cost block and a green profit block, a pie chart with a 40% green slice pulled out, a price tag, a stack of gold coins and a calculator' },
   'what-is-a-healthy-bmi': { svg: bmi, alt: 'Illustration of a bathroom scale with a dial pointing into the green zone, a wall height chart with a sliding head bar, a tape measure, a heart with a pulse line and a balance scale' },
   'how-much-protein-do-i-need-per-day': { svg: protein, alt: 'Illustration of high-protein foods: a shaker bottle with a scoop of powder, a carton of eggs, a salmon fillet on a cutting board and a bowl of lentils with a spoon' },
   'how-to-calculate-one-rep-max': { svg: oneRepMax, alt: 'Illustration of a loaded barbell with red, blue and amber plates on a wooden lifting platform, with a chalk bowl, a dumbbell, a card tallying five reps and a rising green arrow' },
@@ -698,6 +726,9 @@ const navyFig = `<svg viewBox="0 0 640 360" role="img" xmlns="http://www.w3.org/
 <text x="370" y="258">Hips (women only)</text><text x="370" y="278" font-size="13" font-weight="500" opacity=".75">widest part of the buttocks</text></svg>`;
 
 export const figures: Record<string, Record<string, { svg: string; caption: string; alt: string }>> = {
+  'markup-vs-margin': {
+    'Markup to margin conversion chart': { svg: barChart([{ label: '20% margin', value: 25, text: '25%' }, { label: '30% margin', value: 42.9, text: '42.9%' }, { label: '40% margin', value: 66.7, text: '66.7%' }, { label: '50% margin', value: 100, text: '100%' }, { label: '60% margin', value: 150, text: '150%' }], ' markup'), caption: 'Markup needed to reach each gross margin. The gap widens fast: a 60% margin needs a 150% markup.', alt: 'Bar chart of the markup needed for each margin: 25% markup for a 20% margin, 42.9% for 30%, 66.7% for 40%, 100% for 50% and 150% for 60%' },
+  },
   'what-is-a-healthy-bmi': {
     'Healthy weight for your height': { svg: barChart([{ label: '5 ft 0 in · 152 cm', value: 57.8, text: '43–58' }, { label: '5 ft 3 in · 160 cm', value: 63.8, text: '47–64' }, { label: '5 ft 6 in · 168 cm', value: 70.0, text: '52–70' }, { label: '5 ft 9 in · 175 cm', value: 76.5, text: '57–77' }, { label: '6 ft 0 in · 183 cm', value: 83.3, text: '62–83' }, { label: '6 ft 3 in · 190 cm', value: 90.4, text: '67–90' }], ' kg'), caption: 'Weight range that gives a BMI of 18.5–24.9 at each height. Bars show the top of the range.', alt: 'Bar chart of healthy adult weight by height: 43–58 kg at 5 ft 0 in, 47–64 kg at 5 ft 3 in, 52–70 kg at 5 ft 6 in, 57–77 kg at 5 ft 9 in, 62–83 kg at 6 ft 0 in and 67–90 kg at 6 ft 3 in' },
   },

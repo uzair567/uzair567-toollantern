@@ -1010,6 +1010,53 @@ ${table(['Measure', 'Lower risk', 'Higher risk'], [['Waist-to-height ratio (NICE
       { q: 'Can you be healthy with a high BMI?', a: 'Sometimes. Muscular people often have a BMI over 25 with low body fat. But at a BMI of 30 or more, the average risk of diabetes, high blood pressure and joint problems is clearly higher, so it is worth checking waist size, blood pressure and blood tests with a doctor.' },
     ],
   },
+  {
+    slug: 'markup-vs-margin',
+    title: 'Markup vs Margin: The Difference, Formulas and Chart',
+    metaDescription: 'Markup vs margin explained: both formulas, a conversion chart, how to price for a target margin and the costly mistake of mixing them up.',
+    focusKeyword: 'markup vs margin',
+    h1: 'Markup vs margin: what is the difference?',
+    published: '2026-12-07', updated: '2026-12-07',
+    tools: ['profit-margin-calculator', 'markup-calculator', 'discount-calculator', 'break-even-calculator'],
+    summary: 'Markup and margin use the same profit but divide it by different numbers. Markup is profit ÷ cost; margin is profit ÷ selling price. An item that costs $30 and sells for $50 makes $20 profit: a 66.7% markup but a 40% margin. Markup is always the bigger number, and a 100% markup equals a 50% margin.',
+    body: [
+      { h2: 'The one-line difference', html: `<p>Both numbers start from the same profit, the selling price minus what the item cost you. The only difference is what you divide that profit by:</p>
+<p class="formula">Markup = (price − cost) ÷ cost × 100</p>
+<p class="formula">Margin = (price − cost) ÷ price × 100</p>
+<p><strong>Markup</strong> answers “how much did I add on top of my cost?” <strong>Margin</strong> answers “how much of each sale do I keep?” Because the price is always larger than the cost when you make a profit, margin is always the smaller of the two percentages. Margin can never reach 100% (that would mean the item cost nothing), while markup has no upper limit.</p>
+<p>The ${L('profit-margin-calculator', 'profit margin calculator')} shows both numbers from a cost and a price, and the ${L('markup-calculator', 'markup calculator')} works forward from cost to a selling price.</p>` },
+      { h2: 'Worked example: a $30 item sold for $50', html: `<p>Say you buy a product for $30 and sell it for $50:</p>
+<ol><li>Profit: $50 − $30 = <strong>$20</strong>.</li><li>Markup: $20 ÷ $30 = 0.667, so <strong>66.7%</strong>.</li><li>Margin: $20 ÷ $50 = 0.40, so <strong>40%</strong>.</li></ol>
+<p>Same sale, same $20, two very different percentages. Neither is wrong. They just describe the profit from different starting points. Problems begin only when someone quotes one and the listener hears the other.</p>
+<p>Note that both figures here are <em>gross</em>: they cover the cost of the goods only. Shipping, payment fees, rent and wages come out later. If you sell online, the ${L('stripe-fee-calculator', 'Stripe fee')} and ${L('paypal-fee-calculator', 'PayPal fee')} calculators show how much of that $20 a payment processor takes.</p>` },
+      { h2: 'Markup to margin conversion chart', html: `<p>You can switch between the two without knowing the cost or price at all:</p>
+<p class="formula">Margin = markup ÷ (1 + markup)</p>
+<p class="formula">Markup = margin ÷ (1 − margin)</p>
+<p>Use decimals in these formulas (40% = 0.40). Here are the common pairs, worked out:</p>
+${table(['Markup', 'Margin', 'Price for a $10 cost'], [['10%', '9.1%', '$11.00'], ['20%', '16.7%', '$12.00'], ['25%', '20%', '$12.50'], ['33.3%', '25%', '$13.33'], ['42.9%', '30%', '$14.29'], ['50%', '33.3%', '$15.00'], ['66.7%', '40%', '$16.67'], ['100%', '50%', '$20.00'], ['150%', '60%', '$25.00'], ['200%', '66.7%', '$30.00'], ['300%', '75%', '$40.00']])}
+<p>Two pairs are worth remembering. A <strong>100% markup is a 50% margin</strong>; in retail this is called “keystone” pricing, where a shop doubles the wholesale cost. And a <strong>25% margin needs a 33.3% markup</strong>, which is why small percentage targets on the margin side turn into noticeably larger numbers on the markup side.</p>` },
+      { h2: 'How to price for a target margin', html: `<p>Most businesses set goals as a margin (“we need 40% gross margin”) but buy stock at a cost. To get from one to the other, divide the cost by one minus the margin:</p>
+<p class="formula">Price = cost ÷ (1 − target margin)</p>
+<p>For a 40% margin on a $30 item: $30 ÷ (1 − 0.40) = $30 ÷ 0.60 = <strong>$50</strong>. Check it: $20 profit ÷ $50 price = 40%.</p>
+<p>If you think in markup instead, multiply: <strong>price = cost × (1 + markup)</strong>. A 66.7% markup on $30 gives $30 × 1.667 = $50, the same answer.</p>
+<p>Another example with a less round number: an item costs $12 and you want a 35% margin. $12 ÷ 0.65 = <strong>$18.46</strong>. That is a markup of 53.8%, and the table above shows the same pair (35% margin, 53.8% markup).</p>` },
+      { h2: 'The costly mix-up', html: `<p>The most common pricing mistake is to want a certain margin but apply that percentage as a markup. Suppose you want a 40% margin on the $30 item and simply add 40%:</p>
+${table(['', 'Added 40% to cost (wrong)', 'Divided by 0.60 (right)'], [['Selling price', '$42.00', '$50.00'], ['Profit per sale', '$12.00', '$20.00'], ['Actual margin', '28.6%', '40%'], ['Profit on 500 sales', '$6,000', '$10,000']])}
+<p>Adding 40% to cost only delivers a 28.6% margin, and over 500 sales the gap is $4,000. The same trap catches people the other way round: a supplier who says “we work on a 50% margin” is charging a 100% markup on their cost, not 50%.</p>
+<p>When you talk to buyers, suppliers or accountants, say which one you mean. “40% margin” and “40% markup” are different prices.</p>` },
+      { h2: 'What discounts do to your margin', html: `<p>Discounts come off the price, so they eat into margin faster than people expect. Take the $50 item that cost $30 and put it on sale at 20% off:</p>
+<ol><li>New price: $50 × 0.80 = $40.</li><li>Profit: $40 − $30 = $10, down from $20.</li><li>Margin: $10 ÷ $40 = <strong>25%</strong>, down from 40%.</li></ol>
+<p>A 20% discount halved the profit on each sale. To earn the same $20 you would need to sell twice as many units during the sale. The ${L('discount-calculator', 'discount calculator')} gives the sale price, and the ${L('break-even-calculator', 'break-even calculator')} shows how many sales cover your fixed costs at the lower profit per unit.</p>
+<p>Percentages that change can be confusing in general; our guide on ${L('blog/how-to-calculate-percentage-increase', 'how to calculate percentage increase')} explains why a rise and a fall of the same percentage do not cancel out, which is the same effect at work here.</p>` },
+      { h2: 'Which one should you use?', html: `<ul><li><strong>Use margin</strong> for reporting and goals. Accounts, investors and most industry benchmarks quote gross margin, because it tells you what share of revenue is left to pay overheads.</li><li><strong>Use markup</strong> when setting prices from a cost, especially with many products. It is one multiplication: cost × 1.5 for a 50% markup.</li><li><strong>Use both</strong> when you set prices with markup but are judged on margin. Keep the conversion chart handy, or let the calculators do it.</li></ul>
+<p>Whichever you pick, use the same one consistently across your price list and spreadsheets, and label the column.</p>` },
+    ],
+    faqs: [
+      { q: 'Is a 50% markup the same as a 50% margin?', a: 'No. A 50% markup on a $10 cost gives a $15 price and a 33.3% margin. A 50% margin needs a 100% markup: a $10 cost sold for $20.' },
+      { q: 'How do I convert markup to margin?', a: 'Divide the markup by one plus the markup, using decimals. A 25% markup is 0.25 ÷ 1.25 = 0.20, a 20% margin. To go back, divide the margin by one minus the margin: 0.20 ÷ 0.80 = 0.25.' },
+      { q: 'Why is markup always higher than margin?', a: 'Both use the same profit, but markup divides it by the cost and margin divides it by the selling price. When you make a profit the price is bigger than the cost, so dividing by the price gives the smaller percentage.' },
+    ],
+  },
 ];
 
 export const postBySlug = new Map(posts.map((p) => [p.slug, p]));
