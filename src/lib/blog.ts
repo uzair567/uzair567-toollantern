@@ -1057,6 +1057,48 @@ ${table(['', 'Added 40% to cost (wrong)', 'Divided by 0.60 (right)'], [['Selling
       { q: 'Why is markup always higher than margin?', a: 'Both use the same profit, but markup divides it by the cost and margin divides it by the selling price. When you make a profit the price is bigger than the cost, so dividing by the price gives the smaller percentage.' },
     ],
   },
+  {
+    slug: 'how-to-calculate-break-even-point',
+    title: 'How to Calculate Break-Even Point (Formula + Examples)',
+    metaDescription: 'How to calculate break-even point in units and sales: the formula, a worked example with real costs, a price table and how to add a profit target.',
+    focusKeyword: 'how to calculate break-even point',
+    h1: 'How to calculate break-even point',
+    published: '2026-12-08', updated: '2026-12-08',
+    tools: ['break-even-calculator', 'profit-margin-calculator', 'markup-calculator', 'stripe-fee-calculator'],
+    summary: 'Break-even units = fixed costs ÷ (price − variable cost per unit). The part in brackets is the contribution margin: what each sale puts towards your fixed costs. With $3,600 of monthly fixed costs, a $28 price and $10.81 of variable cost per item, each sale contributes $17.19, so you need 3,600 ÷ 17.19 = 209.4, rounded up to 210 sales a month.',
+    body: [
+      { h2: 'The break-even formula', html: `<p>Your break-even point is the number of sales at which total revenue exactly covers total costs. You make no profit and no loss. Every sale after that point adds profit; every sale short of it leaves part of your fixed costs unpaid.</p>
+<p class="formula">Break-even units = fixed costs ÷ (price − variable cost per unit)</p>
+<p>The formula needs three numbers, all for the same period (usually a month):</p>
+<ul><li><strong>Fixed costs</strong> stay the same whether you sell one item or a thousand: rent, software subscriptions, insurance, loan repayments, salaries.</li><li><strong>Price</strong> is what the customer pays per unit, before any tax you collect for the government.</li><li><strong>Variable cost per unit</strong> is what each extra sale costs you: materials, packaging, shipping you pay for, and payment processing fees.</li></ul>
+<p><strong>Price − variable cost</strong> is called the <em>contribution margin</em>. It is the slice of each sale left over to pay the fixed costs. Once those are covered, the same slice becomes profit. The ${L('break-even-calculator', 'break-even calculator')} does the division and rounds up for you.</p>` },
+      { h2: 'Worked example: a small T-shirt shop', html: `<p>Say you print and sell T-shirts online for $28 each. Your fixed costs are $3,600 a month (studio rent, a heat press on finance, your website and design software). Each shirt has these variable costs:</p>
+${table(['Variable cost', 'Per shirt'], [['Blank shirt', '$6.50'], ['Ink and transfer film', '$2.00'], ['Mailer bag and label', '$1.20'], ['Card fee (2.9% + 30¢ on $28)', '$1.11'], ['Total variable cost', '$10.81']])}
+<ol><li>Contribution margin: $28.00 − $10.81 = <strong>$17.19</strong> per shirt.</li><li>Break-even units: $3,600 ÷ $17.19 = 209.4.</li><li>Round <strong>up</strong> to <strong>210 shirts a month</strong>. You cannot sell 0.4 of a shirt, and 209 would still leave you a few dollars short.</li></ol>
+<p>Do not forget the payment fee. It looks small, but leaving it out here would make the break-even point 197 shirts instead of 210, which is 13 sales of false comfort every month. The ${L('stripe-fee-calculator', 'Stripe fee calculator')} shows the exact fee for your price and country.</p>` },
+      { h2: 'Break-even point in sales dollars', html: `<p>If you sell many products at different prices, counting units gets awkward. Work in revenue instead, using the <em>contribution margin ratio</em>:</p>
+<p class="formula">Contribution margin ratio = (price − variable cost) ÷ price</p>
+<p class="formula">Break-even sales = fixed costs ÷ contribution margin ratio</p>
+<p>For the T-shirt shop: $17.19 ÷ $28 = 0.614, so 61.4% of every dollar of sales goes towards fixed costs. $3,600 ÷ 0.614 = <strong>$5,865 of sales a month</strong>. That matches 209.4 shirts × $28; selling the full 210 shirts brings in $5,880.</p>
+<p>With a mix of products, use the average contribution margin ratio across your sales. The ${L('profit-margin-calculator', 'profit margin calculator')} gives the margin for each product so you can check which ones pull the average up or down.</p>` },
+      { h2: 'How price changes the break-even point', html: `<p>Price has the biggest effect on break-even because every extra dollar goes straight into the contribution margin (minus the small percentage the card processor keeps). Here is the same shop, with the same costs, at different prices:</p>
+${table(['Price', 'Variable cost', 'Contribution', 'Break-even shirts', 'Break-even sales'], [['$24', '$10.70', '$13.30', '271', '$6,504'], ['$26', '$10.75', '$15.25', '237', '$6,162'], ['$28', '$10.81', '$17.19', '210', '$5,880'], ['$30', '$10.87', '$19.13', '189', '$5,670'], ['$32', '$10.93', '$21.07', '171', '$5,472'], ['$35', '$11.02', '$23.98', '151', '$5,285']])}
+<p>Dropping from $28 to $24, a cut of about 14%, raises the break-even point from 210 to 271 shirts: 29% more sales just to stand still. Raising the price to $32 brings it down to 171. Whether customers will pay more is a separate question, but the table shows why small price changes matter. If you set prices by adding a percentage to cost, the ${L('markup-calculator', 'markup calculator')} turns a markup into a price.</p>` },
+      { h2: 'Adding a profit target', html: `<p>Breaking even only means the business stops losing money. To find the sales you need for a set profit, add the profit to the fixed costs:</p>
+<p class="formula">Units for a target profit = (fixed costs + target profit) ÷ contribution margin</p>
+<p>If the T-shirt shop wants $2,000 profit a month: ($3,600 + $2,000) ÷ $17.19 = 325.8, so <strong>326 shirts</strong>. If you are the owner and pay yourself from that profit, you can instead put your target pay into fixed costs; the answer is the same.</p>
+<p>Once you know your real sales, the <strong>margin of safety</strong> tells you how far they could fall before you start losing money. At 300 shirts a month: (300 − 210) ÷ 300 = <strong>30%</strong>. Sales could drop by almost a third before the month turns into a loss. Monthly profit at 300 shirts is 300 × $17.19 − $3,600 = $1,556.</p>` },
+      { h2: 'What a sale or discount does to break-even', html: `<p>Discounts come off the price but not off your costs, so the contribution margin shrinks fast. Run the shop at 20% off ($22.40 a shirt):</p>
+<ol><li>Variable cost: $9.70 + the card fee on $22.40 ($0.95) = $10.65.</li><li>Contribution: $22.40 − $10.65 = $11.75, down from $17.19.</li><li>Break-even: $3,600 ÷ $11.75 = 306.4, so <strong>307 shirts</strong> instead of 210.</li></ol>
+<p>A 20% discount needs 46% more sales just to break even. Our guide on ${L('blog/markup-vs-margin', 'markup vs margin')} walks through the same effect from the margin side, and the guide on ${L('blog/how-to-calculate-percentage-increase', 'how to calculate percentage increase')} shows how to work out changes like that 46%.</p>` },
+      { h2: 'Common mistakes', html: `<ul><li><strong>Mixing periods.</strong> Yearly insurance with monthly sales gives a nonsense answer. Divide annual costs by 12 first.</li><li><strong>Leaving out per-sale fees.</strong> Card fees, marketplace commissions and shipping you pay for are variable costs.</li><li><strong>Rounding down.</strong> Always round break-even units up to the next whole unit.</li><li><strong>Ignoring costs that step up.</strong> If selling more than 400 shirts means hiring help, your fixed costs jump at that point. Recalculate for each level.</li><li><strong>Treating break-even as a goal.</strong> It is the floor. Plan for a margin of safety above it.</li></ul>` },
+    ],
+    faqs: [
+      { q: 'What is the formula for break-even point?', a: 'Break-even units = fixed costs ÷ (price − variable cost per unit). For sales in dollars, divide fixed costs by the contribution margin ratio, which is (price − variable cost) ÷ price.' },
+      { q: 'Should break-even units be rounded up or down?', a: 'Up. If the formula gives 209.4, selling 209 units still leaves part of your fixed costs unpaid, so the break-even point is 210 units.' },
+      { q: 'How can I lower my break-even point?', a: 'Raise the price, cut the variable cost per unit (cheaper supplies, lower fees, better shipping rates) or cut fixed costs. In the example, a $1 cut in variable cost brings break-even from 210 to 198 shirts, while cutting fixed costs by $600 brings it to 175.' },
+    ],
+  },
 ];
 
 export const postBySlug = new Map(posts.map((p) => [p.slug, p]));

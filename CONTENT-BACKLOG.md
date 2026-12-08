@@ -4,7 +4,6 @@ Rules: one guide per day at most, each tied to an existing calculator, 900–1,3
 original cover + figure in src/lib/blog-art.ts. Remove a line once its guide is published. Skip any topic that an
 existing guide already covers (check src/lib/blog.ts first).
 
-- how to calculate break-even point → break-even-calculator
 - PayPal fees explained (domestic vs international) → paypal-fee-calculator
 - Stripe fees explained → stripe-fee-calculator
 - how to calculate a discount and sale price → discount-calculator

@@ -644,7 +644,36 @@ function markupMargin() {
     `<g transform="translate(860 360) rotate(-8)"><rect x="0" y="0" width="182" height="270" rx="22" fill="${INK}"/><rect x="18" y="20" width="146" height="58" rx="10" fill="#cdeee0"/>${keys}</g>`);
 }
 
+function breakEven() {
+  // a chart board where a rising cost line (starting at fixed costs) meets a revenue line at an amber dot,
+  // loss area shaded red before the crossing and profit area green after, beside a folded T-shirt, a parcel box and coins
+  const coins = Array.from({ length: 4 }, (_, i) => `<ellipse cx="0" cy="${-i * 22}" rx="58" ry="19" fill="${AMBER}" ${S}/><path d="M-58 ${-i * 22} L-58 ${-i * 22 + 13} Q0 ${-i * 22 + 42} 58 ${-i * 22 + 13} L58 ${-i * 22}" fill="#f59e0b" ${S}/>`).join('');
+  // chart coordinates inside the board: origin (60, 330), x to 560, y up to 40
+  const X0 = 60, Y0 = 330, cost = (t: number) => Y0 - 100 - t * 110, rev = (t: number) => Y0 - t * 280;
+  const tx = 100 / 170; // crossing where rev = cost: 280t = 100 + 110t
+  const px = (t: number) => X0 + t * 500;
+  const cx = px(tx), cy = rev(tx);
+  return wrap('#e3efff',
+    `<ellipse cx="600" cy="552" rx="500" ry="24" fill="${INK}" opacity=".08"/>` +
+    `<g transform="translate(130 110)"><rect x="0" y="0" width="620" height="400" rx="28" fill="#fff" ${S}/>` +
+    `<path d="M${X0} ${cost(0)} L${cx.toFixed(1)} ${cy.toFixed(1)} L${X0} ${Y0} Z" fill="#ff6b6b" opacity=".28"/>` +
+    `<path d="M${cx.toFixed(1)} ${cy.toFixed(1)} L${px(1)} ${rev(1)} L${px(1)} ${cost(1)} Z" fill="#6ab04c" opacity=".35"/>` +
+    `<path d="M${X0} 40 L${X0} ${Y0} L${px(1) + 20} ${Y0}" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>` +
+    `<path d="M${X0} ${cost(0)} L${px(1)} ${cost(1)}" stroke="${BLUE}" stroke-width="10" stroke-linecap="round"/>` +
+    `<path d="M${X0} ${Y0} L${px(1)} ${rev(1)}" stroke="#2f9e44" stroke-width="10" stroke-linecap="round"/>` +
+    `<path d="M${cx.toFixed(1)} ${cy.toFixed(1)} L${cx.toFixed(1)} ${Y0}" stroke="${INK}" stroke-width="4" stroke-dasharray="10 10" opacity=".5"/>` +
+    `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="20" fill="${AMBER}" ${S}/></g>` +
+    // folded T-shirt
+    `<g transform="translate(830 120)"><path d="M40 0 L90 0 Q110 26 130 0 L180 0 L220 50 L190 82 L170 66 L170 200 L50 200 L50 66 L30 82 L0 50 Z" fill="${AMBER}" ${S}/>` +
+    `<path d="M90 0 Q110 26 130 0" fill="none" stroke="${INK}" stroke-width="5"/><circle cx="110" cy="120" r="26" fill="#fff" stroke="${INK}" stroke-width="5"/></g>` +
+    // parcel box
+    `<g transform="translate(820 360)"><path d="M0 40 L90 0 L180 40 L90 80 Z" fill="#e0b27a" ${S}/><path d="M0 40 L90 80 L90 180 L0 140 Z" fill="#c98d4f" ${S}/><path d="M180 40 L90 80 L90 180 L180 140 Z" fill="#b47b52" ${S}/>` +
+    `<path d="M45 20 L135 60" stroke="#fff" stroke-width="10" opacity=".8"/></g>` +
+    `<g transform="translate(1110 520)">${coins}</g>`);
+}
+
 export const covers: Record<string, { svg: () => string; alt: string }> = {
+  'how-to-calculate-break-even-point': { svg: breakEven, alt: 'Illustration of a break-even chart where a blue cost line and a green revenue line cross at an amber dot, with the loss area shaded red and the profit area green, beside a folded T-shirt, a parcel box and a stack of coins' },
   'markup-vs-margin': { svg: markupMargin, alt: 'Illustration of a bar split into a blue cost block and a green profit block, a pie chart with a 40% green slice pulled out, a price tag, a stack of gold coins and a calculator' },
   'what-is-a-healthy-bmi': { svg: bmi, alt: 'Illustration of a bathroom scale with a dial pointing into the green zone, a wall height chart with a sliding head bar, a tape measure, a heart with a pulse line and a balance scale' },
   'how-much-protein-do-i-need-per-day': { svg: protein, alt: 'Illustration of high-protein foods: a shaker bottle with a scoop of powder, a carton of eggs, a salmon fillet on a cutting board and a bowl of lentils with a spoon' },
@@ -726,6 +755,9 @@ const navyFig = `<svg viewBox="0 0 640 360" role="img" xmlns="http://www.w3.org/
 <text x="370" y="258">Hips (women only)</text><text x="370" y="278" font-size="13" font-weight="500" opacity=".75">widest part of the buttocks</text></svg>`;
 
 export const figures: Record<string, Record<string, { svg: string; caption: string; alt: string }>> = {
+  'how-to-calculate-break-even-point': {
+    'How price changes the break-even point': { svg: barChart([{ label: '$24 a shirt', value: 271, text: '271' }, { label: '$26 a shirt', value: 237, text: '237' }, { label: '$28 a shirt', value: 210, text: '210' }, { label: '$30 a shirt', value: 189, text: '189' }, { label: '$32 a shirt', value: 171, text: '171' }, { label: '$35 a shirt', value: 151, text: '151' }], ' shirts'), caption: 'Shirts needed each month to cover $3,600 of fixed costs at each selling price.', alt: 'Bar chart of monthly break-even sales for a T-shirt shop with $3,600 fixed costs: 271 shirts at $24, 237 at $26, 210 at $28, 189 at $30, 171 at $32 and 151 at $35' },
+  },
   'markup-vs-margin': {
     'Markup to margin conversion chart': { svg: barChart([{ label: '20% margin', value: 25, text: '25%' }, { label: '30% margin', value: 42.9, text: '42.9%' }, { label: '40% margin', value: 66.7, text: '66.7%' }, { label: '50% margin', value: 100, text: '100%' }, { label: '60% margin', value: 150, text: '150%' }], ' markup'), caption: 'Markup needed to reach each gross margin. The gap widens fast: a 60% margin needs a 150% markup.', alt: 'Bar chart of the markup needed for each margin: 25% markup for a 20% margin, 42.9% for 30%, 66.7% for 40%, 100% for 50% and 150% for 60%' },
   },
