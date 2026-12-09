@@ -672,7 +672,31 @@ function breakEven() {
     `<g transform="translate(1110 520)">${coins}</g>`);
 }
 
+function discount() {
+  // a big price tag with a drawn percent sign, a pair of scissors cutting a dashed line across a second tag,
+  // a shopping bag with tissue paper and a short receipt
+  const pct = `<circle cx="-38" cy="-40" r="22" fill="none" stroke="${INK}" stroke-width="12"/><circle cx="38" cy="40" r="22" fill="none" stroke="${INK}" stroke-width="12"/><path d="M48 -62 L-48 62" stroke="${INK}" stroke-width="14" stroke-linecap="round"/>`;
+  const lines = Array.from({ length: 5 }, (_, i) => `<rect x="22" y="${40 + i * 34}" width="${i === 4 ? 70 : 116 - (i % 2) * 30}" height="12" rx="6" fill="${INK}" opacity="${i === 4 ? 0.55 : 0.2}"/>`).join('');
+  return wrap('#ffe3e3',
+    `<ellipse cx="600" cy="552" rx="500" ry="24" fill="${INK}" opacity=".08"/>` +
+    // shopping bag
+    `<g transform="translate(150 200)"><path d="M70 90 Q70 0 140 0 Q210 0 210 90" fill="none" stroke="${INK}" stroke-width="10"/>` +
+    `<path d="M60 120 L60 70 L110 110 L150 60 L190 105 L225 70 L225 120 Z" fill="#cdeee0" ${S}/>` +
+    `<path d="M0 90 L280 90 L300 340 L-20 340 Z" fill="${BLUE}" ${S}/><path d="M30 130 L250 130" stroke="#fff" stroke-width="8" opacity=".5" stroke-linecap="round"/></g>` +
+    // big price tag with percent sign
+    `<g transform="translate(600 300) rotate(-12)"><path d="M-130 -150 L80 -150 L170 0 L80 150 L-130 150 Q-150 150 -150 130 L-150 -130 Q-150 -150 -130 -150 Z" fill="${AMBER}" ${S}/>` +
+    `<circle cx="112" cy="0" r="18" fill="#ffe3e3" stroke="${INK}" stroke-width="6"/><g transform="translate(-30 0)">${pct}</g></g>` +
+    `<path d="M710 280 Q790 210 830 130" fill="none" stroke="${INK}" stroke-width="5"/>` +
+    // receipt
+    `<g transform="translate(900 300) rotate(6)"><path d="M0 0 L160 0 L160 230 L140 245 L120 230 L100 245 L80 230 L60 245 L40 230 L20 245 L0 230 Z" fill="#fff" ${S}/>${lines}</g>` +
+    // small tag cut by scissors
+    `<g transform="translate(860 70) rotate(10)"><rect x="0" y="0" width="190" height="96" rx="16" fill="#fff" ${S}/><path d="M95 -14 L95 110" stroke="${INK}" stroke-width="5" stroke-dasharray="12 10"/><circle cx="26" cy="48" r="10" fill="#ffe3e3" stroke="${INK}" stroke-width="5"/></g>` +
+    `<g transform="translate(965 175) rotate(-80)"><path d="M0 0 L90 -14" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><path d="M0 0 L90 14" stroke="${INK}" stroke-width="12" stroke-linecap="round"/>` +
+    `<circle cx="-30" cy="-22" r="22" fill="#ff6b6b" ${S}/><circle cx="-30" cy="22" r="22" fill="#ff6b6b" ${S}/><circle cx="0" cy="0" r="6" fill="#fff"/></g>`);
+}
+
 export const covers: Record<string, { svg: () => string; alt: string }> = {
+  'how-to-calculate-a-discount': { svg: discount, alt: 'Illustration of a large amber price tag with a percent sign, a blue shopping bag with tissue paper, a receipt and a pair of red-handled scissors cutting a dashed line across a small tag' },
   'how-to-calculate-break-even-point': { svg: breakEven, alt: 'Illustration of a break-even chart where a blue cost line and a green revenue line cross at an amber dot, with the loss area shaded red and the profit area green, beside a folded T-shirt, a parcel box and a stack of coins' },
   'markup-vs-margin': { svg: markupMargin, alt: 'Illustration of a bar split into a blue cost block and a green profit block, a pie chart with a 40% green slice pulled out, a price tag, a stack of gold coins and a calculator' },
   'what-is-a-healthy-bmi': { svg: bmi, alt: 'Illustration of a bathroom scale with a dial pointing into the green zone, a wall height chart with a sliding head bar, a tape measure, a heart with a pulse line and a balance scale' },
@@ -755,6 +779,9 @@ const navyFig = `<svg viewBox="0 0 640 360" role="img" xmlns="http://www.w3.org/
 <text x="370" y="258">Hips (women only)</text><text x="370" y="278" font-size="13" font-weight="500" opacity=".75">widest part of the buttocks</text></svg>`;
 
 export const figures: Record<string, Record<string, { svg: string; caption: string; alt: string }>> = {
+  'how-to-calculate-a-discount': {
+    'Stacked discounts: why 30% + 20% is not 50%': { svg: barChart([{ label: '20% + extra 10%', value: 28, text: '28%' }, { label: '25% + extra 10%', value: 32.5, text: '32.5%' }, { label: '30% + extra 20%', value: 44, text: '44%' }, { label: '40% + extra 20%', value: 52, text: '52%' }, { label: '50% + extra 20%', value: 60, text: '60%' }, { label: '50% + extra 50%', value: 75, text: '75%' }], ' off'), caption: 'The real discount when a second percentage comes off the already reduced price. Each is less than the two numbers added together.', alt: 'Bar chart of real combined discounts: 28% for 20% plus 10%, 32.5% for 25% plus 10%, 44% for 30% plus 20%, 52% for 40% plus 20%, 60% for 50% plus 20% and 75% for 50% plus 50%' },
+  },
   'how-to-calculate-break-even-point': {
     'How price changes the break-even point': { svg: barChart([{ label: '$24 a shirt', value: 271, text: '271' }, { label: '$26 a shirt', value: 237, text: '237' }, { label: '$28 a shirt', value: 210, text: '210' }, { label: '$30 a shirt', value: 189, text: '189' }, { label: '$32 a shirt', value: 171, text: '171' }, { label: '$35 a shirt', value: 151, text: '151' }], ' shirts'), caption: 'Shirts needed each month to cover $3,600 of fixed costs at each selling price.', alt: 'Bar chart of monthly break-even sales for a T-shirt shop with $3,600 fixed costs: 271 shirts at $24, 237 at $26, 210 at $28, 189 at $30, 171 at $32 and 151 at $35' },
   },

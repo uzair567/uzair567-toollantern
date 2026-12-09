@@ -34,6 +34,8 @@ Drafts are created in Gmail and sent by Uzair. Never contact the same address tw
 | 2026-12-07 | UW-Madison Division of Extension — Farm Management "Price discovery and what to charge" (Andy Larson) | https://farms.extension.wisc.edu/articles/price-discovery-and-what-to-charge | farms@extension.wisc.edu | Margin and break-even calculators for "Price discovery and what to charge" |
 | 2026-12-08 | Cornell Cooperative Extension — Eastern NY Commercial Horticulture Program blog "Calculating Break-Even Price or Sales Volume" (Elizabeth Higgins) | https://blogs.cornell.edu/enychp/?p=944 | emh56@cornell.edu | An online break-even calculator for "Calculating Break-Even Price or Sales Volume" |
 | 2026-12-08 | UVM Extension Agricultural Business Team — "Agricultural Business Resource Library" (Corinne Cooper) | https://www.uvm.edu/extension/agricultural-business-resource-library | Corinne.Cooper@uvm.edu | A browser-based break-even calculator for the Agricultural Business Resource Library |
+| 2026-12-09 | Toronto Metropolitan University Libraries — Financial Literacy guide "Financial Tools and Calculators" (reference desk) | https://learn.library.torontomu.ca/finlit/toolsandcalculators | refdesk@torontomu.ca | Everyday money-maths calculators for the "Financial Tools and Calculators" guide |
+| 2026-12-09 | Sullivan University Library — Personal Finance guide "Advice & Tools" (LibAnswers address) | https://libguides.sullivan.edu/personalfinance/web | library@sullivan.libanswers.com | A suggestion for the Personal Finance "Advice & Tools" guide |
 
 Prospects with contact forms only (Uzair can paste a message himself):
 - Bowling Green State University Libraries "Food and Nutrition: Nutrition Basics & Calculators" — https://libguides.bgsu.edu/nutrition/basics (links CDC/NHLBI BMI calculators; Ask Us page only, no email)
@@ -46,3 +48,4 @@ Prospects with contact forms only (Uzair can paste a message himself):
 - University of Maryland Extension "Matching Prices to Market Outlets" (Ginger S. Myers) — https://extension.umd.edu/resource/matching-prices-market-outlets (explains cost-margin pricing; no email on the page)
 - NYPL "Pricing Your Business Product or Service" guide — https://libguides.nypl.org/pricing_your_business_product_or_service (lists pricing resources; no email on the page)
 - Michigan State University AFRE "Profitability Using Budgets" — https://www.canr.msu.edu/afre/centers_services/economic_analysis_of_sustainable_ag._food_systems/profitability_using_budgets (links the SBA break-even calculator; phone/contact link only, no email)
+- Stockton University Elmore Center "Online Resources" — https://stockton.edu/economic-financial-literacy/students/resources.html (has a "Financial Calculators" section; no email on the page)

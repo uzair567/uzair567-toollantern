@@ -1099,6 +1099,55 @@ ${table(['Price', 'Variable cost', 'Contribution', 'Break-even shirts', 'Break-e
       { q: 'How can I lower my break-even point?', a: 'Raise the price, cut the variable cost per unit (cheaper supplies, lower fees, better shipping rates) or cut fixed costs. In the example, a $1 cut in variable cost brings break-even from 210 to 198 shirts, while cutting fixed costs by $600 brings it to 175.' },
     ],
   },
+  {
+    slug: 'how-to-calculate-a-discount',
+    title: 'How to Calculate a Discount and Sale Price (Examples)',
+    metaDescription: 'How to calculate a discount: the sale price formula, mental shortcuts for 10–50% off, stacked discounts, sales tax and how to find the original price.',
+    focusKeyword: 'how to calculate a discount',
+    h1: 'How to calculate a discount and sale price',
+    published: '2026-12-09', updated: '2026-12-09',
+    tools: ['discount-calculator', 'percentage-calculator', 'percentage-change-calculator'],
+    summary: 'Sale price = original price × (1 − discount ÷ 100). For 25% off an $80 item: $80 × 0.75 = $60, so you save $20. Two discounts in a row multiply rather than add: 30% off and then an extra 20% off is 0.70 × 0.80 = 0.56 of the price, a 44% discount, not 50%.',
+    body: [
+      { h2: 'The discount formula', html: `<p>A percentage discount takes a share of the original price away. There are two numbers you usually want: how much you save and what you pay.</p>
+<p class="formula">Amount saved = original price × discount ÷ 100</p>
+<p class="formula">Sale price = original price × (1 − discount ÷ 100)</p>
+<p>The second formula is the quicker one. Turn the discount into the share you <em>keep paying</em>: 20% off means you pay 80% of the price, so multiply by 0.80. 35% off means multiply by 0.65.</p>
+<p>Worked example: a jacket costs $80 and is 25% off.</p>
+<ol><li>Amount saved: $80 × 25 ÷ 100 = <strong>$20</strong>.</li><li>Sale price: $80 × 0.75 = <strong>$60</strong>.</li><li>Check: $60 + $20 = $80.</li></ol>
+<p>The ${L('discount-calculator', 'discount calculator')} does both steps at once and can add a second discount and sales tax.</p>` },
+      { h2: 'Mental shortcuts for common discounts', html: `<p>You rarely have a calculator out in a shop, and you don't need one for the usual percentages. Everything starts from 10%:</p>
+<ul><li><strong>10% off:</strong> move the decimal point one place left. 10% of $64 is $6.40, so you pay $57.60.</li><li><strong>20% off:</strong> double the 10% figure. 20% of $64 is $12.80.</li><li><strong>5% off:</strong> half of 10%. 5% of $64 is $3.20.</li><li><strong>15% off:</strong> 10% + 5%. $6.40 + $3.20 = $9.60 off, so you pay $54.40.</li><li><strong>25% off:</strong> divide by 4. A quarter of $64 is $16.</li><li><strong>50% off:</strong> halve it.</li><li><strong>30% or 40% off:</strong> 10% times 3 or 4. 30% of $58 is $5.80 × 3 = $17.40, so you pay $40.60.</li></ul>
+<p>For an awkward figure like 17% off, use the ${L('percentage-calculator', 'percentage calculator')}, or work out 10% + 5% + 2 × 1% and add them up.</p>` },
+      { h2: 'Discount table: common percentages', html: `<p>Sale prices for three typical prices, with the amount saved in brackets:</p>
+${table(['Discount', '$40 item', '$80 item', '$150 item'], [['10% off', '$36 ($4)', '$72 ($8)', '$135 ($15)'], ['15% off', '$34 ($6)', '$68 ($12)', '$127.50 ($22.50)'], ['20% off', '$32 ($8)', '$64 ($16)', '$120 ($30)'], ['25% off', '$30 ($10)', '$60 ($20)', '$112.50 ($37.50)'], ['30% off', '$28 ($12)', '$56 ($24)', '$105 ($45)'], ['40% off', '$24 ($16)', '$48 ($32)', '$90 ($60)'], ['50% off', '$20 ($20)', '$40 ($40)', '$75 ($75)'], ['70% off', '$12 ($28)', '$24 ($56)', '$45 ($105)']])}
+<p>A quick sense check: the amount saved and the sale price must always add up to the original price.</p>` },
+      { h2: 'Stacked discounts: why 30% + 20% is not 50%', html: `<p>Shops often advertise "an extra 20% off sale prices". The extra discount is taken from the price that is already reduced, not from the original, so the two percentages multiply:</p>
+<p class="formula">Combined discount = 1 − (1 − D1 ÷ 100) × (1 − D2 ÷ 100)</p>
+<p>For 30% off plus an extra 20%: 0.70 × 0.80 = 0.56. You pay 56% of the original price, which is a <strong>44% discount</strong>. On a $100 item that is $56, not the $50 that "50% off" would give.</p>
+<p>Here is how common combinations work out:</p>
+${table(['Deal', 'Looks like', 'Real discount', 'You pay on $100'], [['20% + extra 10%', '30%', '28%', '$72'], ['25% + extra 10%', '35%', '32.5%', '$67.50'], ['30% + extra 20%', '50%', '44%', '$56'], ['40% + extra 20%', '60%', '52%', '$48'], ['50% + extra 20%', '70%', '60%', '$40'], ['50% + extra 50%', '100% (free)', '75%', '$25']])}
+<p>The order does not matter: 20% then 30% gives the same 44%. What matters is that the real saving is always smaller than the sum.</p>` },
+      { h2: 'Adding sales tax after a discount', html: `<p>In most places, sales tax is charged on the price you actually pay, so apply the discount first and the tax second:</p>
+<p class="formula">Total = original price × (1 − discount ÷ 100) × (1 + tax rate ÷ 100)</p>
+<p>A $80 item at 25% off with 8.25% sales tax: $80 × 0.75 = $60, then $60 × 1.0825 = <strong>$64.95</strong>. The tax is $4.95, not the $6.60 you would pay on the full price. Manufacturer coupons can be an exception in some US states, where tax is charged on the pre-coupon price; your receipt shows which way it was done.</p>` },
+      { h2: 'Working backwards: original price and discount percentage', html: `<p><strong>Finding the original price.</strong> If a tag only shows the sale price, divide by the share you pay:</p>
+<p class="formula">Original price = sale price ÷ (1 − discount ÷ 100)</p>
+<p>A coat marked "$51 after 40% off" was $51 ÷ 0.60 = <strong>$85</strong>. Don't add 40% back on: $51 × 1.40 = $71.40, which is wrong, because the 40% was taken from $85, not from $51.</p>
+<p><strong>Finding the discount percentage.</strong> If you know both prices:</p>
+<p class="formula">Discount % = (original − sale) ÷ original × 100</p>
+<p>Shoes cut from $85 to $63.75: ($85 − $63.75) ÷ $85 × 100 = <strong>25% off</strong>. This is the same calculation as a percentage decrease, which the ${L('percentage-change-calculator', 'percentage change calculator')} handles directly. Our guide on ${L('blog/how-to-calculate-percentage-increase', 'how to calculate percentage increase')} explains why a 20% cut needs a 25% rise to get back to where you started: $100 × 0.80 = $80, and $20 is 25% of $80.</p>` },
+      { h2: 'Comparing deals that are worded differently', html: `<p>Turn every offer into "what share of the price do I pay" and compare those:</p>
+<ul><li><strong>Buy one, get one half price</strong> on two $30 items: you pay $30 + $15 = $45 for $60 of goods, which is 25% off each item, but only if you wanted two.</li><li><strong>Buy one, get one free</strong> is 50% off when you need two, and 0% off when you only needed one.</li><li><strong>$15 off a $60 order</strong> is 25% off. The same $15 off a $100 order is only 15%.</li><li><strong>Spend $100, save $20</strong> is 20% off at exactly $100 and less above it.</li></ul>
+<p>If you sell things rather than buy them, the effect runs the other way: a discount comes straight out of your margin. The guide on ${L('blog/markup-vs-margin', 'markup vs margin')} shows how quickly a sale eats into profit.</p>` },
+      { h2: 'Common mistakes', html: `<ul><li><strong>Adding stacked discounts.</strong> 30% + 20% is 44%, not 50%. Multiply the shares you pay.</li><li><strong>Reversing a discount by adding the same percentage.</strong> To undo 20% off, divide by 0.80; adding 20% back gives too little.</li><li><strong>Taxing the full price.</strong> Usually tax applies to the discounted price.</li><li><strong>Forgetting minimum-spend rules.</strong> A fixed amount off is a smaller percentage on a bigger order.</li><li><strong>Rounding too early.</strong> Round only the final price, to the cent.</li></ul>` },
+    ],
+    faqs: [
+      { q: 'How do I calculate 20% off a price?', a: 'Multiply the price by 0.80. For $65: $65 × 0.80 = $52, so you save $13. In your head: 10% of $65 is $6.50, double it to $13, and take that off.' },
+      { q: 'Is 30% off plus an extra 20% off the same as 50% off?', a: 'No. The extra 20% comes off the already reduced price, so you pay 0.70 × 0.80 = 56% of the original. That is a 44% discount: $56 on a $100 item instead of $50.' },
+      { q: 'How do I find the original price from the sale price?', a: 'Divide the sale price by the share you paid. If $51 is the price after 40% off, the original was $51 ÷ 0.60 = $85.' },
+    ],
+  },
 ];
 
 export const postBySlug = new Map(posts.map((p) => [p.slug, p]));

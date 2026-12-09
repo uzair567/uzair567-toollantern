@@ -6,7 +6,6 @@ existing guide already covers (check src/lib/blog.ts first).
 
 - PayPal fees explained (domestic vs international) → paypal-fee-calculator
 - Stripe fees explained → stripe-fee-calculator
-- how to calculate a discount and sale price → discount-calculator
 - what is percentage of a number (3 methods) → percentage-calculator
 - cm to inches chart for clothing and paper sizes → cm-to-inches
 - kg to lbs for body weight and luggage → kg-to-lbs
