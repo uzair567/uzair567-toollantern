@@ -36,6 +36,8 @@ Drafts are created in Gmail and sent by Uzair. Never contact the same address tw
 | 2026-12-08 | UVM Extension Agricultural Business Team — "Agricultural Business Resource Library" (Corinne Cooper) | https://www.uvm.edu/extension/agricultural-business-resource-library | Corinne.Cooper@uvm.edu | A browser-based break-even calculator for the Agricultural Business Resource Library |
 | 2026-12-09 | Toronto Metropolitan University Libraries — Financial Literacy guide "Financial Tools and Calculators" (reference desk) | https://learn.library.torontomu.ca/finlit/toolsandcalculators | refdesk@torontomu.ca | Everyday money-maths calculators for the "Financial Tools and Calculators" guide |
 | 2026-12-09 | Sullivan University Library — Personal Finance guide "Advice & Tools" (LibAnswers address) | https://libguides.sullivan.edu/personalfinance/web | library@sullivan.libanswers.com | A suggestion for the Personal Finance "Advice & Tools" guide |
+| 2026-12-10 | University of Maine — MBSTL Business guide "Finances & Accounting" (Credit Card and Payment section) | https://libguides.library.umaine.edu/mbstl_finances | fogler.mbstl@maine.edu | A suggestion for the "Finances & Accounting" guide (Credit Card and Payment) |
+| 2026-12-10 | University of Arizona Libraries — AREC 315 guide "Section 4 - Financial Plan" (Social Sciences Librarian) | https://libguides.library.arizona.edu/arec315/financialplan | LBRY-Soc@lib.arizona.edu | A suggestion for the AREC 315 "Section 4 - Financial Plan" guide |
 
 Prospects with contact forms only (Uzair can paste a message himself):
 - Bowling Green State University Libraries "Food and Nutrition: Nutrition Basics & Calculators" — https://libguides.bgsu.edu/nutrition/basics (links CDC/NHLBI BMI calculators; Ask Us page only, no email)
@@ -49,3 +51,4 @@ Prospects with contact forms only (Uzair can paste a message himself):
 - NYPL "Pricing Your Business Product or Service" guide — https://libguides.nypl.org/pricing_your_business_product_or_service (lists pricing resources; no email on the page)
 - Michigan State University AFRE "Profitability Using Budgets" — https://www.canr.msu.edu/afre/centers_services/economic_analysis_of_sustainable_ag._food_systems/profitability_using_budgets (links the SBA break-even calculator; phone/contact link only, no email)
 - Stockton University Elmore Center "Online Resources" — https://stockton.edu/economic-financial-literacy/students/resources.html (has a "Financial Calculators" section; no email on the page)
+- NC State Extension "Online Sales Platforms for Direct to Consumer Sales" (Hannah Dankbar) — https://content.ces.ncsu.edu/online-sales-platforms-for-direct-to-consumer-sales (compares platform card fees; Contact Us form only, no email)

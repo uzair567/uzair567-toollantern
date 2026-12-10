@@ -695,7 +695,34 @@ function discount() {
     `<circle cx="-30" cy="-22" r="22" fill="#ff6b6b" ${S}/><circle cx="-30" cy="22" r="22" fill="#ff6b6b" ${S}/><circle cx="0" cy="0" r="6" fill="#fff"/></g>`);
 }
 
+function paypalFees() {
+  // a laptop showing a generic checkout screen, a globe with a curved transfer arrow, an invoice sheet,
+  // a stack of coins and a small coin with a percent sign (no logos, no text)
+  const pct = `<circle cx="-12" cy="-12" r="8" fill="none" stroke="${INK}" stroke-width="5"/><circle cx="12" cy="12" r="8" fill="none" stroke="${INK}" stroke-width="5"/><path d="M16 -20 L-16 20" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`;
+  const lines = Array.from({ length: 4 }, (_, i) => `<rect x="24" y="${70 + i * 30}" width="${i === 3 ? 60 : 120 - (i % 2) * 34}" height="11" rx="5.5" fill="${INK}" opacity="${i === 3 ? 0.55 : 0.2}"/>`).join('');
+  const coins = Array.from({ length: 5 }, (_, i) => `<ellipse cx="0" cy="${-i * 22}" rx="62" ry="20" fill="${i % 2 ? '#ffd48a' : AMBER}" ${S}/>`).join('');
+  return wrap('#dcebff',
+    `<ellipse cx="600" cy="552" rx="500" ry="24" fill="${INK}" opacity=".08"/>` +
+    // invoice sheet behind the laptop
+    `<g transform="translate(130 150) rotate(-8)"><path d="M0 0 L170 0 L200 30 L200 260 L0 260 Z" fill="#fff" ${S}/><path d="M170 0 L170 30 L200 30" fill="none" ${S}/><rect x="24" y="28" width="70" height="22" rx="8" fill="${BLUE}"/>${lines}<rect x="110" y="200" width="66" height="30" rx="10" fill="#6ab04c" ${S}/></g>` +
+    // laptop
+    `<g transform="translate(360 170)"><rect x="0" y="0" width="420" height="270" rx="22" fill="${INK}"/><rect x="18" y="18" width="384" height="234" rx="10" fill="#fff"/>` +
+    `<rect x="44" y="44" width="160" height="100" rx="14" fill="${BLUE}" ${S}/><rect x="62" y="66" width="34" height="24" rx="5" fill="${AMBER}"/><rect x="62" y="110" width="110" height="9" rx="4.5" fill="#fff" opacity=".8"/>` +
+    `<rect x="230" y="50" width="146" height="12" rx="6" fill="${INK}" opacity=".2"/><rect x="230" y="78" width="110" height="12" rx="6" fill="${INK}" opacity=".2"/><rect x="230" y="106" width="130" height="12" rx="6" fill="${INK}" opacity=".2"/>` +
+    `<rect x="44" y="172" width="332" height="50" rx="25" fill="${AMBER}" ${S}/><path d="M196 197 l14 12 l24 -26" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path d="M-40 270 L460 270 L490 310 Q490 320 478 320 L-58 320 Q-70 320 -70 310 Z" fill="#c3c9cf" ${S}/><rect x="180" y="282" width="60" height="10" rx="5" fill="${INK}" opacity=".3"/></g>` +
+    // globe with transfer arrow
+    `<g transform="translate(960 190)"><circle cx="0" cy="0" r="92" fill="#cdeee0" ${S}/>` +
+    `<path d="M-58 -52 Q-30 -74 -6 -58 Q8 -40 -14 -24 Q-30 -8 -18 14 Q-10 36 -34 52 Q-58 40 -66 14 Q-80 -20 -58 -52 Z" fill="#6ab04c" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M24 -40 Q52 -54 70 -30 Q80 -6 62 16 Q44 30 34 10 Q26 -6 14 -14 Q8 -32 24 -40 Z" fill="#6ab04c" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>` +
+    `<ellipse cx="0" cy="0" rx="92" ry="34" fill="none" stroke="${INK}" stroke-width="4" opacity=".35"/><path d="M0 -92 L0 92" stroke="${INK}" stroke-width="4" opacity=".35"/></g>` +
+    `<path d="M890 300 Q860 352 808 362" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round" stroke-dasharray="4 18"/><path d="M828 342 L804 362 L830 380" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>` +
+    // coin stack and percent coin
+    `<g transform="translate(960 500)">${coins}</g>` +
+    `<g transform="translate(1080 400)"><circle cx="0" cy="0" r="44" fill="#ff6b6b" ${S}/>${pct}</g>`);
+}
+
 export const covers: Record<string, { svg: () => string; alt: string }> = {
+  'paypal-fees-explained': { svg: paypalFees, alt: 'Illustration of a laptop showing a card checkout screen with a payment button, an invoice sheet, a globe with a dotted arrow for an international transfer, a stack of gold coins and a red coin with a percent sign' },
   'how-to-calculate-a-discount': { svg: discount, alt: 'Illustration of a large amber price tag with a percent sign, a blue shopping bag with tissue paper, a receipt and a pair of red-handled scissors cutting a dashed line across a small tag' },
   'how-to-calculate-break-even-point': { svg: breakEven, alt: 'Illustration of a break-even chart where a blue cost line and a green revenue line cross at an amber dot, with the loss area shaded red and the profit area green, beside a folded T-shirt, a parcel box and a stack of coins' },
   'markup-vs-margin': { svg: markupMargin, alt: 'Illustration of a bar split into a blue cost block and a green profit block, a pie chart with a 40% green slice pulled out, a price tag, a stack of gold coins and a calculator' },
@@ -779,6 +806,9 @@ const navyFig = `<svg viewBox="0 0 640 360" role="img" xmlns="http://www.w3.org/
 <text x="370" y="258">Hips (women only)</text><text x="370" y="278" font-size="13" font-weight="500" opacity=".75">widest part of the buttocks</text></svg>`;
 
 export const figures: Record<string, Record<string, { svg: string; caption: string; alt: string }>> = {
+  'paypal-fees-explained': {
+    'US PayPal fees by payment type': { svg: barChart([{ label: 'Invoice paid by bank', value: 1, text: '$1.00' }, { label: 'Goods & services', value: 2.99, text: '$2.99' }, { label: 'Card payment', value: 3.48, text: '$3.48' }, { label: 'PayPal Checkout', value: 3.98, text: '$3.98' }, { label: 'International checkout', value: 5.48, text: '$5.48' }]), caption: 'PayPal fee on a $100 payment received in US dollars, by payment type (US schedule, November 2026).', alt: 'Bar chart of the PayPal fee on $100: $1.00 for an invoice paid by bank, $2.99 for goods and services, $3.48 for a card payment, $3.98 for PayPal Checkout and $5.48 for an international checkout payment' },
+  },
   'how-to-calculate-a-discount': {
     'Stacked discounts: why 30% + 20% is not 50%': { svg: barChart([{ label: '20% + extra 10%', value: 28, text: '28%' }, { label: '25% + extra 10%', value: 32.5, text: '32.5%' }, { label: '30% + extra 20%', value: 44, text: '44%' }, { label: '40% + extra 20%', value: 52, text: '52%' }, { label: '50% + extra 20%', value: 60, text: '60%' }, { label: '50% + extra 50%', value: 75, text: '75%' }], ' off'), caption: 'The real discount when a second percentage comes off the already reduced price. Each is less than the two numbers added together.', alt: 'Bar chart of real combined discounts: 28% for 20% plus 10%, 32.5% for 25% plus 10%, 44% for 30% plus 20%, 52% for 40% plus 20%, 60% for 50% plus 20% and 75% for 50% plus 50%' },
   },

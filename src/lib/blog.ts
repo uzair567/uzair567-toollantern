@@ -1148,6 +1148,54 @@ ${table(['Deal', 'Looks like', 'Real discount', 'You pay on $100'], [['20% + ext
       { q: 'How do I find the original price from the sale price?', a: 'Divide the sale price by the share you paid. If $51 is the price after 40% off, the original was $51 ÷ 0.60 = $85.' },
     ],
   },
+  {
+    slug: 'paypal-fees-explained',
+    title: 'PayPal Fees Explained: Domestic vs International',
+    metaDescription: 'PayPal fees explained: US rates for checkout, invoices and cards, the extra 1.5% on international payments, currency conversion and refunds.',
+    focusKeyword: 'paypal fees explained',
+    h1: 'PayPal fees explained: domestic vs international payments',
+    published: '2026-12-10', updated: '2026-12-10',
+    tools: ['paypal-fee-calculator', 'stripe-fee-calculator', 'profit-margin-calculator'],
+    summary: 'For a US seller, a standard PayPal Checkout payment costs 3.49% + $0.49, so a $100 sale nets $96.02. If the buyer is in another country, PayPal adds 1.50%, making it 4.99% + $0.49: the same $100 nets $94.52. Converting the money to another currency costs a further 3–4% spread. Rates are from PayPal’s US merchant fee page as of November 2026.',
+    body: [
+      { h2: 'How a PayPal fee is built', html: `<p>Almost every PayPal business fee has the same two parts: a <strong>percentage of the payment</strong> and a <strong>fixed fee</strong> that depends on the currency you receive.</p>
+<p class="formula">Fee = payment × rate + fixed fee</p>
+<p class="formula">You receive = payment − fee</p>
+<p>Worked example: a customer in the US pays you $100 through PayPal Checkout.</p>
+<ol><li>Percentage part: $100 × 3.49% = $3.49.</li><li>Fixed fee: $0.49.</li><li>Total fee: <strong>$3.98</strong>. You receive <strong>$96.02</strong>.</li></ol>
+<p>Because the fixed fee does not shrink with the payment, small payments lose a much bigger share. A $10 sale costs $0.84, which is 8.4% of the money. A $1,000 sale costs $35.39, about 3.5%. The ${L('paypal-fee-calculator', 'PayPal fee calculator')} runs this sum for any amount and lets you edit the rate and fixed fee.</p>` },
+      { h2: 'US PayPal fees by payment type', html: `<p>These are the main rates on PayPal’s US merchant fee schedule (last updated 23 November 2026). The fixed fee for payments received in US dollars is $0.49, except for micropayments.</p>
+${table(['How you get paid', 'Rate', 'Fee on $100'], [['PayPal Checkout, Pay with Venmo, guest checkout', '3.49% + $0.49', '$3.98'], ['Invoice paid with PayPal', '3.49% + $0.49', '$3.98'], ['Invoice or checkout paid by card, Apple Pay', '2.99% + $0.49', '$3.48'], ['Invoice paid with Pay Later', '4.99% + $0.49', '$5.48'], ['Invoice paid by bank (ACH)', '1%, max $10', '$1.00'], ['Send/receive money for goods and services', '2.99%', '$2.99'], ['Micropayments (if enabled)', '4.99% + $0.09', '$5.08']])}
+<p>The “goods and services” row is the button people use when they pay a seller from the PayPal app rather than through a checkout page. PayPal’s table lists only a percentage for it; your transaction details always show the exact fee taken, so check one payment to confirm what your account is charged.</p>
+<p>The fixed fee changes with the currency you receive: it is AUD 0.59, CAD 0.59, EUR 0.39, GBP 0.39 and USD 0.49 on the same schedule.</p>` },
+      { h2: 'International payments: the extra 1.5%', html: `<p>When the buyer’s PayPal account is registered in a different country from yours, the payment is “international”. PayPal charges the normal domestic fee <em>plus</em> an extra percentage, which is 1.50% for commercial transactions on the current US schedule:</p>
+<p class="formula">International fee = payment × (domestic rate + 1.50%) + fixed fee</p>
+<p>For a standard checkout payment that is 4.99% + $0.49. The table compares domestic and international payments at common amounts:</p>
+${table(['Payment', 'Domestic fee', 'You get', 'International fee', 'You get'], [['$10', '$0.84', '$9.16', '$0.99', '$9.01'], ['$25', '$1.36', '$23.64', '$1.74', '$23.26'], ['$50', '$2.24', '$47.76', '$2.99', '$47.01'], ['$100', '$3.98', '$96.02', '$5.48', '$94.52'], ['$250', '$9.22', '$240.78', '$12.97', '$237.03'], ['$500', '$17.94', '$482.06', '$25.44', '$474.56'], ['$1,000', '$35.39', '$964.61', '$50.39', '$949.61']])}
+<p>Figures use 3.49% + $0.49 (domestic) and 4.99% + $0.49 (international), rounded to the cent. PayPal’s own rounding can differ by a cent.</p>` },
+      { h2: 'Currency conversion: the fee people miss', html: `<p>The 1.5% international fee is only half the story for freelancers paid from abroad. If the money arrives in a currency you then convert, PayPal applies its own exchange rate with a spread built in. The US schedule lists a <strong>3.00%</strong> spread for most conversions and <strong>4.00%</strong> when a buyer pays in a currency different from the one the item is listed in.</p>
+<p>Worked example: a US freelancer invoices a client in Germany for €200 and converts the balance to dollars.</p>
+<ol><li>Transaction fee in euros: €200 × 4.99% + €0.39 = €10.37, leaving €189.63.</li><li>Conversion spread: about 3% of €189.63, roughly €5.69 lost to the exchange rate.</li><li>Together that is about €16 of the €200, or 8%.</li></ol>
+<p>That is why the calculator has an “Extra %” field: put the conversion spread there to see what really lands in your account. If you invoice abroad often, pricing in your own currency or holding the foreign balance until you need it can reduce how often you pay the spread.</p>` },
+      { h2: 'How much to charge so you receive an exact amount', html: `<p>Adding 3.49% to your price is not quite enough, because the fee is also charged on the extra you add. Work backwards instead:</p>
+<p class="formula">Amount to request = (amount you want + fixed fee) ÷ (1 − rate)</p>
+<p>To receive $500 from a US client: ($500 + $0.49) ÷ 0.9651 = <strong>$518.59</strong>. From a client abroad: ($500 + $0.49) ÷ 0.9501 = <strong>$526.78</strong>.</p>
+${table(['You want to receive', 'Request (domestic)', 'Request (international)'], [['$100', '$104.13', '$105.77'], ['$500', '$518.59', '$526.78'], ['$1,000', '$1,036.67', '$1,053.04']])}
+<p>Before you add fees to an invoice, check your PayPal user agreement and local rules on surcharges, and make sure the extra is shown clearly. Building the fee into your normal price is often simpler; the guide on ${L('blog/markup-vs-margin', 'markup vs margin')} shows how to price for the margin you want, and the ${L('profit-margin-calculator', 'profit margin calculator')} checks what is left after costs.</p>` },
+      { h2: 'Micropayments: cheaper below about $27', html: `<p>PayPal offers a micropayments rate of 4.99% + $0.09 for sellers who mainly take small payments. It has a higher percentage but a much smaller fixed fee, so it only wins on small sales. The two fees are equal where 3.49% × P + $0.49 = 4.99% × P + $0.09, which gives P = $0.40 ÷ 1.5% ≈ <strong>$26.67</strong>.</p>
+<ul><li>$5 sale: $0.66 at the standard rate, $0.34 with micropayments.</li><li>$10 sale: $0.84 vs $0.59.</li><li>$30 sale: $1.54 vs $1.59, so the standard rate is now cheaper.</li></ul>
+<p>Micropayments pricing has to be set up on the account, and it applies to all payments on it, so it only makes sense if most of your sales are small.</p>` },
+      { h2: 'Refunds, disputes and chargebacks', html: `<p>Refunding a buyer is free, but under the current US terms the fees you paid when you received the payment are <strong>not returned</strong>, for full and partial refunds. Refund a $100 checkout sale and you are out the $3.98.</p>
+<p>Disputes cost more. The US schedule lists a $15 standard dispute fee ($30 for sellers with a high share of disputes) and a $20 chargeback fee on card payments not made through a PayPal account. Clear item descriptions and tracking numbers prevent more of these costs than any rate change.</p>` },
+      { h2: 'Personal payments and how PayPal compares', html: `<p>Sending money to friends and family inside the US from a PayPal balance or bank account is normally free, while card-funded and cross-border personal payments have their own fees on PayPal’s consumer fee page. Do not ask customers to pay you as “friends and family” to avoid fees: those payments are not covered by PayPal’s purchase or seller protection.</p>
+<p>For comparison, Stripe’s standard US online card rate is 2.9% + 30¢, so a $100 card payment costs $3.20 there against $3.98 through PayPal Checkout. Many shops offer both because buyers like paying with PayPal. The ${L('stripe-fee-calculator', 'Stripe fee calculator')} gives the same breakdown for Stripe, and if you are weighing fees against a sale, our guide on ${L('blog/how-to-calculate-break-even-point', 'how to calculate a break-even point')} shows how payment fees change the number of sales you need.</p>` },
+    ],
+    faqs: [
+      { q: 'How much does PayPal take from $100?', a: 'For a domestic US PayPal Checkout or invoice payment, $3.98 (3.49% + $0.49), so you receive $96.02. From a buyer in another country it is $5.48 (4.99% + $0.49), leaving $94.52, before any currency conversion.' },
+      { q: 'What is the PayPal international fee?', a: 'On the current US schedule it is an extra 1.50% on top of the domestic rate for commercial payments from buyers in another country. Converting the money to a different currency adds a separate spread of about 3–4%.' },
+      { q: 'Does PayPal refund its fee when I refund a customer?', a: 'No. Under PayPal’s current US terms there is no charge to make a refund, but the fees you paid to receive the original payment are not returned, for full or partial refunds.' },
+    ],
+  },
 ];
 
 export const postBySlug = new Map(posts.map((p) => [p.slug, p]));
