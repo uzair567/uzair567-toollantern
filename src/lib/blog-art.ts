@@ -721,7 +721,32 @@ function paypalFees() {
     `<g transform="translate(1080 400)"><circle cx="0" cy="0" r="44" fill="#ff6b6b" ${S}/>${pct}</g>`);
 }
 
+function stripeFees() {
+  // a card terminal with a contactless card hovering above it, a small bank building (ACH), a coin with a
+  // percent sign, a stack of coins and a payout arrow (generic shapes, no logos, no text)
+  const pct = `<circle cx="-12" cy="-12" r="8" fill="none" stroke="${INK}" stroke-width="5"/><circle cx="12" cy="12" r="8" fill="none" stroke="${INK}" stroke-width="5"/><path d="M16 -20 L-16 20" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`;
+  const keys = Array.from({ length: 9 }, (_, i) => `<rect x="${34 + (i % 3) * 52}" y="${190 + Math.floor(i / 3) * 40}" width="40" height="28" rx="8" fill="${i === 8 ? '#6ab04c' : '#fff'}" stroke="${INK}" stroke-width="4"/>`).join('');
+  const coins = Array.from({ length: 4 }, (_, i) => `<ellipse cx="0" cy="${-i * 22}" rx="58" ry="19" fill="${i % 2 ? '#ffd48a' : AMBER}" ${S}/>`).join('');
+  const cols = Array.from({ length: 4 }, (_, i) => `<rect x="${22 + i * 42}" y="70" width="20" height="96" fill="#fff" stroke="${INK}" stroke-width="5"/>`).join('');
+  return wrap('#e7e0ff',
+    `<ellipse cx="600" cy="552" rx="500" ry="24" fill="${INK}" opacity=".08"/>` +
+    // bank building
+    `<g transform="translate(120 300)"><path d="M0 60 L105 0 L210 60 Z" fill="${AMBER}" ${S}/><rect x="6" y="60" width="198" height="14" fill="#fff" ${S}/>${cols}<rect x="-8" y="166" width="226" height="26" rx="6" fill="#c3c9cf" ${S}/></g>` +
+    // card terminal
+    `<g transform="translate(470 210)"><rect x="0" y="0" width="226" height="330" rx="34" fill="${INK}"/><rect x="24" y="26" width="178" height="130" rx="14" fill="#cdeee0" stroke="#fff" stroke-width="4"/>` +
+    `<path d="M80 96 l24 22 l44 -48" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>${keys}</g>` +
+    // contactless card above terminal with waves
+    `<g transform="translate(560 70) rotate(-12)"><rect x="0" y="0" width="250" height="156" rx="20" fill="${BLUE}" ${S}/><rect x="28" y="40" width="46" height="34" rx="7" fill="${AMBER}" stroke="${INK}" stroke-width="4"/>` +
+    `<rect x="28" y="110" width="150" height="12" rx="6" fill="#fff" opacity=".85"/><rect x="190" y="110" width="34" height="12" rx="6" fill="#fff" opacity=".6"/></g>` +
+    `<path d="M520 180 q-22 -26 0 -52 M494 198 q-40 -44 0 -88" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round" opacity=".6"/>` +
+    // payout arrow towards coins
+    `<path d="M740 430 Q820 470 880 452" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round" stroke-dasharray="4 18"/><path d="M858 432 L884 452 L860 474" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<g transform="translate(980 510)">${coins}</g>` +
+    `<g transform="translate(1000 250)"><circle cx="0" cy="0" r="52" fill="#ff6b6b" ${S}/>${pct}</g>`);
+}
+
 export const covers: Record<string, { svg: () => string; alt: string }> = {
+  'stripe-fees-explained': { svg: stripeFees, alt: 'Illustration of a card payment terminal showing a green tick, a blue contactless bank card above it, a small bank building with columns, a red coin with a percent sign and a dotted arrow leading to a stack of gold coins' },
   'paypal-fees-explained': { svg: paypalFees, alt: 'Illustration of a laptop showing a card checkout screen with a payment button, an invoice sheet, a globe with a dotted arrow for an international transfer, a stack of gold coins and a red coin with a percent sign' },
   'how-to-calculate-a-discount': { svg: discount, alt: 'Illustration of a large amber price tag with a percent sign, a blue shopping bag with tissue paper, a receipt and a pair of red-handled scissors cutting a dashed line across a small tag' },
   'how-to-calculate-break-even-point': { svg: breakEven, alt: 'Illustration of a break-even chart where a blue cost line and a green revenue line cross at an amber dot, with the loss area shaded red and the profit area green, beside a folded T-shirt, a parcel box and a stack of coins' },
@@ -806,6 +831,9 @@ const navyFig = `<svg viewBox="0 0 640 360" role="img" xmlns="http://www.w3.org/
 <text x="370" y="258">Hips (women only)</text><text x="370" y="278" font-size="13" font-weight="500" opacity=".75">widest part of the buttocks</text></svg>`;
 
 export const figures: Record<string, Record<string, { svg: string; caption: string; alt: string }>> = {
+  'stripe-fees-explained': {
+    'Stripe fees by payment type': { svg: barChart([{ label: 'ACH Direct Debit', value: 0.8, text: '$0.80' }, { label: 'In person, US card', value: 2.75, text: '$2.75' }, { label: 'Online, US card', value: 3.2, text: '$3.20' }, { label: 'Card typed in manually', value: 3.7, text: '$3.70' }, { label: 'International card', value: 4.7, text: '$4.70' }, { label: 'International + conversion', value: 5.7, text: '$5.70' }]), caption: 'Stripe fee on a $100 payment by payment type, on standard US pricing (December 2026).', alt: 'Bar chart of the Stripe fee on $100: $0.80 by ACH Direct Debit, $2.75 in person with a US card, $3.20 online with a US card, $3.70 for a manually entered card, $4.70 for an international card and $5.70 for an international card with currency conversion' },
+  },
   'paypal-fees-explained': {
     'US PayPal fees by payment type': { svg: barChart([{ label: 'Invoice paid by bank', value: 1, text: '$1.00' }, { label: 'Goods & services', value: 2.99, text: '$2.99' }, { label: 'Card payment', value: 3.48, text: '$3.48' }, { label: 'PayPal Checkout', value: 3.98, text: '$3.98' }, { label: 'International checkout', value: 5.48, text: '$5.48' }]), caption: 'PayPal fee on a $100 payment received in US dollars, by payment type (US schedule, November 2026).', alt: 'Bar chart of the PayPal fee on $100: $1.00 for an invoice paid by bank, $2.99 for goods and services, $3.48 for a card payment, $3.98 for PayPal Checkout and $5.48 for an international checkout payment' },
   },

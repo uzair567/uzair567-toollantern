@@ -4,7 +4,6 @@ Rules: one guide per day at most, each tied to an existing calculator, 900–1,3
 original cover + figure in src/lib/blog-art.ts. Remove a line once its guide is published. Skip any topic that an
 existing guide already covers (check src/lib/blog.ts first).
 
-- Stripe fees explained → stripe-fee-calculator
 - what is percentage of a number (3 methods) → percentage-calculator
 - cm to inches chart for clothing and paper sizes → cm-to-inches
 - kg to lbs for body weight and luggage → kg-to-lbs

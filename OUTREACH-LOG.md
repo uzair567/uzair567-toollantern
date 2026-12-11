@@ -38,6 +38,7 @@ Drafts are created in Gmail and sent by Uzair. Never contact the same address tw
 | 2026-12-09 | Sullivan University Library — Personal Finance guide "Advice & Tools" (LibAnswers address) | https://libguides.sullivan.edu/personalfinance/web | library@sullivan.libanswers.com | A suggestion for the Personal Finance "Advice & Tools" guide |
 | 2026-12-10 | University of Maine — MBSTL Business guide "Finances & Accounting" (Credit Card and Payment section) | https://libguides.library.umaine.edu/mbstl_finances | fogler.mbstl@maine.edu | A suggestion for the "Finances & Accounting" guide (Credit Card and Payment) |
 | 2026-12-10 | University of Arizona Libraries — AREC 315 guide "Section 4 - Financial Plan" (Social Sciences Librarian) | https://libguides.library.arizona.edu/arec315/financialplan | LBRY-Soc@lib.arizona.edu | A suggestion for the AREC 315 "Section 4 - Financial Plan" guide |
+| 2026-12-11 | Cornell Farmers Market Research — "Why Use POS?" (Matt LeRoux) | https://farmersmarketresearch.cornell.edu/about/why-use-pos.php | mnl28@cornell.edu | A card-fee calculator for the "Why Use POS?" page |
 
 Prospects with contact forms only (Uzair can paste a message himself):
 - Bowling Green State University Libraries "Food and Nutrition: Nutrition Basics & Calculators" — https://libguides.bgsu.edu/nutrition/basics (links CDC/NHLBI BMI calculators; Ask Us page only, no email)
@@ -52,3 +53,4 @@ Prospects with contact forms only (Uzair can paste a message himself):
 - Michigan State University AFRE "Profitability Using Budgets" — https://www.canr.msu.edu/afre/centers_services/economic_analysis_of_sustainable_ag._food_systems/profitability_using_budgets (links the SBA break-even calculator; phone/contact link only, no email)
 - Stockton University Elmore Center "Online Resources" — https://stockton.edu/economic-financial-literacy/students/resources.html (has a "Financial Calculators" section; no email on the page)
 - NC State Extension "Online Sales Platforms for Direct to Consumer Sales" (Hannah Dankbar) — https://content.ces.ncsu.edu/online-sales-platforms-for-direct-to-consumer-sales (compares platform card fees; Contact Us form only, no email)
+- GrowNYC "Guide to Credit Card Fees" — https://www.grownyc.org/node/1695 (FARMroots fee calculator page; contact named but no email shown)

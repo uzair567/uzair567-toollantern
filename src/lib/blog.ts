@@ -1196,6 +1196,54 @@ ${table(['You want to receive', 'Request (domestic)', 'Request (international)']
       { q: 'Does PayPal refund its fee when I refund a customer?', a: 'No. Under PayPal’s current US terms there is no charge to make a refund, but the fees you paid to receive the original payment are not returned, for full or partial refunds.' },
     ],
   },
+  {
+    slug: 'stripe-fees-explained',
+    title: 'Stripe Fees Explained: US, International Cards and ACH',
+    metaDescription: 'Stripe fees explained: 2.9% + 30¢ for US cards, the extra 1.5% on international cards, 1% currency conversion, ACH, disputes and refunds.',
+    focusKeyword: 'stripe fees explained',
+    h1: 'Stripe fees explained: US cards, international cards and ACH',
+    published: '2026-12-11', updated: '2026-12-11',
+    tools: ['stripe-fee-calculator', 'paypal-fee-calculator', 'profit-margin-calculator'],
+    summary: 'Stripe’s standard US price for an online card payment is 2.9% + 30¢, so a $100 charge costs $3.20 and you receive $96.80. A card issued outside the US adds 1.5% (4.4% + 30¢, or $4.70 on $100), and converting the currency adds another 1% (5.4% + 30¢, or $5.70). ACH bank debits cost 0.8% with a $5 cap. Rates are from Stripe’s US pricing page as of December 2026.',
+    body: [
+      { h2: 'How a Stripe fee is worked out', html: `<p>A Stripe card fee has two parts: a <strong>percentage</strong> of the charge and a <strong>fixed fee</strong> per successful payment. On Stripe’s standard US pricing the fixed fee is 30¢ for online cards.</p>
+<p class="formula">Fee = charge × rate + $0.30</p>
+<p class="formula">You receive = charge − fee</p>
+<p>Worked example: a customer in the US pays $100 by card on your website.</p>
+<ol><li>Percentage part: $100 × 2.9% = $2.90.</li><li>Fixed fee: $0.30.</li><li>Total fee: <strong>$3.20</strong>. Your payout is <strong>$96.80</strong>.</li></ol>
+<p>The fixed 30¢ matters most on small sales. On a $10 charge the fee is $0.59, which is 5.9% of the money. On $1,000 it is $29.30, or 2.93%. The ${L('stripe-fee-calculator', 'Stripe fee calculator')} does this for any amount, and every rate in it can be edited to match your account.</p>` },
+      { h2: 'Stripe fees by payment type', html: `<p>These are the standard rates on Stripe’s US pricing page. They apply to accounts on standard pricing; businesses with large volume can ask Stripe for custom rates.</p>
+${table(['Payment type', 'Rate', 'Fee on $100'], [['ACH Direct Debit', '0.8%, max $5', '$0.80'], ['In person (Terminal), US card', '2.7% + $0.05', '$2.75'], ['Online, US card', '2.9% + $0.30', '$3.20'], ['Online, card typed in manually', '3.4% + $0.30', '$3.70'], ['Online, international card', '4.4% + $0.30', '$4.70'], ['International card + currency conversion', '5.4% + $0.30', '$5.70']])}
+<p>The extras stack on top of the base rate: <strong>+0.5%</strong> for manually entered cards, <strong>+1.5%</strong> for international cards and <strong>+1%</strong> when currency conversion is needed. In-person payments with a card issued abroad also carry the +1.5%.</p>` },
+      { h2: 'International cards: the extra 1.5%', html: `<p>A card is “international” when it was issued in a different country from your Stripe account. A US business selling to a customer with a UK or Canadian card pays the normal 2.9% plus 1.5%:</p>
+<p class="formula">International card fee = charge × 4.4% + $0.30</p>
+<p>The table compares a US card with an international card, and with an international card where the money is also converted from another currency.</p>
+${table(['Charge', 'US card fee', 'You get', 'International card', 'You get', '+ conversion', 'You get'], [['$10', '$0.59', '$9.41', '$0.74', '$9.26', '$0.84', '$9.16'], ['$25', '$1.03', '$23.97', '$1.40', '$23.60', '$1.65', '$23.35'], ['$50', '$1.75', '$48.25', '$2.50', '$47.50', '$3.00', '$47.00'], ['$100', '$3.20', '$96.80', '$4.70', '$95.30', '$5.70', '$94.30'], ['$250', '$7.55', '$242.45', '$11.30', '$238.70', '$13.80', '$236.20'], ['$500', '$14.80', '$485.20', '$22.30', '$477.70', '$27.30', '$472.70'], ['$1,000', '$29.30', '$970.70', '$44.30', '$955.70', '$54.30', '$945.70']])}
+<p>Rounded to the cent. Stripe’s own rounding can differ by a cent on some amounts.</p>` },
+      { h2: 'Currency conversion: the second 1%', html: `<p>Currency conversion is charged when the currency the customer pays in is different from the currency Stripe pays out to you. If you charge a customer in euros and your US account settles in dollars, Stripe converts the money and adds 1% on top of the card fee.</p>
+<p>Worked example: a US freelancer bills a client in Germany the equivalent of $200, charged in euros, and the client pays with a German card.</p>
+<ol><li>Base rate 2.9% + international card 1.5% + conversion 1% = 5.4%.</li><li>Fee: $200 × 5.4% + $0.30 = <strong>$11.10</strong>.</li><li>Payout: $188.90, against $193.90 if the same $200 came from a US card.</li></ol>
+<p>You can avoid the 1% by charging in your own currency (the customer’s bank may then convert it on their side) or by holding a balance in the foreign currency where Stripe supports that. You cannot avoid the 1.5% on a foreign card, so it is worth building into prices for overseas customers.</p>` },
+      { h2: 'How much to charge to receive an exact amount', html: `<p>Adding 2.9% to an invoice is not enough, because Stripe charges its percentage on the higher total too. On a $500 invoice, adding 2.9% gives $514.50, but the fee on $514.50 is $15.22, so you receive only $499.28. Work backwards instead:</p>
+<p class="formula">Amount to charge = (amount you want + $0.30) ÷ (1 − rate)</p>
+<p>To receive $500 from a US card: ($500 + $0.30) ÷ 0.971 = <strong>$515.24</strong>. Check: $515.24 × 2.9% + $0.30 = $15.24, leaving $500.00.</p>
+${table(['You want to receive', 'Charge (US card)', 'Charge (international)', 'Charge (international + conversion)'], [['$100', '$103.30', '$104.92', '$106.03'], ['$500', '$515.24', '$523.33', '$528.86'], ['$1,000', '$1,030.18', '$1,046.34', '$1,057.40'], ['$2,000', '$2,060.04', '$2,092.36', '$2,114.48']])}
+<p>The calculator’s “what to charge” mode uses this formula. Before passing fees to customers, check the card network and state rules on surcharges where you sell. Many businesses simply set prices that already cover fees; the guide on ${L('blog/markup-vs-margin', 'markup vs margin')} shows how to price for the margin you want.</p>` },
+      { h2: 'ACH bank payments: cheaper for large invoices', html: `<p>ACH Direct Debit takes money straight from a US bank account. Stripe charges 0.8% per successful payment, capped at $5. The cap is reached at $5 ÷ 0.8% = <strong>$625</strong>, so every payment above that costs exactly $5.</p>
+<ul><li>$100 by ACH: $0.80 (card: $3.20).</li><li>$500 by ACH: $4.00 (card: $14.80).</li><li>$1,000 by ACH: $5.00 (card: $29.30).</li><li>$5,000 by ACH: $5.00 (card: $145.30).</li></ul>
+<p>The trade-off is speed: bank debits take several business days to confirm, and a payment can still fail after it was started. For large B2B invoices and retainers the saving is usually worth the wait.</p>` },
+      { h2: 'Refunds, disputes and payouts', html: `<p><strong>Refunds:</strong> Stripe does not charge to issue a card refund, but the processing and currency conversion fees from the original payment are <strong>not returned</strong>. Refund a $100 US card sale and you are $3.20 down.</p>
+<p><strong>Disputes:</strong> each chargeback costs <strong>$15</strong>, and Stripe returns the fee if you win the dispute. On a $40 sale that is lost to a dispute, you lose the $40, the $1.46 processing fee and the $15 fee: $56.46 in total. Clear product descriptions, a recognisable statement descriptor and quick replies to customers prevent many disputes.</p>
+<p><strong>Payouts:</strong> standard payouts to your bank account have no extra fee on standard pricing. Instant Payouts, which arrive within minutes, cost 1.5% of the amount with a 50¢ minimum, so paying out $1,000 instantly costs $15.</p>` },
+      { h2: 'Stripe vs PayPal on the same sale', html: `<p>For a US seller, a standard PayPal Checkout payment costs 3.49% + $0.49, compared with Stripe’s 2.9% + 30¢ for a US card. On $100 that is $3.98 against $3.20; on $1,000 it is $35.39 against $29.30. For a foreign buyer, both add 1.5%: $5.48 on PayPal and $4.70 on Stripe for a $100 sale. Our guide to ${L('blog/paypal-fees-explained', 'PayPal fees')} has the full PayPal schedule, and the ${L('paypal-fee-calculator', 'PayPal fee calculator')} runs the same sums.</p>
+<p>The cheapest processor is not always the best choice, because many buyers prefer to pay with a PayPal account. What matters is knowing your real fee per sale. Payment fees are a variable cost, so they also change how many sales you need to cover your overheads; see ${L('blog/how-to-calculate-break-even-point', 'how to calculate a break-even point')} and check what is left after fees with the ${L('profit-margin-calculator', 'profit margin calculator')}.</p>` },
+    ],
+    faqs: [
+      { q: 'How much does Stripe take from $100?', a: 'For an online payment with a US card on standard pricing, $3.20 (2.9% + 30¢), so you receive $96.80. With an international card it is $4.70 (4.4% + 30¢), and $5.70 if currency conversion is also needed.' },
+      { q: 'What is Stripe’s international card fee?', a: 'Stripe adds 1.5% to the base rate when the card was issued in a different country from your account, so a US online payment with a foreign card costs 4.4% + 30¢. A further 1% applies if the payment needs currency conversion.' },
+      { q: 'Does Stripe return its fees when I refund a payment?', a: 'No. Stripe does not charge to issue a card refund, but the processing and currency conversion fees from the original payment are not returned.' },
+    ],
+  },
 ];
 
 export const postBySlug = new Map(posts.map((p) => [p.slug, p]));

@@ -99,6 +99,7 @@ export const businessTools: ToolContent[] = [
     example: { title: 'A $100 payment at 2.9% + $0.30', steps: ['Fee: $100 × 0.029 + $0.30 = $3.20.', 'You receive $96.80.', 'To receive exactly $100: ($100 + $0.30) ÷ 0.971 = $103.30.'] },
     faqs: [
       { q: 'What does Stripe charge per transaction?', a: 'For standard US online card payments it is 2.9% + 30¢. In-person, international, ACH and other methods have different pricing, and businesses with large volume can negotiate custom rates.' },
+      { q: 'How do I calculate Stripe fees for an international card?', a: 'On standard US pricing Stripe adds 1.5% when the card was issued in another country, so set the rate to 4.4% and keep the 30¢ fixed fee: a $100 charge then costs $4.70. If the payment also needs currency conversion, add another 1% (5.4% + 30¢, or $5.70 on $100).' },
       { q: 'Does Stripe refund fees when I refund a customer?', a: 'Generally no — the original processing fee is not returned on refunds. Check Stripe’s current refund policy for your region.' },
       { q: 'Can I pass Stripe fees on to customers?', a: 'Surcharging rules vary by country, US state and card network. Where it is allowed, use the “what to charge” mode so the surcharge actually covers the fee.' },
     ],
