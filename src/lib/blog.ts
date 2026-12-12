@@ -1244,6 +1244,46 @@ ${table(['You want to receive', 'Charge (US card)', 'Charge (international)', 'C
       { q: 'Does Stripe return its fees when I refund a payment?', a: 'No. Stripe does not charge to issue a card refund, but the processing and currency conversion fees from the original payment are not returned.' },
     ],
   },
+  {
+    slug: 'cm-to-inches-chart',
+    title: 'CM to Inches Chart for Clothing and Paper Sizes',
+    metaDescription: 'A cm to inches chart for everyday sizes: waist and height, A4 vs US Letter paper, photo frames and luggage, plus the 2.54 rule and fraction rounding.',
+    focusKeyword: 'cm to inches chart',
+    h1: 'CM to inches chart for clothing and paper sizes',
+    published: '2026-12-12', updated: '2026-12-12',
+    tools: ['cm-to-inches', 'inches-to-cm', 'length-converter'],
+    summary: 'Divide centimeters by 2.54 to get inches: 30 cm ÷ 2.54 = 11.81 in. One inch is exactly 2.54 cm, so 21.59 × 27.94 cm is exactly 8.5 × 11 in (US Letter), while A4 paper (21 × 29.7 cm) is about 8.27 × 11.69 in. A waist of 81 cm is about 32 in, and a height of 175 cm is about 5 ft 9 in.',
+    body: [
+      { h2: 'The rule: divide by 2.54', html: `<p>Since 1959 the inch has been defined as exactly 2.54 centimeters. That makes every conversion a single division:</p>
+<p class="formula">inches = centimeters ÷ 2.54</p>
+<p class="formula">centimeters = inches × 2.54</p>
+<p>Worked example: a picture frame is 30 cm wide. 30 ÷ 2.54 = <strong>11.81 inches</strong>. Going the other way, a 4-inch phone stand is 4 × 2.54 = <strong>10.16 cm</strong>.</p>
+<p>For a rough figure in your head, multiply centimeters by 0.4. 30 × 0.4 = 12, which is close to the real 11.81. The shortcut always reads slightly high (by about 1.6%), so use the exact division for anything you are cutting, ordering or printing. The ${L('cm-to-inches', 'cm to inches converter')} does the division for you and shows feet and inches too; the ${L('inches-to-cm', 'inches to cm converter')} goes the other way.</p>` },
+      { h2: 'Quick cm to inches chart', html: `<p>Common lengths rounded to two decimals, with the nearest practical fraction for a tape measure:</p>
+${table(['Centimeters', 'Inches (decimal)', 'Nearest fraction'], [['1 cm', '0.39 in', 'just over 3/8 in'], ['2.5 cm', '0.98 in', 'about 1 in'], ['5 cm', '1.97 in', 'about 2 in'], ['10 cm', '3.94 in', '3 15/16 in'], ['15 cm', '5.91 in', '5 7/8 in'], ['20 cm', '7.87 in', '7 7/8 in'], ['25 cm', '9.84 in', '9 13/16 in'], ['30 cm', '11.81 in', '11 13/16 in'], ['40 cm', '15.75 in', '15 3/4 in'], ['50 cm', '19.69 in', '19 11/16 in'], ['60 cm', '23.62 in', '23 5/8 in'], ['80 cm', '31.50 in', '31 1/2 in'], ['100 cm', '39.37 in', '39 3/8 in'], ['150 cm', '59.06 in', '59 1/16 in']])}
+<p>To turn a decimal into sixteenths, multiply the part after the point by 16 and round: 0.94 × 16 = 15.0, so 3.94 in is 3 15/16 in.</p>` },
+      { h2: 'Paper sizes: A4 vs US Letter in inches', html: `<p>Most of the world uses ISO paper sizes in millimeters, while the US and Canada use inch-based sizes. They look similar but are not interchangeable, which is why a document set up for A4 can lose its bottom line when printed on Letter.</p>
+${table(['Paper', 'Size in cm', 'Size in inches'], [['A5', '14.8 × 21', '5.83 × 8.27'], ['B5', '17.6 × 25', '6.93 × 9.84'], ['A4', '21 × 29.7', '8.27 × 11.69'], ['US Letter', '21.59 × 27.94', '8.5 × 11'], ['US Legal', '21.59 × 35.56', '8.5 × 14'], ['A3', '29.7 × 42', '11.69 × 16.54'], ['Tabloid / Ledger', '27.94 × 43.18', '11 × 17']])}
+<p>A4 is about 0.23 in (6 mm) narrower than Letter and 0.69 in (1.8 cm) taller. If you see 21.6 cm on a product listing, it is almost always the width of Letter paper rounded up: 21.59 ÷ 2.54 = 8.5 in exactly. A sheet that measures 21.0 cm wide is A4.</p>` },
+      { h2: 'Clothing: waist, chest and inseam', html: `<p>Jeans and trousers sold in inches use the waist measurement as the size (W32 means a 32-inch waist), while European and Asian labels often give centimeters. Measure around your natural waist with a soft tape, then divide by 2.54:</p>
+${table(['Waist in cm', 'Inches', 'Usual label'], [['66 cm', '26.0 in', 'W26'], ['71 cm', '28.0 in', 'W28'], ['76 cm', '29.9 in', 'W30'], ['81 cm', '31.9 in', 'W32'], ['86 cm', '33.9 in', 'W34'], ['91 cm', '35.8 in', 'W36'], ['97 cm', '38.2 in', 'W38'], ['102 cm', '40.2 in', 'W40'], ['107 cm', '42.1 in', 'W42']])}
+<p>Labels round to the nearest even number, and brands cut differently, so treat the label as a starting point and check the brand’s own size chart, which usually lists both units. The same division works for chest, hip and inseam: an 81 cm inseam is 31.9 in, so a “32 length”.</p>` },
+      { h2: 'Height in feet and inches', html: `<p>Height needs one more step, because people quote it in feet and inches rather than total inches:</p>
+<ol><li>Divide centimeters by 2.54 to get total inches.</li><li>Divide by 12. The whole number is the feet.</li><li>Multiply the leftover feet by 12 (or subtract feet × 12 from the total) to get the inches.</li></ol>
+<p>For 175 cm: 175 ÷ 2.54 = 68.9 in. 68.9 ÷ 12 = 5 with 8.9 in left over, so <strong>5 ft 8.9 in</strong>, which most people would round to 5 ft 9 in.</p>
+${table(['Height', 'Total inches', 'Feet and inches'], [['150 cm', '59.1 in', "4 ft 11 in"], ['155 cm', '61.0 in', "5 ft 1 in"], ['160 cm', '63.0 in', "5 ft 3 in"], ['165 cm', '65.0 in', "5 ft 5 in"], ['170 cm', '66.9 in', "5 ft 7 in"], ['175 cm', '68.9 in', "5 ft 9 in"], ['180 cm', '70.9 in', "5 ft 11 in"], ['185 cm', '72.8 in', "6 ft 1 in"], ['190 cm', '74.8 in', "6 ft 3 in"]])}
+<p>If you are converting height for a health check, the ${L('bmi-calculator', 'BMI calculator')} accepts either unit, so you can enter centimeters directly.</p>` },
+      { h2: 'Frames, photos, luggage and boxes', html: `<p>Product dimensions are usually written width × height (× depth). Convert each number on its own; never convert the area or volume as if it were a length.</p>
+${table(['Item', 'Size in cm', 'Size in inches'], [['Photo print', '10 × 15', '3.94 × 5.91'], ['Picture frame', '30 × 40', '11.81 × 15.75'], ['Poster frame', '50 × 70', '19.69 × 27.56'], ['Cabin bag limit (common)', '55 × 40 × 20', '21.65 × 15.75 × 7.87'], ['Shipping box', '30 × 20 × 14', '11.81 × 7.87 × 5.51'], ['Tablecloth', '140 × 220', '55.12 × 86.61']])}
+<p>Two traps catch people here. First, a European 10 × 15 cm photo is slightly smaller than a US 4 × 6 in print (10.16 × 15.24 cm), so it will not fill a 4 × 6 frame exactly. Second, airline limits are maximums: a bag that measures 21.65 in is over a 21-inch limit even though it “is a 55 cm bag”. For anything with a tight fit, round <em>down</em> when buying a container and <em>up</em> when buying what goes around it.</p>` },
+      { h2: 'Area and volume need a different factor', html: `<p>Because 1 inch = 2.54 cm, one square inch is 2.54 × 2.54 = 6.4516 cm², and one cubic inch is 2.54³ = 16.387 cm³. So a 900 cm² surface is 900 ÷ 6.4516 = 139.5 in², not 900 ÷ 2.54. The safest method is the one above: convert each side first, then multiply. A 30 × 30 cm tile is 11.81 × 11.81 in = 139.5 in², or 0.97 sq ft. When you are buying floor or wall coverings, the ${L('tile-calculator', 'tile calculator')} handles the unit mixing for you, and our guide on ${L('blog/how-many-tiles-do-i-need', 'how many tiles you need')} shows the full method. For miles, feet, yards and millimeters as well, use the ${L('length-converter', 'length converter')}.</p>` },
+    ],
+    faqs: [
+      { q: 'How do I convert cm to inches?', a: 'Divide the number of centimeters by 2.54. For example, 50 cm ÷ 2.54 = 19.69 inches. To go from inches to cm, multiply by 2.54.' },
+      { q: 'What is A4 paper in inches?', a: 'A4 is 21 × 29.7 cm, which is about 8.27 × 11.69 inches. US Letter is exactly 8.5 × 11 inches (21.59 × 27.94 cm), so A4 is a little narrower and taller.' },
+      { q: 'What size is a 32-inch waist in cm?', a: '32 × 2.54 = 81.28 cm, so a waist of about 81 cm. A W30 is about 76 cm and a W34 about 86 cm.' },
+    ],
+  },
 ];
 
 export const postBySlug = new Map(posts.map((p) => [p.slug, p]));

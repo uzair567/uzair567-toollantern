@@ -54,3 +54,6 @@ Prospects with contact forms only (Uzair can paste a message himself):
 - Stockton University Elmore Center "Online Resources" — https://stockton.edu/economic-financial-literacy/students/resources.html (has a "Financial Calculators" section; no email on the page)
 - NC State Extension "Online Sales Platforms for Direct to Consumer Sales" (Hannah Dankbar) — https://content.ces.ncsu.edu/online-sales-platforms-for-direct-to-consumer-sales (compares platform card fees; Contact Us form only, no email)
 - GrowNYC "Guide to Credit Card Fees" — https://www.grownyc.org/node/1695 (FARMroots fee calculator page; contact named but no email shown)
+- Needlepointers.com "Sewing Calculators & Charts" (Annette Rosanelli, Chris Rickert) — https://needlepointers.com/main/showarticles.aspx?navid=720 (links several inch/cm and fabric converters; Contact Us page only, no email) — found 2026-12-12
+- Christian Brothers University Library "Mathematics: Calculators" — https://libguides.cbu.edu/mathematics/calculators (links Calculator.net, Alcula, Calculator Soup; phone only, no email) — found 2026-12-12
+- BU Alumni Medical Library "Measurement & Conversion" — https://www.bumc.bu.edu/medlib/resources/reference-tools/measurement-conversion (links unit and temperature converters; feedback form only) — found 2026-12-12

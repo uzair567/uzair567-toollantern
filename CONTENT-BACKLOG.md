@@ -5,7 +5,6 @@ original cover + figure in src/lib/blog-art.ts. Remove a line once its guide is 
 existing guide already covers (check src/lib/blog.ts first).
 
 - what is percentage of a number (3 methods) → percentage-calculator
-- cm to inches chart for clothing and paper sizes → cm-to-inches
 - kg to lbs for body weight and luggage → kg-to-lbs
 - Celsius to Fahrenheit quick mental trick → celsius-to-fahrenheit
 - how to compress images for a website (JPG vs WebP) → image-compressor

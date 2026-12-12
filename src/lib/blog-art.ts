@@ -745,7 +745,30 @@ function stripeFees() {
     `<g transform="translate(1000 250)"><circle cx="0" cy="0" r="52" fill="#ff6b6b" ${S}/>${pct}</g>`);
 }
 
+function cmToInches() {
+  // a sheet of paper with a folded corner and a ruler laid along its edge, a round tape measure with its tape
+  // running out across the scene, and a folded t-shirt (generic shapes, no text or numbers)
+  const ruler = Array.from({ length: 23 }, (_, i) => `<path d="M${14 + i * 18} 0 L${14 + i * 18} ${i % 5 === 0 ? 30 : i % 5 === 2 || i % 5 === 3 ? 14 : 20}" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`).join('');
+  const tapeTicks = Array.from({ length: 24 }, (_, i) => `<path d="M${i * 22} 0 L${i * 22} ${i % 4 === 0 ? 22 : 12}" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>`).join('');
+  const lines = Array.from({ length: 6 }, (_, i) => `<rect x="34" y="${60 + i * 36}" width="${i === 5 ? 90 : 190 - (i % 3) * 36}" height="12" rx="6" fill="${INK}" opacity="${i === 0 ? 0.5 : 0.18}"/>`).join('');
+  return wrap('#fff1c9',
+    `<ellipse cx="600" cy="556" rx="500" ry="24" fill="${INK}" opacity=".08"/>` +
+    // paper sheet
+    `<g transform="translate(150 110) rotate(-6)"><path d="M0 0 L230 0 L280 50 L280 360 L0 360 Z" fill="#fff" ${S}/><path d="M230 0 L230 50 L280 50" fill="none" ${S}/>${lines}<rect x="34" y="290" width="110" height="34" rx="10" fill="${BLUE}" ${S}/></g>` +
+    // ruler laid diagonally over the paper edge
+    `<g transform="translate(130 470) rotate(-20)"><rect x="0" y="0" width="430" height="64" rx="10" fill="${AMBER}" ${S}/><g transform="translate(0 4)">${ruler}</g></g>` +
+    // tape running out from the tape measure
+    `<g transform="translate(560 470)"><rect x="0" y="0" width="560" height="44" rx="4" fill="#ffd84d" ${S}/><g transform="translate(14 4)">${tapeTicks}</g><rect x="540" y="-10" width="22" height="64" rx="4" fill="#9aa3ad" ${S}/></g>` +
+    // round tape measure case
+    `<g transform="translate(560 400)"><circle cx="0" cy="0" r="120" fill="#ff6b6b" ${S}/><circle cx="0" cy="0" r="74" fill="#fff" ${S}/><circle cx="0" cy="0" r="26" fill="${INK}"/>` +
+    `<path d="M40 100 L120 100 L120 140 L40 140 Z" fill="#ff6b6b" ${S}/><rect x="-36" y="-150" width="72" height="34" rx="12" fill="${INK}"/></g>` +
+    // folded t-shirt
+    `<g transform="translate(830 120)"><path d="M70 0 L120 0 Q150 34 180 0 L230 0 L300 60 L260 120 L230 100 L230 260 L70 260 L70 100 L40 120 L0 60 Z" fill="${BLUE}" ${S}/>` +
+    `<path d="M120 0 Q150 40 180 0" fill="none" ${S}/><path d="M70 150 L230 150" stroke="#fff" stroke-width="8" opacity=".45" stroke-linecap="round"/><path d="M70 190 L230 190" stroke="#fff" stroke-width="8" opacity=".3" stroke-linecap="round"/></g>`);
+}
+
 export const covers: Record<string, { svg: () => string; alt: string }> = {
+  'cm-to-inches-chart': { svg: cmToInches, alt: 'Illustration of a sheet of paper with a folded corner and an amber ruler laid across it, a red round tape measure with yellow tape running out, and a folded blue t-shirt' },
   'stripe-fees-explained': { svg: stripeFees, alt: 'Illustration of a card payment terminal showing a green tick, a blue contactless bank card above it, a small bank building with columns, a red coin with a percent sign and a dotted arrow leading to a stack of gold coins' },
   'paypal-fees-explained': { svg: paypalFees, alt: 'Illustration of a laptop showing a card checkout screen with a payment button, an invoice sheet, a globe with a dotted arrow for an international transfer, a stack of gold coins and a red coin with a percent sign' },
   'how-to-calculate-a-discount': { svg: discount, alt: 'Illustration of a large amber price tag with a percent sign, a blue shopping bag with tissue paper, a receipt and a pair of red-handled scissors cutting a dashed line across a small tag' },
@@ -831,6 +854,9 @@ const navyFig = `<svg viewBox="0 0 640 360" role="img" xmlns="http://www.w3.org/
 <text x="370" y="258">Hips (women only)</text><text x="370" y="278" font-size="13" font-weight="500" opacity=".75">widest part of the buttocks</text></svg>`;
 
 export const figures: Record<string, Record<string, { svg: string; caption: string; alt: string }>> = {
+  'cm-to-inches-chart': {
+    'Paper sizes: A4 vs US Letter in inches': { svg: barChart([{ label: 'A5', value: 8.27, text: '8.27' }, { label: 'US Letter', value: 11, text: '11' }, { label: 'A4', value: 11.69, text: '11.69' }, { label: 'US Legal', value: 14, text: '14' }, { label: 'A3', value: 16.54, text: '16.54' }, { label: 'Tabloid', value: 17, text: '17' }], ' in'), caption: 'Long side of common paper sizes in inches. A4 (29.7 cm) is 0.69 in longer than US Letter.', alt: 'Bar chart of paper length in inches: A5 8.27, US Letter 11, A4 11.69, US Legal 14, A3 16.54 and Tabloid 17' },
+  },
   'stripe-fees-explained': {
     'Stripe fees by payment type': { svg: barChart([{ label: 'ACH Direct Debit', value: 0.8, text: '$0.80' }, { label: 'In person, US card', value: 2.75, text: '$2.75' }, { label: 'Online, US card', value: 3.2, text: '$3.20' }, { label: 'Card typed in manually', value: 3.7, text: '$3.70' }, { label: 'International card', value: 4.7, text: '$4.70' }, { label: 'International + conversion', value: 5.7, text: '$5.70' }]), caption: 'Stripe fee on a $100 payment by payment type, on standard US pricing (December 2026).', alt: 'Bar chart of the Stripe fee on $100: $0.80 by ACH Direct Debit, $2.75 in person with a US card, $3.20 online with a US card, $3.70 for a manually entered card, $4.70 for an international card and $5.70 for an international card with currency conversion' },
   },
