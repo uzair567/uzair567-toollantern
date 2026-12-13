@@ -40,6 +40,8 @@ export const businessTools: ToolContent[] = [
     faqs: [
       { q: 'What markup gives a 50% margin?', a: 'A 100% markup. To convert any margin to markup: markup = margin ÷ (1 − margin). For 50%: 0.5 ÷ 0.5 = 1.0 → 100%.' },
       { q: 'What is a typical retail markup?', a: 'Many physical retail categories use 50–100% on wholesale cost; jewellery and some fashion can go well above that. Your markup also has to cover rent, staff and marketing, not just the product.' },
+      { q: 'How do I calculate a 50% markup?', a: 'Multiply the cost by 1.5. A $20 item with a 50% markup sells for $20 × 1.5 = $30, a $10 profit. That is a 33.3% margin, not 50%, because margin is measured on the $30 price. A 20% markup is cost × 1.2: $50 becomes $60, a 16.7% margin.' },
+      { q: 'Does a retail markup calculator work for wholesale prices too?', a: 'Yes. The maths is the same at every step of the chain: enter what you pay as the cost and the percentage you add. A wholesaler marking a $6 product up 40% sells it at $8.40; a shop that then applies a 100% (keystone) markup on $8.40 sells it at $16.80.' },
       { q: 'Should I include shipping in the cost?', a: 'Yes, if you pay it. Inbound freight, packaging and payment processing fees are real per-unit costs. Leaving them out makes your markup look healthier than it is.' },
     ],
     related: ['profit-margin-calculator', 'discount-calculator', 'break-even-calculator', 'percentage-calculator'],

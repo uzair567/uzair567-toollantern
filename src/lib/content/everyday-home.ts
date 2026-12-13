@@ -40,6 +40,7 @@ export const everydayTools: ToolContent[] = [
       { q: 'Why is a 50% drop followed by a 50% rise not back to the start?', a: 'Each percentage is applied to a different base. $100 down 50% is $50; $50 up 50% is only $75. To recover a 50% drop you need a 100% rise.' },
       { q: 'Can percentage change be more than 100%?', a: 'Yes, for increases. Going from 20 to 70 is a 250% increase. A decrease can never exceed 100%, unless the value turns negative.' },
       { q: 'What if the original value is zero?', a: 'Percentage change is undefined because you cannot divide by zero. Report the absolute change instead.' },
+      { q: 'Is percentage growth the same as uplift?', a: 'Yes. Growth and uplift are both percentage increases over a starting value. If a conversion rate rises from 2.0% to 2.5%, the uplift is (2.5 − 2.0) ÷ 2.0 × 100 = 25%, while the change in the rate itself is 0.5 percentage points. Say which one you mean, because they are easy to mix up.' },
       { q: 'How do I calculate a sales increase percentage?', a: '(This period’s sales − last period’s sales) ÷ last period’s sales × 100. Sales rising from $12,000 to $15,000 is a 3,000 ÷ 12,000 × 100 = 25% increase.' },
     ],
     related: ['percentage-calculator', 'discount-calculator', 'profit-margin-calculator', 'date-difference-calculator'],

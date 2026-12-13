@@ -767,7 +767,33 @@ function cmToInches() {
     `<path d="M120 0 Q150 40 180 0" fill="none" ${S}/><path d="M70 150 L230 150" stroke="#fff" stroke-width="8" opacity=".45" stroke-linecap="round"/><path d="M70 190 L230 190" stroke="#fff" stroke-width="8" opacity=".3" stroke-linecap="round"/></g>`);
 }
 
+function fahrenheitCelsius() {
+  // a tall glass thermometer with a red bulb and two scales of tick marks, a sun with rays, a cloud,
+  // a snowflake and a baking tray of cookies coming out of an oven (generic shapes, no text or numbers)
+  const ticksL = Array.from({ length: 13 }, (_, i) => `<path d="M-46 ${i * 26} L${i % 4 === 0 ? -14 : -26} ${i * 26}" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`).join('');
+  const ticksR = Array.from({ length: 10 }, (_, i) => `<path d="M46 ${i * 34} L${i % 3 === 0 ? 14 : 26} ${i * 34}" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`).join('');
+  const rays = Array.from({ length: 10 }, (_, i) => { const a = (i * 36 * Math.PI) / 180; return `<path d="M${(Math.cos(a) * 82).toFixed(0)} ${(Math.sin(a) * 82).toFixed(0)} L${(Math.cos(a) * 116).toFixed(0)} ${(Math.sin(a) * 116).toFixed(0)}" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>`; }).join('');
+  const flake = Array.from({ length: 3 }, (_, i) => `<g transform="rotate(${i * 60})"><path d="M0 -62 L0 62" ${S}/><path d="M-16 -46 L0 -30 L16 -46 M-16 46 L0 30 L16 46" fill="none" ${S}/></g>`).join('');
+  const cookies = [[40, 34], [120, 30], [200, 36], [80, 78], [160, 80]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="26" fill="#d9a066" stroke="${INK}" stroke-width="5"/><circle cx="${x - 8}" cy="${y - 6}" r="4" fill="${INK}"/><circle cx="${x + 9}" cy="${y + 4}" r="4" fill="${INK}"/>`).join('');
+  return wrap('#ffe3d3',
+    `<ellipse cx="600" cy="556" rx="500" ry="24" fill="${INK}" opacity=".08"/>` +
+    // sun and cloud, top left
+    `<g transform="translate(260 200)"><circle cx="0" cy="0" r="66" fill="${AMBER}" ${S}/>${rays}</g>` +
+    `<path d="M300 300 Q300 250 350 250 Q370 205 425 220 Q470 200 490 250 Q540 252 536 300 Z" fill="#fff" ${S}/>` +
+    // snowflake, top right
+    `<g transform="translate(930 190)"><circle cx="0" cy="0" r="92" fill="#cfe4ff" ${S}/>${flake}</g>` +
+    // thermometer in the middle
+    `<g transform="translate(600 70)"><rect x="-46" y="0" width="92" height="380" rx="46" fill="#fff" ${S}/>` +
+    `<rect x="-16" y="120" width="32" height="300" rx="16" fill="#ff6b6b"/><circle cx="0" cy="430" r="74" fill="#ff6b6b" ${S}/>` +
+    `<circle cx="-22" cy="410" r="14" fill="#fff" opacity=".55"/><g transform="translate(0 40)">${ticksL}${ticksR}</g></g>` +
+    // oven door and tray of cookies, bottom right
+    `<g transform="translate(820 360)"><rect x="0" y="0" width="300" height="170" rx="18" fill="#9aa3ad" ${S}/><rect x="26" y="24" width="248" height="96" rx="12" fill="${INK}" opacity=".8"/>` +
+    `<rect x="40" y="138" width="220" height="14" rx="7" fill="#fff" ${S}/></g>` +
+    `<g transform="translate(150 410)"><rect x="-10" y="0" width="260" height="110" rx="14" fill="${BLUE}" ${S}/>${cookies}</g>`);
+}
+
 export const covers: Record<string, { svg: () => string; alt: string }> = {
+  'fahrenheit-to-celsius-formula': { svg: fahrenheitCelsius, alt: 'Illustration of a tall glass thermometer with a red bulb and tick marks on both sides, a sun beside a white cloud, a snowflake in a pale blue circle, an oven door and a blue baking tray of cookies' },
   'cm-to-inches-chart': { svg: cmToInches, alt: 'Illustration of a sheet of paper with a folded corner and an amber ruler laid across it, a red round tape measure with yellow tape running out, and a folded blue t-shirt' },
   'stripe-fees-explained': { svg: stripeFees, alt: 'Illustration of a card payment terminal showing a green tick, a blue contactless bank card above it, a small bank building with columns, a red coin with a percent sign and a dotted arrow leading to a stack of gold coins' },
   'paypal-fees-explained': { svg: paypalFees, alt: 'Illustration of a laptop showing a card checkout screen with a payment button, an invoice sheet, a globe with a dotted arrow for an international transfer, a stack of gold coins and a red coin with a percent sign' },
@@ -854,6 +880,9 @@ const navyFig = `<svg viewBox="0 0 640 360" role="img" xmlns="http://www.w3.org/
 <text x="370" y="258">Hips (women only)</text><text x="370" y="278" font-size="13" font-weight="500" opacity=".75">widest part of the buttocks</text></svg>`;
 
 export const figures: Record<string, Record<string, { svg: string; caption: string; alt: string }>> = {
+  'fahrenheit-to-celsius-formula': {
+    'A mental trick for weather temperatures': { svg: barChart([{ label: '50 °F', value: 0, text: '0' }, { label: '70 °F', value: 1.1, text: '1.1' }, { label: '100 °F', value: 2.8, text: '2.8' }, { label: '212 °F', value: 9, text: '9.0' }, { label: '350 °F', value: 16.7, text: '16.7' }, { label: '450 °F', value: 22.2, text: '22.2' }], ' °C'), caption: 'How far the “subtract 30 and halve” shortcut falls below the exact Celsius value. It is spot on at 50 °F and drifts badly at oven temperatures.', alt: 'Bar chart of the error of the subtract-30-and-halve shortcut: 0 °C at 50 °F, 1.1 °C at 70 °F, 2.8 °C at 100 °F, 9.0 °C at 212 °F, 16.7 °C at 350 °F and 22.2 °C at 450 °F' },
+  },
   'cm-to-inches-chart': {
     'Paper sizes: A4 vs US Letter in inches': { svg: barChart([{ label: 'A5', value: 8.27, text: '8.27' }, { label: 'US Letter', value: 11, text: '11' }, { label: 'A4', value: 11.69, text: '11.69' }, { label: 'US Legal', value: 14, text: '14' }, { label: 'A3', value: 16.54, text: '16.54' }, { label: 'Tabloid', value: 17, text: '17' }], ' in'), caption: 'Long side of common paper sizes in inches. A4 (29.7 cm) is 0.69 in longer than US Letter.', alt: 'Bar chart of paper length in inches: A5 8.27, US Letter 11, A4 11.69, US Legal 14, A3 16.54 and Tabloid 17' },
   },

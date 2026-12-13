@@ -1284,6 +1284,45 @@ ${table(['Item', 'Size in cm', 'Size in inches'], [['Photo print', '10 × 15', '
       { q: 'What size is a 32-inch waist in cm?', a: '32 × 2.54 = 81.28 cm, so a waist of about 81 cm. A W30 is about 76 cm and a W34 about 86 cm.' },
     ],
   },
+  {
+    slug: 'fahrenheit-to-celsius-formula',
+    title: 'Fahrenheit to Celsius: Formula, Mental Trick and Chart',
+    metaDescription: 'Fahrenheit to Celsius made simple: the (°F − 32) × 5/9 formula, a quick mental trick, oven and weather charts, and the exact way back to °F.',
+    focusKeyword: 'fahrenheit to celsius',
+    h1: 'Fahrenheit to Celsius: the formula, a mental trick and a chart',
+    published: '2026-12-13', updated: '2026-12-13',
+    tools: ['fahrenheit-to-celsius', 'celsius-to-fahrenheit', 'temperature-converter'],
+    summary: 'To convert Fahrenheit to Celsius, subtract 32 and multiply by 5/9: (77 °F − 32) × 5/9 = 25 °C. For a quick estimate, subtract 30 and halve (77 → 23.5 °C), which is close for everyday weather but too low for oven temperatures. Key points: 32 °F = 0 °C, 50 °F = 10 °C, 98.6 °F = 37 °C, 212 °F = 100 °C and 350 °F ≈ 177 °C.',
+    body: [
+      { h2: 'The formula: subtract 32, then multiply by 5/9', html: `<p>The two scales differ in two ways: they start at different points (water freezes at 32 °F but 0 °C), and their degrees are different sizes (180 Fahrenheit degrees span freezing to boiling, but only 100 Celsius degrees do). So the conversion has two steps, in this order:</p>
+<p class="formula">°C = (°F − 32) × 5/9</p>
+<p>Worked example: a forecast says 77 °F. 77 − 32 = 45, and 45 × 5 ÷ 9 = <strong>25 °C</strong>. A body temperature of 98.6 °F gives 98.6 − 32 = 66.6, and 66.6 × 5 ÷ 9 = <strong>37 °C</strong>.</p>
+<p>The order matters. Multiplying first and subtracting afterwards gives the wrong answer: 77 × 5/9 − 32 = 10.8, which is far too cold. If you would rather not do it by hand, the ${L('fahrenheit-to-celsius', 'Fahrenheit to Celsius converter')} does both steps as you type, and the ${L('temperature-converter', 'temperature converter')} adds Kelvin.</p>` },
+      { h2: 'A mental trick for weather temperatures', html: `<p>For a rough figure in your head, <strong>subtract 30 and halve</strong>. 70 °F becomes (70 − 30) ÷ 2 = 20 °C; the exact answer is 21.1 °C. This works because 30 is close to 32 and a half is close to 5/9 (0.556).</p>
+<p>The shortcut is exact at 50 °F and drifts the further you move from it. Between about 30 °F and 80 °F it is within 2 °C, which is fine for deciding on a coat. Outside that range, use the sharper version: <strong>subtract 32, halve, then add 10%</strong>. For 90 °F: 90 − 32 = 58, half is 29, plus 2.9 gives 31.9 °C, against an exact 32.2 °C.</p>
+${table(['Fahrenheit', 'Exact Celsius', 'Subtract 30, halve', 'How far off'], [['0 °F', '−17.8 °C', '−15 °C', '2.8 °C'], ['32 °F', '0 °C', '1 °C', '1.0 °C'], ['50 °F', '10 °C', '10 °C', '0'], ['70 °F', '21.1 °C', '20 °C', '1.1 °C'], ['90 °F', '32.2 °C', '30 °C', '2.2 °C'], ['100 °F', '37.8 °C', '35 °C', '2.8 °C'], ['212 °F', '100 °C', '91 °C', '9.0 °C'], ['350 °F', '176.7 °C', '160 °C', '16.7 °C']])}
+<p>The last two rows are the reason not to use the shortcut in the kitchen: at baking temperatures it reads more than 15 °C too low.</p>` },
+      { h2: 'Oven temperatures: Fahrenheit to Celsius', html: `<p>Recipes from the US give oven temperatures in Fahrenheit, and most ovens elsewhere are marked in Celsius in steps of 10 or 20. Convert exactly, then round to the nearest setting your oven has:</p>
+${table(['Recipe says', 'Exact', 'Usual oven setting'], [['250 °F', '121.1 °C', '120 °C'], ['300 °F', '148.9 °C', '150 °C'], ['325 °F', '162.8 °C', '160 °C'], ['350 °F', '176.7 °C', '180 °C'], ['375 °F', '190.6 °C', '190 °C'], ['400 °F', '204.4 °C', '200 °C'], ['425 °F', '218.3 °C', '220 °C'], ['450 °F', '232.2 °C', '230 °C']])}
+<p>A 3–4 °C rounding difference is smaller than the gap between what most oven dials say and what the oven actually reaches, so 180 °C for a 350 °F recipe is the standard swap. If your oven is a fan (convection) model, many recipes suggest setting it lower than a conventional oven; follow the recipe or your oven manual for how much.</p>` },
+      { h2: 'Weather, body and food-safety temperatures', html: `<p>Outside the kitchen, a handful of reference points cover most everyday conversions:</p>
+${table(['What', 'Fahrenheit', 'Celsius'], [['Water freezes', '32 °F', '0 °C'], ['Freezer setting', '0 °F', '−17.8 °C'], ['Fridge (at or below)', '40 °F', '4.4 °C'], ['Cool spring day', '59 °F', '15 °C'], ['Room temperature', '68 °F', '20 °C'], ['Warm summer day', '86 °F', '30 °C'], ['Normal body temperature', '98.6 °F', '37 °C'], ['Fever threshold often used', '100.4 °F', '38 °C'], ['Steaks and pork, cooked', '145 °F', '62.8 °C'], ['Poultry, cooked', '165 °F', '73.9 °C'], ['Water boils (sea level)', '212 °F', '100 °C']])}
+<p>The fridge and freezer figures are the usual food-safety targets in the US, and they also drive running costs: a freezer holding 0 °F works harder in a warm garage. Our guides on ${L('blog/how-much-does-it-cost-to-run-a-freezer', 'what a freezer costs to run')} and ${L('blog/how-much-does-it-cost-to-run-a-refrigerator', 'what a fridge costs to run')} show how to work out the electricity.</p>` },
+      { h2: 'Converting Celsius back to Fahrenheit', html: `<p>Reverse both steps and their order: multiply by 9/5 (that is, 1.8), then add 32.</p>
+<p class="formula">°F = °C × 9/5 + 32</p>
+<p>Worked example: 25 °C × 1.8 = 45, and 45 + 32 = <strong>77 °F</strong>, which takes us back to where the first example started.</p>
+<p>The popular shortcut is “double it and add 30”: 20 °C becomes 70 °F (exact: 68 °F). It reads high, and the error grows quickly: 40 °C comes out at 110 °F instead of 104 °F. There is a version that is exact and still easy in your head: <strong>double, take off 10%, add 32</strong>. For 20 °C: double is 40, minus 4 is 36, plus 32 is 68 °F, exactly right, because doubling and removing a tenth is the same as multiplying by 1.8. The ${L('celsius-to-fahrenheit', 'Celsius to Fahrenheit converter')} gives the answer to the decimal.</p>` },
+      { h2: 'Odd values people look up', html: `<p>Some numbers come up again and again in searches, usually from a recipe, a device display or a weather report abroad. Here they are worked through with the same formula:</p>
+${table(['Fahrenheit', 'Step 1: − 32', 'Step 2: × 5/9', 'Celsius'], [['95 °F', '63', '63 × 5 ÷ 9', '35 °C'], ['117 °F', '85', '85 × 5 ÷ 9', '47.2 °C'], ['131 °F', '99', '99 × 5 ÷ 9', '55 °C'], ['190 °F', '158', '158 × 5 ÷ 9', '87.8 °C'], ['380 °F', '348', '348 × 5 ÷ 9', '193.3 °C'], ['−40 °F', '−72', '−72 × 5 ÷ 9', '−40 °C']])}
+<p>The last row is a useful curiosity: −40 is the one temperature where both scales read the same number. It also makes a quick sanity check for any formula you are unsure of: put in −40, and you should get −40 back.</p>
+<p>If you also work with lengths in both systems, our ${L('blog/cm-to-inches-chart', 'cm to inches chart')} uses the same idea: one exact rule, a quick mental shortcut, and a table for the values people use most.</p>` },
+    ],
+    faqs: [
+      { q: 'What is the formula for Fahrenheit to Celsius?', a: 'Subtract 32 from the Fahrenheit temperature, then multiply by 5/9: °C = (°F − 32) × 5/9. For example, (68 − 32) × 5/9 = 20 °C.' },
+      { q: 'What is 350 °F in Celsius?', a: '(350 − 32) × 5/9 = 176.7 °C. Ovens marked in Celsius usually use 180 °C for a 350 °F recipe.' },
+      { q: 'Is there an easy way to convert Fahrenheit to Celsius in your head?', a: 'Subtract 30 and halve. 80 °F gives 25 °C (exact: 26.7 °C). It is close for normal weather but reads too low for hot temperatures such as ovens, where you should use the exact formula.' },
+    ],
+  },
 ];
 
 export const postBySlug = new Map(posts.map((p) => [p.slug, p]));

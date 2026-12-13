@@ -39,6 +39,7 @@ Drafts are created in Gmail and sent by Uzair. Never contact the same address tw
 | 2026-12-10 | University of Maine — MBSTL Business guide "Finances & Accounting" (Credit Card and Payment section) | https://libguides.library.umaine.edu/mbstl_finances | fogler.mbstl@maine.edu | A suggestion for the "Finances & Accounting" guide (Credit Card and Payment) |
 | 2026-12-10 | University of Arizona Libraries — AREC 315 guide "Section 4 - Financial Plan" (Social Sciences Librarian) | https://libguides.library.arizona.edu/arec315/financialplan | LBRY-Soc@lib.arizona.edu | A suggestion for the AREC 315 "Section 4 - Financial Plan" guide |
 | 2026-12-11 | Cornell Farmers Market Research — "Why Use POS?" (Matt LeRoux) | https://farmersmarketresearch.cornell.edu/about/why-use-pos.php | mnl28@cornell.edu | A card-fee calculator for the "Why Use POS?" page |
+| 2026-12-13 | Prince Rupert Library (BC) — Research It "Calculators & Converters" | https://princerupertlibrary.ca/research/calculators | info@princerupertlibrary.ca | A suggestion for your "Calculators & Converters" page |
 
 Prospects with contact forms only (Uzair can paste a message himself):
 - Bowling Green State University Libraries "Food and Nutrition: Nutrition Basics & Calculators" — https://libguides.bgsu.edu/nutrition/basics (links CDC/NHLBI BMI calculators; Ask Us page only, no email)
@@ -57,3 +58,4 @@ Prospects with contact forms only (Uzair can paste a message himself):
 - Needlepointers.com "Sewing Calculators & Charts" (Annette Rosanelli, Chris Rickert) — https://needlepointers.com/main/showarticles.aspx?navid=720 (links several inch/cm and fabric converters; Contact Us page only, no email) — found 2026-12-12
 - Christian Brothers University Library "Mathematics: Calculators" — https://libguides.cbu.edu/mathematics/calculators (links Calculator.net, Alcula, Calculator Soup; phone only, no email) — found 2026-12-12
 - BU Alumni Medical Library "Measurement & Conversion" — https://www.bumc.bu.edu/medlib/resources/reference-tools/measurement-conversion (links unit and temperature converters; feedback form only) — found 2026-12-12
+- Kilgore College Library "Ready Reference" — https://library.kilgore.edu/readyref.htm (links an interactive units converter and metric chart; Ask-A-Librarian only, no email) — found 2026-12-13

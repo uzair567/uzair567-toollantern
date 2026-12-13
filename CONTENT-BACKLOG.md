@@ -6,7 +6,6 @@ existing guide already covers (check src/lib/blog.ts first).
 
 - what is percentage of a number (3 methods) → percentage-calculator
 - kg to lbs for body weight and luggage → kg-to-lbs
-- Celsius to Fahrenheit quick mental trick → celsius-to-fahrenheit
 - how to compress images for a website (JPG vs WebP) → image-compressor
 - how to convert PNG to JPG without losing quality → png-to-jpg
 - what is a unix timestamp → unix-timestamp-converter
