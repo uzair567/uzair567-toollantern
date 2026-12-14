@@ -792,7 +792,31 @@ function fahrenheitCelsius() {
     `<g transform="translate(150 410)"><rect x="-10" y="0" width="260" height="110" rx="14" fill="${BLUE}" ${S}/>${cookies}</g>`);
 }
 
+function kgToLbs() {
+  // a rolling suitcase with a luggage tag and a hand-held luggage scale hooked to its handle, a bathroom scale
+  // with a round dial, and a barbell plate with a dumbbell (generic shapes, no text or numbers)
+  const dialTicks = Array.from({ length: 11 }, (_, i) => { const a = ((200 + i * 14) * Math.PI) / 180; return `<path d="M${(Math.cos(a) * 52).toFixed(0)} ${(Math.sin(a) * 52).toFixed(0)} L${(Math.cos(a) * (i % 5 === 0 ? 34 : 42)).toFixed(0)} ${(Math.sin(a) * (i % 5 === 0 ? 34 : 42)).toFixed(0)}" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`; }).join('');
+  const holes = [0, 72, 144, 216, 288].map((d) => { const a = (d * Math.PI) / 180; return `<circle cx="${(Math.cos(a) * 60).toFixed(0)}" cy="${(Math.sin(a) * 60).toFixed(0)}" r="13" fill="#4a5568" stroke="#fff" stroke-width="3" opacity=".9"/>`; }).join('');
+  return wrap('#e3f0da',
+    `<ellipse cx="600" cy="556" rx="500" ry="24" fill="${INK}" opacity=".08"/>` +
+    // suitcase on wheels, centre left
+    `<g transform="translate(250 170)"><path d="M90 -70 L90 0 M190 -70 L190 0" ${S}/><rect x="74" y="-92" width="132" height="30" rx="12" fill="${INK}"/>` +
+    `<rect x="0" y="0" width="280" height="340" rx="34" fill="${BLUE}" ${S}/><path d="M70 30 L70 310 M140 30 L140 310 M210 30 L210 310" stroke="#fff" stroke-width="8" opacity=".35" stroke-linecap="round"/>` +
+    `<circle cx="50" cy="362" r="22" fill="${INK}"/><circle cx="230" cy="362" r="22" fill="${INK}"/>` +
+    // luggage tag hanging from the side
+    `<path d="M280 70 Q320 80 330 120" fill="none" stroke="${INK}" stroke-width="5"/><g transform="translate(300 120) rotate(12)"><path d="M0 14 L14 0 L70 0 L70 100 L0 100 Z" fill="${AMBER}" ${S}/><circle cx="22" cy="20" r="7" fill="#fff" ${S}/><rect x="14" y="48" width="42" height="10" rx="5" fill="${INK}" opacity=".3"/><rect x="14" y="68" width="30" height="10" rx="5" fill="${INK}" opacity=".3"/></g></g>` +
+    // hand-held luggage scale hanging above the handle by its hook
+    `<g transform="translate(330 4)"><path d="M60 58 L60 74 Q60 86 72 86" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><rect x="0" y="0" width="120" height="58" rx="22" fill="#fff" ${S}/><rect x="24" y="14" width="72" height="30" rx="8" fill="#9be4c4" ${S}/></g>` +
+    // bathroom scale, bottom right
+    `<g transform="translate(700 330)"><rect x="0" y="0" width="300" height="210" rx="40" fill="#fff" ${S}/><circle cx="150" cy="80" r="62" fill="${CREAM}" ${S}/><g transform="translate(150 80)">${dialTicks}<path d="M0 0 L22 -40" stroke="#ff6b6b" stroke-width="7" stroke-linecap="round"/><circle cx="0" cy="0" r="9" fill="${INK}"/></g>` +
+    `<path d="M40 150 Q75 130 110 150 Q75 196 40 150 Z M190 150 Q225 130 260 150 Q225 196 190 150 Z" fill="${INK}" opacity=".18"/></g>` +
+    // barbell plate and dumbbell, top right
+    `<g transform="translate(960 170)"><circle cx="0" cy="0" r="104" fill="${INK}" ${S}/><circle cx="0" cy="0" r="84" fill="none" stroke="#fff" stroke-width="5" opacity=".25"/>${holes}<circle cx="0" cy="0" r="26" fill="#9aa3ad" ${S}/></g>` +
+    `<g transform="translate(620 230) rotate(-18)"><rect x="0" y="22" width="150" height="20" rx="10" fill="#9aa3ad" ${S}/><rect x="-18" y="0" width="34" height="64" rx="10" fill="#ff6b6b" ${S}/><rect x="134" y="0" width="34" height="64" rx="10" fill="#ff6b6b" ${S}/></g>`);
+}
+
 export const covers: Record<string, { svg: () => string; alt: string }> = {
+  'kg-to-lbs-chart': { svg: kgToLbs, alt: 'Illustration of a blue rolling suitcase with an amber luggage tag and a hand-held luggage scale on its handle, a white bathroom scale with a round dial, a red dumbbell and a black barbell plate' },
   'fahrenheit-to-celsius-formula': { svg: fahrenheitCelsius, alt: 'Illustration of a tall glass thermometer with a red bulb and tick marks on both sides, a sun beside a white cloud, a snowflake in a pale blue circle, an oven door and a blue baking tray of cookies' },
   'cm-to-inches-chart': { svg: cmToInches, alt: 'Illustration of a sheet of paper with a folded corner and an amber ruler laid across it, a red round tape measure with yellow tape running out, and a folded blue t-shirt' },
   'stripe-fees-explained': { svg: stripeFees, alt: 'Illustration of a card payment terminal showing a green tick, a blue contactless bank card above it, a small bank building with columns, a red coin with a percent sign and a dotted arrow leading to a stack of gold coins' },
@@ -880,6 +904,9 @@ const navyFig = `<svg viewBox="0 0 640 360" role="img" xmlns="http://www.w3.org/
 <text x="370" y="258">Hips (women only)</text><text x="370" y="278" font-size="13" font-weight="500" opacity=".75">widest part of the buttocks</text></svg>`;
 
 export const figures: Record<string, Record<string, { svg: string; caption: string; alt: string }>> = {
+  'kg-to-lbs-chart': {
+    'Luggage allowances in pounds': { svg: barChart([{ label: '7 kg cabin', value: 15.4, text: '15.4' }, { label: '10 kg cabin', value: 22.0, text: '22.0' }, { label: '20 kg checked', value: 44.1, text: '44.1' }, { label: '23 kg checked', value: 50.7, text: '50.7' }, { label: '32 kg heavy', value: 70.5, text: '70.5' }], ' lb'), caption: 'Common airline baggage limits converted exactly to pounds. Airlines usually round these down, so 23 kg appears as 50 lb.', alt: 'Bar chart of luggage limits in pounds: 7 kg is 15.4 lb, 10 kg is 22.0 lb, 20 kg is 44.1 lb, 23 kg is 50.7 lb and 32 kg is 70.5 lb' },
+  },
   'fahrenheit-to-celsius-formula': {
     'A mental trick for weather temperatures': { svg: barChart([{ label: '50 °F', value: 0, text: '0' }, { label: '70 °F', value: 1.1, text: '1.1' }, { label: '100 °F', value: 2.8, text: '2.8' }, { label: '212 °F', value: 9, text: '9.0' }, { label: '350 °F', value: 16.7, text: '16.7' }, { label: '450 °F', value: 22.2, text: '22.2' }], ' °C'), caption: 'How far the “subtract 30 and halve” shortcut falls below the exact Celsius value. It is spot on at 50 °F and drifts badly at oven temperatures.', alt: 'Bar chart of the error of the subtract-30-and-halve shortcut: 0 °C at 50 °F, 1.1 °C at 70 °F, 2.8 °C at 100 °F, 9.0 °C at 212 °F, 16.7 °C at 350 °F and 22.2 °C at 450 °F' },
   },

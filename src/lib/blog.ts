@@ -1323,6 +1323,44 @@ ${table(['Fahrenheit', 'Step 1: − 32', 'Step 2: × 5/9', 'Celsius'], [['95 °F
       { q: 'Is there an easy way to convert Fahrenheit to Celsius in your head?', a: 'Subtract 30 and halve. 80 °F gives 25 °C (exact: 26.7 °C). It is close for normal weather but reads too low for hot temperatures such as ovens, where you should use the exact formula.' },
     ],
   },
+  {
+    slug: 'kg-to-lbs-chart',
+    title: 'KG to LBS Chart for Body Weight and Luggage',
+    metaDescription: 'A kg to lbs chart for body weight, airline luggage limits, gym plates and baby weights, with the 2.2046 rule, a mental shortcut and stone conversion.',
+    focusKeyword: 'kg to lbs chart',
+    h1: 'KG to lbs chart for body weight and luggage',
+    published: '2026-12-14', updated: '2026-12-14',
+    tools: ['kg-to-lbs', 'lbs-to-kg', 'weight-converter'],
+    summary: 'Multiply kilograms by 2.2046 to get pounds: 70 kg × 2.2046 = 154.3 lb. For a quick estimate, double the kilograms and add 10% (70 → 140 + 14 = 154 lb). A 23 kg checked-bag limit is 50.7 lb, a 7 kg cabin limit is 15.4 lb, and a 20 kg gym plate is 44.1 lb, slightly lighter than a 45 lb plate (20.4 kg).',
+    body: [
+      { h2: 'The rule: multiply by 2.2046', html: `<p>The international pound has been defined since 1959 as exactly 0.45359237 kilograms. Turn that around and one kilogram is 2.20462 pounds, so every conversion is one multiplication:</p>
+<p class="formula">pounds = kilograms × 2.20462</p>
+<p class="formula">kilograms = pounds × 0.45359237</p>
+<p>Worked example: a suitcase weighs 18 kg. 18 × 2.20462 = <strong>39.7 lb</strong>. Going the other way, a 150 lb person weighs 150 × 0.45359237 = <strong>68.04 kg</strong>.</p>
+<p>Multiplying by 2.2 is close enough for most purposes; it reads about 0.2% low, which is 0.3 lb on a 70 kg person. Use the full factor when a limit is involved, such as a baggage allowance or a weight class. The ${L('kg-to-lbs', 'kg to lbs converter')} uses the exact definition, and the ${L('lbs-to-kg', 'lbs to kg converter')} goes the other way.</p>` },
+      { h2: 'A mental shortcut: double it and add 10%', html: `<p>To convert in your head, <strong>double the kilograms, then add a tenth of that</strong>. For 80 kg: double is 160, a tenth of 160 is 16, so 176 lb. The exact answer is 176.4 lb.</p>
+<p>This works because doubling and adding 10% is the same as multiplying by 2.2. It always comes out a fraction low, by about 2 lb in every 1,000, so for 50–120 kg it is never more than 0.6 lb off. For the reverse, <strong>halve the pounds and take off 10% of the result</strong>: 200 lb → 100 → 90 kg (exact: 90.7 kg). That direction reads about 0.8% low, so add a little when the number matters.</p>` },
+      { h2: 'Body weight chart: kg to lbs and stone', html: `<p>Bathroom scales in most countries show kilograms, while the US uses pounds and the UK and Ireland often quote stone and pounds. One stone is 14 lb (6.35 kg). Here are common body weights in all three:</p>
+${table(['Kilograms', 'Pounds', 'Stone and pounds'], [['50 kg', '110.2 lb', '7 st 12 lb'], ['55 kg', '121.3 lb', '8 st 9 lb'], ['60 kg', '132.3 lb', '9 st 6 lb'], ['65 kg', '143.3 lb', '10 st 3 lb'], ['70 kg', '154.3 lb', '11 st 0 lb'], ['75 kg', '165.3 lb', '11 st 11 lb'], ['80 kg', '176.4 lb', '12 st 8 lb'], ['85 kg', '187.4 lb', '13 st 5 lb'], ['90 kg', '198.4 lb', '14 st 2 lb'], ['95 kg', '209.4 lb', '14 st 13 lb'], ['100 kg', '220.5 lb', '15 st 10 lb'], ['110 kg', '242.5 lb', '17 st 4 lb'], ['120 kg', '264.6 lb', '18 st 13 lb']])}
+<p>To get stone yourself, convert to pounds, divide by 14, and keep the remainder as pounds. For 75 kg: 165.3 lb ÷ 14 = 11 with 11.3 lb left over, so 11 st 11 lb. If you are checking whether a weight suits your height, the ${L('bmi-calculator', 'BMI calculator')} takes kilograms or pounds directly, and our guide on ${L('blog/what-is-a-healthy-bmi', 'what a healthy BMI is')} has a weight-for-height table in both units.</p>` },
+      { h2: 'Luggage allowances in pounds', html: `<p>Airlines set baggage limits in kilograms in most of the world and in pounds in North America, and the two are usually rounded versions of each other. These are the figures you will see most often; your airline’s own rules are what count, so check them for your ticket.</p>
+${table(['Limit in kg', 'Exact pounds', 'How it is usually written'], [['7 kg (cabin)', '15.4 lb', '7 kg / 15 lb'], ['8 kg (cabin)', '17.6 lb', '8 kg / 18 lb'], ['10 kg (cabin)', '22.0 lb', '10 kg / 22 lb'], ['20 kg (checked)', '44.1 lb', '20 kg / 44 lb'], ['23 kg (checked)', '50.7 lb', '23 kg / 50 lb'], ['32 kg (heavy checked)', '70.5 lb', '32 kg / 70 lb']])}
+<p>Note the rounding on the 23 kg row: 50 lb is actually 22.68 kg, so a bag that is fine at 23.0 kg can be over a 50 lb limit by 0.7 lb. If your luggage scale reads in pounds and the limit is in kilograms, convert the reading, not the limit, and leave a margin: a bag showing 51 lb is 23.13 kg, just over a 23 kg allowance. Hand-held luggage scales are often only accurate to about 0.1 kg, so aim half a kilogram under.</p>` },
+      { h2: 'Gym plates: kg vs lb', html: `<p>Gyms use two plate systems, and the plates look alike, so it is easy to load a bar wrongly when you travel. A 20 kg plate and a 45 lb plate differ by less than a pound each, but the gap adds up across a loaded bar.</p>
+${table(['Kilogram plate', 'In pounds', 'Pound plate', 'In kilograms'], [['1.25 kg', '2.76 lb', '2.5 lb', '1.13 kg'], ['2.5 kg', '5.51 lb', '5 lb', '2.27 kg'], ['5 kg', '11.02 lb', '10 lb', '4.54 kg'], ['10 kg', '22.05 lb', '25 lb', '11.34 kg'], ['15 kg', '33.07 lb', '35 lb', '15.88 kg'], ['20 kg', '44.09 lb', '45 lb', '20.41 kg']])}
+<p>Worked example: a standard 20 kg bar with one 20 kg plate on each side is 60 kg, or 132.3 lb. The US version, a 45 lb bar with a 45 lb plate each side, is 135 lb, or 61.2 kg. Convert your working weights before a session in an unfamiliar gym. If you train with percentages of a max, the ${L('one-rep-max-calculator', 'one rep max calculator')} works in either unit.</p>` },
+      { h2: 'Pounds and ounces: baby and parcel weights', html: `<p>Birth weights and small parcels are often given in pounds and ounces rather than decimal pounds. One pound is 16 ounces, so convert to pounds first, then multiply the decimal part by 16:</p>
+<ol><li>Multiply kilograms by 2.20462 to get pounds.</li><li>Keep the whole number as pounds.</li><li>Multiply the part after the decimal point by 16 to get ounces.</li></ol>
+<p>For a 3.5 kg baby: 3.5 × 2.20462 = 7.716 lb. The whole part is 7 lb, and 0.716 × 16 = 11.5 oz, so <strong>7 lb 11.5 oz</strong>.</p>
+${table(['Kilograms', 'Decimal pounds', 'Pounds and ounces'], [['2.5 kg', '5.51 lb', '5 lb 8.2 oz'], ['3.0 kg', '6.61 lb', '6 lb 9.8 oz'], ['3.5 kg', '7.72 lb', '7 lb 11.5 oz'], ['4.0 kg', '8.82 lb', '8 lb 13.1 oz']])}
+<p>A common slip is to read 7.72 lb as 7 lb 72 oz or 7 lb 7 oz. The decimal is a fraction of a pound, not ounces. For grams, ounces and stone in one place, use the ${L('weight-converter', 'weight converter')}. If you also convert lengths between systems, our ${L('blog/cm-to-inches-chart', 'cm to inches chart')} follows the same pattern: one exact rule, a shortcut, and tables for everyday values.</p>` },
+    ],
+    faqs: [
+      { q: 'How do I convert kg to lbs?', a: 'Multiply the kilograms by 2.20462. For example, 65 kg × 2.20462 = 143.3 lb. To convert pounds to kilograms, multiply by 0.45359237.' },
+      { q: 'How many pounds is a 23 kg suitcase?', a: '23 × 2.20462 = 50.7 lb. Airlines usually write this allowance as 23 kg / 50 lb, but 50 lb is only 22.68 kg, so keep your bag a little under either figure.' },
+      { q: 'What is 70 kg in stone and pounds?', a: '70 kg is 154.3 lb. Dividing by 14 gives 11 stone with 0.3 lb left over, so 70 kg is about 11 st 0 lb.' },
+    ],
+  },
 ];
 
 export const postBySlug = new Map(posts.map((p) => [p.slug, p]));
