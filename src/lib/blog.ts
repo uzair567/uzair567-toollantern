@@ -1361,6 +1361,50 @@ ${table(['Kilograms', 'Decimal pounds', 'Pounds and ounces'], [['2.5 kg', '5.51 
       { q: 'What is 70 kg in stone and pounds?', a: '70 kg is 154.3 lb. Dividing by 14 gives 11 stone with 0.3 lb left over, so 70 kg is about 11 st 0 lb.' },
     ],
   },
+  {
+    slug: 'how-to-calculate-percentage-of-a-number',
+    title: 'How to Calculate a Percentage of a Number (3 Ways)',
+    metaDescription: 'How to find a percentage of a number three ways: decimals, the 10% trick and fractions. Plus what percent one number is of another, with examples.',
+    focusKeyword: 'percentage of a number',
+    h1: 'How to calculate a percentage of a number',
+    published: '2026-12-15', updated: '2026-12-15',
+    tools: ['percentage-calculator', 'percentage-change-calculator', 'discount-calculator'],
+    summary: 'To find a percentage of a number, divide the percentage by 100 and multiply: 15% of 240 = 0.15 × 240 = 36. In your head, take 10% by moving the decimal point one place left (24) and build from there (5% is 12, so 15% is 36). To find what percent one number is of another, divide the part by the whole and multiply by 100: 10 out of 18 is 55.6%.',
+    body: [
+      { h2: 'The one formula behind every percentage', html: `<p>“Per cent” means “per hundred”, so 15% is 15 out of every 100, or 0.15. Every everyday percentage problem uses the same relationship between a part, a whole and a percentage:</p>
+<p class="formula">part = percentage ÷ 100 × whole</p>
+<p>What changes is which of the three numbers you are missing. Rearranging the formula gives the three questions people actually ask:</p>
+${table(['Question', 'Formula', 'Example'], [['What is 15% of 240?', 'percentage ÷ 100 × whole', '0.15 × 240 = 36'], ['36 is what percent of 240?', 'part ÷ whole × 100', '36 ÷ 240 × 100 = 15%'], ['36 is 15% of what?', 'part ÷ (percentage ÷ 100)', '36 ÷ 0.15 = 240']])}
+<p>The ${L('percentage-calculator', 'percentage calculator')} answers all three and shows the working. The rest of this guide is about doing them by hand, which is quicker than you might expect.</p>` },
+      { h2: 'Method 1: turn the percentage into a decimal', html: `<p>This is the method to use with a calculator or a phone. Move the decimal point two places left to turn the percentage into a decimal, then multiply.</p>
+<ol><li>15% becomes 0.15, 7.5% becomes 0.075, 120% becomes 1.2.</li><li>Multiply the whole by that decimal.</li></ol>
+<p>Worked examples:</p>
+<ul><li><strong>15% of 240</strong> = 0.15 × 240 = <strong>36</strong>.</li><li><strong>7.5% sales tax on $64</strong> = 0.075 × 64 = <strong>$4.80</strong>.</li><li><strong>120% of 50</strong> = 1.2 × 50 = <strong>60</strong>. A percentage over 100 simply gives an answer bigger than the whole.</li></ul>
+<p>A useful shortcut follows from this: <strong>X% of Y is the same as Y% of X</strong>. 8% of 50 looks awkward, but 50% of 8 is obviously 4, and both are 0.08 × 50 = 4. Swap the numbers whenever the other way round is easier.</p>` },
+      { h2: 'Method 2: the 10% and 1% trick', html: `<p>For mental maths, build the answer from easy pieces. Moving the decimal point one place left gives 10%; moving it two places gives 1%. Halve 10% to get 5%. Most percentages are a sum of these.</p>
+<ul><li><strong>15% of 240:</strong> 10% is 24, 5% is 12, so 15% is <strong>36</strong>.</li><li><strong>17.5% of 80:</strong> 10% is 8, 5% is 4, 2.5% is 2, so 17.5% is <strong>14</strong>.</li><li><strong>18% tip on $46.50:</strong> 10% is $4.65, 1% is $0.465, so 8% is $3.72. Add them: <strong>$8.37</strong>.</li></ul>
+<p>For tips and service charges, this is the method most people use at the table. Here is what common tip rates come to on that $46.50 bill:</p>
+${table(['Tip rate', 'How to build it', 'Tip on $46.50'], [['10%', 'move the decimal point', '$4.65'], ['15%', '10% + half of 10%', '$6.98'], ['18%', '10% + 8 × 1%', '$8.37'], ['20%', '10% doubled', '$9.30'], ['25%', 'a quarter of the bill', '$11.63']])}
+<p>Figures are rounded to the nearest cent ($6.975 rounds up to $6.98 and $11.625 to $11.63).</p>` },
+      { h2: 'Method 3: use fractions for the common percentages', html: `<p>Some percentages are simple fractions, and dividing is often easier than multiplying by a decimal. 25% is a quarter, so 25% of 84 is 84 ÷ 4 = 21. 12.5% is an eighth, so 12.5% of 64 is 64 ÷ 8 = 8.</p>
+${table(['Percentage', 'Fraction', 'Divide by', 'Of 240', 'Of 84'], [['50%', '1/2', '2', 120, 42], ['33⅓%', '1/3', '3', 80, 28], ['25%', '1/4', '4', 60, 21], ['20%', '1/5', '5', 48, 16.8], ['12.5%', '1/8', '8', 30, 10.5], ['10%', '1/10', '10', 24, 8.4], ['5%', '1/20', '20', 12, 4.2], ['75%', '3/4', '4, then × 3', 180, 63]])}
+<p>Fractions also make it easy to sanity-check an answer. If a shop says 33% off a $90 jacket, a third of $90 is $30, so the discount should be just under $30 (it is $29.70). When a reduction is applied twice, as in “an extra 20% off sale prices”, the second percentage is taken from the already lower price; our ${L('blog/how-to-calculate-a-discount', 'guide to calculating a discount')} walks through why 30% + 20% comes to 44%, not 50%.</p>` },
+      { h2: 'What percent is one number of another?', html: `<p>This is the reverse question: you have a part and a whole and want the percentage. Divide the part by the whole, then multiply by 100.</p>
+<p class="formula">percentage = part ÷ whole × 100</p>
+<p>Worked example: you scored 42 out of 60 on a test. 42 ÷ 60 = 0.7, and 0.7 × 100 = <strong>70%</strong>. The whole always goes on the bottom: it is the number you are comparing against, the one that comes after “of” in “what percent of”.</p>
+${table(['Question', 'Working', 'Answer'], [['10 is what percent of 18?', '10 ÷ 18 × 100', '55.56%'], ['17 is what percent of 34?', '17 ÷ 34 × 100', '50%'], ['2 is what percent of 13?', '2 ÷ 13 × 100', '15.38%'], ['15 out of 24 as a percentage', '15 ÷ 24 × 100', '62.5%'], ['32 is what percent of 640?', '32 ÷ 640 × 100', '5%']])}
+<p>If you are comparing two values over time, such as last year’s price and this year’s, you want percentage change instead, which divides the difference by the old value. Our guide on ${L('blog/how-to-calculate-percentage-increase', 'how to calculate percentage increase')} covers that, and the ${L('percentage-change-calculator', 'percentage change calculator')} does it for you.</p>` },
+      { h2: 'Working back to the original number', html: `<p>The third question gives you a part and its percentage and asks for the whole. Divide the part by the percentage as a decimal: if 36 is 15% of something, that something is 36 ÷ 0.15 = <strong>240</strong>.</p>
+<p>The most common real use is undoing a discount or a tax, and it is also where the most common mistake happens. Say you paid $68 for shoes after 15% off. You paid 85% of the original price, so the original was 68 ÷ 0.85 = <strong>$80</strong>. Adding 15% back to $68 gives $78.20, which is wrong, because the 15% was taken from $80, not from $68.</p>
+<p>The same logic removes sales tax from a total. A receipt of $53.75 that includes 7.5% tax is 107.5% of the pre-tax price, so the price before tax is 53.75 ÷ 1.075 = <strong>$50.00</strong>. To check a sale price the other way round, the ${L('discount-calculator', 'discount calculator')} shows the amount saved and the final price.</p>
+<p>In a spreadsheet, all three questions are one formula each. With the percentage in A2 and the whole in B2, <code>=A2/100*B2</code> gives the part. With the part in A2 and the whole in B2, <code>=A2/B2</code> formatted as a percentage gives the percent. And <code>=A2/(1-15%)</code> recovers the price before a 15% discount.</p>` },
+    ],
+    faqs: [
+      { q: 'How do I calculate 20% of a number?', a: 'Multiply the number by 0.2, or divide it by 5. For example, 20% of 85 is 85 × 0.2 = 17. In your head, take 10% (8.5) and double it.' },
+      { q: 'What percent is 10 of 18?', a: 'Divide 10 by 18 and multiply by 100: 10 ÷ 18 × 100 = 55.56%, or about 55.6%.' },
+      { q: 'How do I add a percentage to a number?', a: 'Multiply by 1 plus the percentage as a decimal. To add 8% to 250, multiply by 1.08: 250 × 1.08 = 270. This gives the same result as working out 8% (20) and adding it.' },
+    ],
+  },
 ];
 
 export const postBySlug = new Map(posts.map((p) => [p.slug, p]));

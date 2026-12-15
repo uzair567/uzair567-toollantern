@@ -815,7 +815,22 @@ function kgToLbs() {
     `<g transform="translate(620 230) rotate(-18)"><rect x="0" y="22" width="150" height="20" rx="10" fill="#9aa3ad" ${S}/><rect x="-18" y="0" width="34" height="64" rx="10" fill="#ff6b6b" ${S}/><rect x="134" y="0" width="34" height="64" rx="10" fill="#ff6b6b" ${S}/></g>`);
 }
 
+function percentOfNumber() {
+  // a hundred-square grid with part of it filled, a pie with one slice pulled out, a pocket calculator and a
+  // stack of coins (generic shapes, no text or numbers)
+  const grid = Array.from({ length: 100 }, (_, i) => { const c = i % 10, r = Math.floor(i / 10); return `<rect x="${c * 30}" y="${r * 30}" width="24" height="24" rx="5" fill="${i < 15 ? AMBER : '#fff'}" stroke="${INK}" stroke-width="3"/>`; }).join('');
+  const keys = Array.from({ length: 12 }, (_, i) => `<rect x="${22 + (i % 3) * 52}" y="${118 + Math.floor(i / 3) * 44}" width="40" height="32" rx="8" fill="${i === 11 ? AMBER : CREAM}" stroke="${INK}" stroke-width="4"/>`).join('');
+  const coins = [0, 1, 2, 3].map((i) => `<ellipse cx="0" cy="${-i * 22}" rx="58" ry="20" fill="${AMBER}" ${S}/>`).join('');
+  return wrap('#dbe7ff',
+    `<ellipse cx="600" cy="560" rx="500" ry="24" fill="${INK}" opacity=".08"/>` +
+    `<g transform="translate(150 150)"><rect x="-22" y="-22" width="338" height="338" rx="26" fill="#fff" ${S}/>${grid}</g>` +
+    `<g transform="translate(640 250)"><path d="M0 0 L0 -130 A130 130 0 1 0 112.6 -65 Z" fill="${BLUE}" ${S}/><path d="M26 -16 L26 -146 A130 130 0 0 1 138.6 -81 Z" fill="${AMBER}" ${S}/></g>` +
+    `<g transform="translate(830 240)"><rect x="0" y="0" width="200" height="300" rx="28" fill="${INK}" ${S}/><rect x="22" y="24" width="156" height="70" rx="12" fill="#cdeee0" stroke="#fff" stroke-width="4"/>${keys}</g>` +
+    `<g transform="translate(620 500)">${coins}</g>`);
+}
+
 export const covers: Record<string, { svg: () => string; alt: string }> = {
+  'how-to-calculate-percentage-of-a-number': { svg: percentOfNumber, alt: 'Illustration of a grid of one hundred squares with fifteen filled in amber, a blue pie chart with an amber slice pulled out, a dark pocket calculator and a stack of gold coins' },
   'kg-to-lbs-chart': { svg: kgToLbs, alt: 'Illustration of a blue rolling suitcase with an amber luggage tag and a hand-held luggage scale on its handle, a white bathroom scale with a round dial, a red dumbbell and a black barbell plate' },
   'fahrenheit-to-celsius-formula': { svg: fahrenheitCelsius, alt: 'Illustration of a tall glass thermometer with a red bulb and tick marks on both sides, a sun beside a white cloud, a snowflake in a pale blue circle, an oven door and a blue baking tray of cookies' },
   'cm-to-inches-chart': { svg: cmToInches, alt: 'Illustration of a sheet of paper with a folded corner and an amber ruler laid across it, a red round tape measure with yellow tape running out, and a folded blue t-shirt' },
@@ -904,6 +919,9 @@ const navyFig = `<svg viewBox="0 0 640 360" role="img" xmlns="http://www.w3.org/
 <text x="370" y="258">Hips (women only)</text><text x="370" y="278" font-size="13" font-weight="500" opacity=".75">widest part of the buttocks</text></svg>`;
 
 export const figures: Record<string, Record<string, { svg: string; caption: string; alt: string }>> = {
+  'how-to-calculate-percentage-of-a-number': {
+    'Method 2: the 10% and 1% trick': { svg: barChart([{ label: '10% tip', value: 4.65, text: '$4.65' }, { label: '15% tip', value: 6.98, text: '$6.98' }, { label: '18% tip', value: 8.37, text: '$8.37' }, { label: '20% tip', value: 9.3, text: '$9.30' }, { label: '25% tip', value: 11.63, text: '$11.63' }]), caption: 'Tip on a $46.50 bill at common rates, rounded to the cent.', alt: 'Bar chart of tips on a $46.50 bill: $4.65 at 10%, $6.98 at 15%, $8.37 at 18%, $9.30 at 20% and $11.63 at 25%' },
+  },
   'kg-to-lbs-chart': {
     'Luggage allowances in pounds': { svg: barChart([{ label: '7 kg cabin', value: 15.4, text: '15.4' }, { label: '10 kg cabin', value: 22.0, text: '22.0' }, { label: '20 kg checked', value: 44.1, text: '44.1' }, { label: '23 kg checked', value: 50.7, text: '50.7' }, { label: '32 kg heavy', value: 70.5, text: '70.5' }], ' lb'), caption: 'Common airline baggage limits converted exactly to pounds. Airlines usually round these down, so 23 kg appears as 50 lb.', alt: 'Bar chart of luggage limits in pounds: 7 kg is 15.4 lb, 10 kg is 22.0 lb, 20 kg is 44.1 lb, 23 kg is 50.7 lb and 32 kg is 70.5 lb' },
   },

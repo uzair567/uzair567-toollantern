@@ -19,6 +19,7 @@ export const everydayTools: ToolContent[] = [
     faqs: [
       { q: 'How do I work out a percentage of a number in my head?', a: 'Find 10% by moving the decimal point one place left, then scale. 15% of 240: 10% is 24, 5% is 12, so 15% is 36.' },
       { q: 'Is X% of Y the same as Y% of X?', a: 'Yes. 8% of 50 equals 50% of 8 — both are 4. Swap them when one is easier to calculate.' },
+      { q: 'How do I find what percent one number is of another?', a: 'Divide the part by the whole and multiply by 100. 10 is 10 ÷ 18 × 100 = 55.56% of 18, 17 is 50% of 34, and 32 is 5% of 640. The whole is the number after “of”.' },
       { q: 'How do I calculate percentage increase?', a: 'Use the percentage change calculator: subtract the old value from the new one, divide by the old value and multiply by 100.' },
     ],
     related: ['percentage-change-calculator', 'discount-calculator', 'profit-margin-calculator', 'markup-calculator'],

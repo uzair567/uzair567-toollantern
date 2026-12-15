@@ -4,7 +4,6 @@ Rules: one guide per day at most, each tied to an existing calculator, 900–1,3
 original cover + figure in src/lib/blog-art.ts. Remove a line once its guide is published. Skip any topic that an
 existing guide already covers (check src/lib/blog.ts first).
 
-- what is percentage of a number (3 methods) → percentage-calculator
 - how to compress images for a website (JPG vs WebP) → image-compressor
 - how to convert PNG to JPG without losing quality → png-to-jpg
 - what is a unix timestamp → unix-timestamp-converter

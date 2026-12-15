@@ -123,6 +123,7 @@ export const businessTools: ToolContent[] = [
     faqs: [
       { q: 'Does PayPal charge to receive money from friends?', a: 'Personal payments to friends and family funded by a PayPal balance or bank account are usually free domestically. Card-funded and cross-border personal payments can carry fees.' },
       { q: 'Why did I receive less than the calculator says?', a: 'Currency conversion is the usual reason. PayPal adds a conversion spread when it converts to your currency, on top of the transaction fee. Add that percentage in the “Extra %” field.' },
+      { q: 'What is PayPal’s merchant fee in the US?', a: 'On PayPal’s US merchant fee schedule (November 2026), PayPal Checkout and invoices paid with PayPal cost 3.49% + $0.49, card payments 2.99% + $0.49, and goods-and-services payments 2.99%. Buyers in another country add 1.50%. Enter the rate for your payment type above.' },
       { q: 'Are PayPal fees tax deductible?', a: 'For a business, payment processing fees are normally a deductible expense. Check the rules for your country with an accountant.' },
     ],
     related: ['stripe-fee-calculator', 'profit-margin-calculator', 'percentage-calculator', 'break-even-calculator'],
