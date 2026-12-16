@@ -829,7 +829,31 @@ function percentOfNumber() {
     `<g transform="translate(620 500)">${coins}</g>`);
 }
 
+function unixTimestamp() {
+  // a terminal window with code lines, a round wall clock, a tear-off calendar page and a row of rolling
+  // counter wheels (generic shapes, no text or numbers)
+  const ticks = Array.from({ length: 12 }, (_, i) => { const a = (i * 30 * Math.PI) / 180; return `<path d="M${(Math.cos(a) * 92).toFixed(0)} ${(Math.sin(a) * 92).toFixed(0)} L${(Math.cos(a) * (i % 3 === 0 ? 70 : 80)).toFixed(0)} ${(Math.sin(a) * (i % 3 === 0 ? 70 : 80)).toFixed(0)}" stroke="${INK}" stroke-width="${i % 3 === 0 ? 7 : 4}" stroke-linecap="round"/>`; }).join('');
+  const lines = [[0, 150, AMBER], [24, 210, '#9be4c4'], [0, 120, '#9cc8ff'], [24, 240, '#fff'], [24, 170, '#9be4c4'], [0, 90, AMBER]]
+    .map(([x, w, c], i) => `<rect x="${40 + (x as number)}" y="${92 + i * 38}" width="${w}" height="14" rx="7" fill="${c}" opacity="${c === '#fff' ? 0.5 : 0.9}"/>`).join('');
+  const wheels = Array.from({ length: 6 }, (_, i) => `<g transform="translate(${i * 62} 0)"><rect x="0" y="0" width="52" height="84" rx="12" fill="${i === 5 ? AMBER : '#fff'}" ${S}/><path d="M8 42 L44 42" stroke="${INK}" stroke-width="4" opacity=".25"/><rect x="16" y="18" width="20" height="14" rx="5" fill="${INK}" opacity=".18"/><rect x="16" y="52" width="20" height="14" rx="5" fill="${INK}" opacity=".18"/></g>`).join('');
+  const days = Array.from({ length: 15 }, (_, i) => `<rect x="${24 + (i % 5) * 34}" y="${96 + Math.floor(i / 5) * 34}" width="24" height="24" rx="6" fill="${i === 7 ? AMBER : CREAM}" stroke="${INK}" stroke-width="3"/>`).join('');
+  return wrap('#e4e0ff',
+    `<ellipse cx="600" cy="560" rx="500" ry="24" fill="${INK}" opacity=".08"/>` +
+    // terminal window, left
+    `<g transform="translate(120 140)"><rect x="0" y="0" width="420" height="330" rx="26" fill="${INK}" ${S}/><path d="M0 60 L420 60" stroke="#fff" stroke-width="3" opacity=".15"/>` +
+    `<circle cx="34" cy="31" r="10" fill="#ff6b6b"/><circle cx="64" cy="31" r="10" fill="${AMBER}"/><circle cx="94" cy="31" r="10" fill="#6ab04c"/>${lines}` +
+    `<rect x="${40 + 110}" y="${92 + 5 * 38}" width="18" height="16" fill="#fff" opacity=".85"/></g>` +
+    // wall clock, top right
+    `<g transform="translate(800 200)"><circle cx="0" cy="0" r="112" fill="#fff" ${S}/><circle cx="0" cy="0" r="100" fill="none" stroke="${BLUE}" stroke-width="8" opacity=".5"/>${ticks}` +
+    `<path d="M0 0 L0 -62" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="M0 0 L50 22" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M0 12 L-30 -78" stroke="#ff6b6b" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="0" r="10" fill="${AMBER}" ${S}/></g>` +
+    // calendar page, far right
+    `<g transform="translate(940 300) rotate(6)"><rect x="0" y="0" width="210" height="210" rx="22" fill="#fff" ${S}/><path d="M0 70 L0 22 Q0 0 22 0 L188 0 Q210 0 210 22 L210 70 Z" fill="#ff6b6b" ${S}/><rect x="50" y="-22" width="14" height="40" rx="7" fill="${INK}"/><rect x="146" y="-22" width="14" height="40" rx="7" fill="${INK}"/>${days}</g>` +
+    // rolling counter, bottom centre
+    `<g transform="translate(560 420)"><rect x="-20" y="-16" width="392" height="116" rx="24" fill="${BLUE}" ${S}/>${wheels}</g>`);
+}
+
 export const covers: Record<string, { svg: () => string; alt: string }> = {
+  'what-is-a-unix-timestamp': { svg: unixTimestamp, alt: 'Illustration of a dark terminal window with coloured lines of code, a round wall clock, a red-topped calendar page with one day highlighted and a row of rolling counter wheels' },
   'how-to-calculate-percentage-of-a-number': { svg: percentOfNumber, alt: 'Illustration of a grid of one hundred squares with fifteen filled in amber, a blue pie chart with an amber slice pulled out, a dark pocket calculator and a stack of gold coins' },
   'kg-to-lbs-chart': { svg: kgToLbs, alt: 'Illustration of a blue rolling suitcase with an amber luggage tag and a hand-held luggage scale on its handle, a white bathroom scale with a round dial, a red dumbbell and a black barbell plate' },
   'fahrenheit-to-celsius-formula': { svg: fahrenheitCelsius, alt: 'Illustration of a tall glass thermometer with a red bulb and tick marks on both sides, a sun beside a white cloud, a snowflake in a pale blue circle, an oven door and a blue baking tray of cookies' },
@@ -919,6 +943,9 @@ const navyFig = `<svg viewBox="0 0 640 360" role="img" xmlns="http://www.w3.org/
 <text x="370" y="258">Hips (women only)</text><text x="370" y="278" font-size="13" font-weight="500" opacity=".75">widest part of the buttocks</text></svg>`;
 
 export const figures: Record<string, Record<string, { svg: string; caption: string; alt: string }>> = {
+  'what-is-a-unix-timestamp': {
+    'Famous timestamps and the year 2038 problem': { svg: barChart([{ label: '9 Sep 2001', value: 1, text: '1.00' }, { label: '14 Nov 2023', value: 1.7, text: '1.70' }, { label: '15 Jan 2027', value: 1.8, text: '1.80' }, { label: '18 May 2033', value: 2, text: '2.00' }, { label: '19 Jan 2038', value: 2.147483647, text: '2.15' }], ' bn s'), caption: 'Unix timestamps in billions of seconds since 1970. The last bar is 2,147,483,647, the largest value a signed 32-bit integer can hold.', alt: 'Bar chart of Unix timestamp milestones: 1.00 billion seconds on 9 September 2001, 1.70 on 14 November 2023, 1.80 on 15 January 2027, 2.00 on 18 May 2033 and 2.15 billion on 19 January 2038' },
+  },
   'how-to-calculate-percentage-of-a-number': {
     'Method 2: the 10% and 1% trick': { svg: barChart([{ label: '10% tip', value: 4.65, text: '$4.65' }, { label: '15% tip', value: 6.98, text: '$6.98' }, { label: '18% tip', value: 8.37, text: '$8.37' }, { label: '20% tip', value: 9.3, text: '$9.30' }, { label: '25% tip', value: 11.63, text: '$11.63' }]), caption: 'Tip on a $46.50 bill at common rates, rounded to the cent.', alt: 'Bar chart of tips on a $46.50 bill: $4.65 at 10%, $6.98 at 15%, $8.37 at 18%, $9.30 at 20% and $11.63 at 25%' },
   },

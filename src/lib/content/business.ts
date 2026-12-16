@@ -62,6 +62,7 @@ export const businessTools: ToolContent[] = [
     faqs: [
       { q: 'How do I calculate 20% off?', a: 'Multiply the price by 0.80. For $65: $65 × 0.80 = $52, so you save $13.' },
       { q: 'Are two discounts the same as adding them together?', a: 'No. Each discount applies to the price left after the previous one, so the combined saving is always a bit less than the sum. 50% + 50% off is 75% off, not free.' },
+      { q: 'What is 1,000 after a 25% discount, or 350 after 33% off?', a: 'Multiply by what is left after the discount. 25% off leaves 75%, so 1,000 × 0.75 = 750 (you save 250). 33% off leaves 67%, so 350 × 0.67 = 234.50 and 14,000 × 0.67 = 9,380. For a true one-third off, divide by 3 and subtract: 350 − 116.67 = 233.33.' },
       { q: 'Is sales tax calculated before or after the discount?', a: 'In most places, tax is charged on the discounted price, which is how this calculator handles it. Manufacturer coupons can be an exception in some US states.' },
     ],
     related: ['percentage-calculator', 'markup-calculator', 'profit-margin-calculator', 'percentage-change-calculator'],

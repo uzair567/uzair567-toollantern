@@ -168,6 +168,7 @@ export const unitTools: ToolContent[] = [
     faqs: [
       { q: 'How many feet are in a metre?', a: 'About 3.2808 feet. One foot is exactly 0.3048 metres.' },
       { q: 'How many km in a mile?', a: 'One mile is exactly 1.609344 km, and one km is about 0.6214 miles.' },
+      { q: 'How many cm is 16.4 feet?', a: '16.4 ft × 30.48 = 499.87 cm, so just under 5 metres. That is why 16.4 ft is the usual label for a 5 m tape measure, hose or cable: exactly 5 m is 16.40 ft (500 ÷ 30.48).' },
     ],
     related: ['cm-to-inches', 'inches-to-cm', 'weight-converter', 'temperature-converter'],
   },

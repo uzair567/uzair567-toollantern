@@ -6,5 +6,4 @@ existing guide already covers (check src/lib/blog.ts first).
 
 - how to compress images for a website (JPG vs WebP) → image-compressor
 - how to convert PNG to JPG without losing quality → png-to-jpg
-- what is a unix timestamp → unix-timestamp-converter
 - how to write a meta description (length in pixels) → serp-snippet-preview
