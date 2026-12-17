@@ -328,6 +328,8 @@ export const unitTools: ToolContent[] = [
     faqs: [
       { q: 'What is 100 °F in Celsius?', a: 'About 37.8 °C.' },
       { q: 'What is 350 °F in Celsius?', a: 'About 176.7 °C, usually rounded to 180 °C on oven dials.' },
+      { q: 'What are hot-weather temperatures like 95 °F, 110 °F and 117 °F in Celsius?', a: '95 °F is exactly 35 °C, 104 °F is exactly 40 °C, 110 °F is 43.3 °C, 117 °F is 47.2 °C and 131 °F is exactly 55 °C. Each is (°F − 32) × 5/9: for 117 °F, 85 × 5 ÷ 9 = 47.2 °C. Anything above about 104 °F (40 °C) is extreme heat in most of the world.' },
+      { q: 'What is 380 °F in Celsius for an air fryer or oven?', a: '(380 − 32) × 5/9 = 193.3 °C, so set about 190 °C (or 170 °C on a fan oven, which runs roughly 20 °C hotter). 375 °F is 190.6 °C and 400 °F is 204.4 °C.' },
     ],
     related: ['celsius-to-fahrenheit', 'temperature-converter', 'inches-to-cm', 'lbs-to-kg'],
   },

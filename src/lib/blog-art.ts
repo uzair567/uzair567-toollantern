@@ -852,7 +852,34 @@ function unixTimestamp() {
     `<g transform="translate(560 420)"><rect x="-20" y="-16" width="392" height="116" rx="24" fill="${BLUE}" ${S}/>${wheels}</g>`);
 }
 
+function compressImages() {
+  // a browser window showing a landscape photo, a large photo card squeezed by a clamp into a smaller one with
+  // arrows, and a row of file cards shrinking in size (generic shapes, no text or numbers)
+  const photo = (w: number, h: number) =>
+    `<rect x="0" y="0" width="${w}" height="${h}" rx="${Math.round(w / 14)}" fill="#9cc8ff" ${S}/>` +
+    `<circle cx="${w * 0.74}" cy="${h * 0.3}" r="${h * 0.12}" fill="${AMBER}" stroke="${INK}" stroke-width="4"/>` +
+    `<path d="M${w * 0.04} ${h * 0.92} L${w * 0.34} ${h * 0.42} L${w * 0.52} ${h * 0.7} L${w * 0.66} ${h * 0.52} L${w * 0.96} ${h * 0.92} Z" fill="#6ab04c" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
+  const file = (x: number, sz: number, c: string) =>
+    `<g transform="translate(${x} ${560 - sz * 1.25})"><path d="M0 0 L${sz * 0.7} 0 L${sz} ${sz * 0.3} L${sz} ${sz * 1.25} L0 ${sz * 1.25} Z" fill="#fff" ${S}/><path d="M${sz * 0.7} 0 L${sz * 0.7} ${sz * 0.3} L${sz} ${sz * 0.3}" fill="${c}" ${S}/><rect x="${sz * 0.15}" y="${sz * 0.55}" width="${sz * 0.7}" height="${sz * 0.45}" rx="6" fill="${c}" opacity=".85"/></g>`;
+  return wrap('#ffe3cc',
+    `<ellipse cx="600" cy="565" rx="520" ry="24" fill="${INK}" opacity=".08"/>` +
+    // browser window, left
+    `<g transform="translate(90 90)"><rect x="0" y="0" width="420" height="320" rx="26" fill="#fff" ${S}/><path d="M0 58 L420 58" stroke="${INK}" stroke-width="5"/>` +
+    `<circle cx="32" cy="29" r="10" fill="#ff6b6b"/><circle cx="62" cy="29" r="10" fill="${AMBER}"/><circle cx="92" cy="29" r="10" fill="#6ab04c"/><rect x="120" y="18" width="270" height="22" rx="11" fill="${INK}" opacity=".1"/>` +
+    `<g transform="translate(30 82)">${photo(240, 160)}</g><rect x="290" y="88" width="104" height="14" rx="7" fill="${INK}" opacity=".18"/><rect x="290" y="116" width="84" height="14" rx="7" fill="${INK}" opacity=".18"/><rect x="290" y="144" width="100" height="14" rx="7" fill="${INK}" opacity=".18"/><rect x="30" y="262" width="360" height="14" rx="7" fill="${INK}" opacity=".12"/></g>` +
+    // clamp squeezing a big photo, centre-right
+    `<g transform="translate(600 110)"><rect x="0" y="0" width="30" height="250" rx="12" fill="${BLUE}" ${S}/><rect x="330" y="0" width="30" height="250" rx="12" fill="${BLUE}" ${S}/><rect x="-10" y="-34" width="380" height="34" rx="14" fill="${INK}"/>` +
+    `<g transform="translate(60 45)">${photo(240, 160)}</g>` +
+    `<path d="M-60 125 L-12 125 M-30 105 L-10 125 L-30 145" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path d="M420 125 L372 125 M390 105 L370 125 L390 145" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>` +
+    // small result photo with a tick
+    `<g transform="translate(1000 420)">${photo(120, 80)}<circle cx="118" cy="2" r="24" fill="#6ab04c" ${S}/><path d="M106 2 L115 12 L131 -8" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>` +
+    // shrinking file cards along the bottom
+    file(560, 96, '#ff6b6b') + file(690, 76, AMBER) + file(800, 58, '#6ab04c') + file(890, 44, BLUE));
+}
+
 export const covers: Record<string, { svg: () => string; alt: string }> = {
+  'how-to-compress-images-for-a-website': { svg: compressImages, alt: 'Illustration of a browser window showing a landscape photo, a blue clamp squeezing a large landscape photo from both sides, a smaller finished photo with a green tick and a row of file icons getting smaller' },
   'what-is-a-unix-timestamp': { svg: unixTimestamp, alt: 'Illustration of a dark terminal window with coloured lines of code, a round wall clock, a red-topped calendar page with one day highlighted and a row of rolling counter wheels' },
   'how-to-calculate-percentage-of-a-number': { svg: percentOfNumber, alt: 'Illustration of a grid of one hundred squares with fifteen filled in amber, a blue pie chart with an amber slice pulled out, a dark pocket calculator and a stack of gold coins' },
   'kg-to-lbs-chart': { svg: kgToLbs, alt: 'Illustration of a blue rolling suitcase with an amber luggage tag and a hand-held luggage scale on its handle, a white bathroom scale with a round dial, a red dumbbell and a black barbell plate' },
@@ -943,6 +970,9 @@ const navyFig = `<svg viewBox="0 0 640 360" role="img" xmlns="http://www.w3.org/
 <text x="370" y="258">Hips (women only)</text><text x="370" y="278" font-size="13" font-weight="500" opacity=".75">widest part of the buttocks</text></svg>`;
 
 export const figures: Record<string, Record<string, { svg: string; caption: string; alt: string }>> = {
+  'how-to-compress-images-for-a-website': {
+    'Step 1: resize to the size you actually display': { svg: barChart([{ label: '4,000 × 3,000', value: 12, text: '12.0' }, { label: '2,560 × 1,920', value: 4.9152, text: '4.92' }, { label: '1,920 × 1,440', value: 2.7648, text: '2.76' }, { label: '1,600 × 1,200', value: 1.92, text: '1.92' }, { label: '1,200 × 900', value: 1.08, text: '1.08' }, { label: '800 × 600', value: 0.48, text: '0.48' }], ' MP'), caption: 'Megapixels left when a 12 MP phone photo is resized to common web widths. Halving the width removes three quarters of the pixels.', alt: 'Bar chart of megapixels by image size: 12.0 at 4,000 × 3,000, 4.92 at 2,560 × 1,920, 2.76 at 1,920 × 1,440, 1.92 at 1,600 × 1,200, 1.08 at 1,200 × 900 and 0.48 at 800 × 600' },
+  },
   'what-is-a-unix-timestamp': {
     'Famous timestamps and the year 2038 problem': { svg: barChart([{ label: '9 Sep 2001', value: 1, text: '1.00' }, { label: '14 Nov 2023', value: 1.7, text: '1.70' }, { label: '15 Jan 2027', value: 1.8, text: '1.80' }, { label: '18 May 2033', value: 2, text: '2.00' }, { label: '19 Jan 2038', value: 2.147483647, text: '2.15' }], ' bn s'), caption: 'Unix timestamps in billions of seconds since 1970. The last bar is 2,147,483,647, the largest value a signed 32-bit integer can hold.', alt: 'Bar chart of Unix timestamp milestones: 1.00 billion seconds on 9 September 2001, 1.70 on 14 November 2023, 1.80 on 15 January 2027, 2.00 on 18 May 2033 and 2.15 billion on 19 January 2038' },
   },
