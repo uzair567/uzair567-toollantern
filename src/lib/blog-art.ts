@@ -878,7 +878,44 @@ function compressImages() {
     file(560, 96, '#ff6b6b') + file(690, 76, AMBER) + file(800, 58, '#6ab04c') + file(890, 44, BLUE));
 }
 
+function metaDescription() {
+  // a browser window with a search bar and three search-result cards (blue title bars, grey snippet lines),
+  // a ruler measuring the width of the top snippet, a pair of scissors at its cut-off point and a magnifying glass
+  // (generic shapes, no text or numbers)
+  const result = (y: number, tw: number, l1: number, l2: number, hi = false) =>
+    `<g transform="translate(40 ${y})">` +
+    (hi ? `<rect x="-16" y="-14" width="520" height="104" rx="16" fill="${AMBER}" opacity=".22"/>` : '') +
+    `<circle cx="10" cy="8" r="9" fill="${INK}" opacity=".15"/><rect x="28" y="2" width="120" height="12" rx="6" fill="${INK}" opacity=".15"/>` +
+    `<rect x="0" y="26" width="${tw}" height="18" rx="9" fill="${BLUE}"/>` +
+    `<rect x="0" y="54" width="${l1}" height="11" rx="5.5" fill="${INK}" opacity=".28"/>` +
+    `<rect x="0" y="72" width="${l2}" height="11" rx="5.5" fill="${INK}" opacity=".28"/></g>`;
+  let ticks = '';
+  for (let i = 0; i <= 24; i++) {
+    const x = 20 + i * 20, h = i % 4 === 0 ? 26 : 14;
+    ticks += `<path d="M${x} 0 L${x} ${h}" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
+  }
+  return wrap('#dff1e6',
+    `<ellipse cx="600" cy="572" rx="520" ry="24" fill="${INK}" opacity=".08"/>` +
+    // browser window
+    `<g transform="translate(150 70)"><rect x="0" y="0" width="600" height="470" rx="28" fill="#fff" ${S}/><path d="M0 60 L600 60" stroke="${INK}" stroke-width="5"/>` +
+    `<circle cx="34" cy="30" r="10" fill="#ff6b6b"/><circle cx="64" cy="30" r="10" fill="${AMBER}"/><circle cx="94" cy="30" r="10" fill="#6ab04c"/>` +
+    // search bar
+    `<rect x="40" y="86" width="440" height="46" rx="23" fill="#fff" stroke="${INK}" stroke-width="5"/><circle cx="446" cy="109" r="11" fill="none" stroke="${BLUE}" stroke-width="5"/><path d="M454 117 L462 125" stroke="${BLUE}" stroke-width="5" stroke-linecap="round"/>` +
+    result(166, 330, 470, 300, true) + result(276, 280, 450, 380) + result(372, 300, 430, 210) + `</g>` +
+    // ruler measuring the highlighted snippet
+    `<g transform="translate(170 22)"><rect x="0" y="-6" width="520" height="40" rx="8" fill="${AMBER}" ${S}/><g transform="translate(0 -6)">${ticks}</g></g>` +
+    // dashed cut line and scissors at the end of the snippet
+    `<path d="M690 222 L690 294" stroke="#ff6b6b" stroke-width="6" stroke-dasharray="10 9" stroke-linecap="round"/>` +
+    `<g transform="translate(800 262) rotate(-8)"><path d="M34 -20 L-118 18 L-114 28 L40 -8 Z" fill="#cfd8e3" ${S}/><path d="M34 20 L-118 -18 L-114 -28 L40 8 Z" fill="#e8eef5" ${S}/>` +
+    `<circle cx="58" cy="-30" r="22" fill="#fff" stroke="#ff6b6b" stroke-width="10"/><circle cx="58" cy="30" r="22" fill="#fff" stroke="#ff6b6b" stroke-width="10"/><circle cx="0" cy="0" r="7" fill="${INK}"/></g>` +
+    // magnifying glass
+    `<g transform="translate(1000 370)"><circle cx="0" cy="0" r="86" fill="#eaf3ff" opacity=".9" stroke="${INK}" stroke-width="12"/>` +
+    `<rect x="-50" y="-30" width="100" height="16" rx="8" fill="${BLUE}"/><rect x="-50" y="2" width="84" height="11" rx="5.5" fill="${INK}" opacity=".28"/><rect x="-50" y="24" width="64" height="11" rx="5.5" fill="${INK}" opacity=".28"/>` +
+    `<path d="M62 62 L140 140" stroke="${INK}" stroke-width="30" stroke-linecap="round"/><path d="M66 66 L136 136" stroke="${AMBER}" stroke-width="16" stroke-linecap="round"/></g>`);
+}
+
 export const covers: Record<string, { svg: () => string; alt: string }> = {
+  'how-to-write-a-meta-description': { svg: metaDescription, alt: 'Illustration of a browser window showing a search bar and three search results with blue title bars and grey snippet lines, an amber ruler measuring the width of the top result, red scissors at a dashed cut-off line and a magnifying glass' },
   'how-to-compress-images-for-a-website': { svg: compressImages, alt: 'Illustration of a browser window showing a landscape photo, a blue clamp squeezing a large landscape photo from both sides, a smaller finished photo with a green tick and a row of file icons getting smaller' },
   'what-is-a-unix-timestamp': { svg: unixTimestamp, alt: 'Illustration of a dark terminal window with coloured lines of code, a round wall clock, a red-topped calendar page with one day highlighted and a row of rolling counter wheels' },
   'how-to-calculate-percentage-of-a-number': { svg: percentOfNumber, alt: 'Illustration of a grid of one hundred squares with fifteen filled in amber, a blue pie chart with an amber slice pulled out, a dark pocket calculator and a stack of gold coins' },
@@ -970,6 +1007,9 @@ const navyFig = `<svg viewBox="0 0 640 360" role="img" xmlns="http://www.w3.org/
 <text x="370" y="258">Hips (women only)</text><text x="370" y="278" font-size="13" font-weight="500" opacity=".75">widest part of the buttocks</text></svg>`;
 
 export const figures: Record<string, Record<string, { svg: string; caption: string; alt: string }>> = {
+  'how-to-write-a-meta-description': {
+    'Why Google counts pixels, not characters': { svg: barChart([{ label: 'only i or l', value: 295, text: '295' }, { label: 'only spaces', value: 236, text: '236' }, { label: 'typical English', value: 148, text: '≈148' }, { label: 'only e, a or o', value: 118, text: '118' }, { label: 'only m', value: 78, text: '78' }, { label: 'only W', value: 69, text: '69' }], ' chars'), caption: 'How many characters fit in a 920 px snippet at 14 px Arial. Ordinary sentences average about 6.2 px a character, so roughly 148 fit.', alt: 'Bar chart of characters that fit in 920 pixels: 295 of i or l, 236 spaces, about 148 of typical English text, 118 of e, a or o, 78 of m and 69 of W' },
+  },
   'how-to-compress-images-for-a-website': {
     'Step 1: resize to the size you actually display': { svg: barChart([{ label: '4,000 × 3,000', value: 12, text: '12.0' }, { label: '2,560 × 1,920', value: 4.9152, text: '4.92' }, { label: '1,920 × 1,440', value: 2.7648, text: '2.76' }, { label: '1,600 × 1,200', value: 1.92, text: '1.92' }, { label: '1,200 × 900', value: 1.08, text: '1.08' }, { label: '800 × 600', value: 0.48, text: '0.48' }], ' MP'), caption: 'Megapixels left when a 12 MP phone photo is resized to common web widths. Halving the width removes three quarters of the pixels.', alt: 'Bar chart of megapixels by image size: 12.0 at 4,000 × 3,000, 4.92 at 2,560 × 1,920, 2.76 at 1,920 × 1,440, 1.92 at 1,600 × 1,200, 1.08 at 1,200 × 900 and 0.48 at 800 × 600' },
   },

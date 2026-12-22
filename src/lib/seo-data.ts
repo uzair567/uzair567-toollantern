@@ -131,7 +131,7 @@ export const toolSeo: Record<string, ToolSeo> = {
   },
   'flooring-calculator': {
     primaryKeyword: 'flooring calculator', secondaryKeywords: ['how much flooring do i need', 'square footage flooring', 'laminate flooring calculator'], intent: 'calculate', priority: 2,
-    answer: `Flooring needed = room area plus 5–10% waste (more for diagonal or herringbone layouts), rounded up to whole boxes. Tiling instead? Use the ${a('tile-calculator', 'tile calculator')}.`,
+    answer: `Flooring needed = room area plus 5–10% waste (more for diagonal or herringbone layouts). Boxes = that total ÷ sq ft per box, rounded up — a 15 × 12 ft room at 20 sq ft per box needs 10 boxes. Tiling instead? Use the ${a('tile-calculator', 'tile calculator')}.`,
   },
   'concrete-calculator': {
     primaryKeyword: 'concrete calculator', secondaryKeywords: ['concrete slab calculator', 'cubic yards of concrete', 'how many bags of concrete'], intent: 'calculate', priority: 3,

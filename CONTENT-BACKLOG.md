@@ -5,4 +5,3 @@ original cover + figure in src/lib/blog-art.ts. Remove a line once its guide is 
 existing guide already covers (check src/lib/blog.ts first).
 
 - how to convert PNG to JPG without losing quality → png-to-jpg
-- how to write a meta description (length in pixels) → serp-snippet-preview

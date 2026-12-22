@@ -145,6 +145,7 @@ export const homeTools: ToolContent[] = [
     example: { title: 'A 15 × 12 ft living room', steps: ['Area: 180 sq ft.', 'With 10% waste: 198 sq ft.', 'At 20 sq ft per box: 9.9 → 10 boxes (200 sq ft).'] },
     faqs: [
       { q: 'How much extra flooring should I buy?', a: 'Around 10% for most rooms. Simple rectangles with straight boards can manage 5–7%; herringbone and diagonal layouts need 15% or more.' },
+      { q: 'How many boxes of flooring do I need?', a: 'Add your waste allowance to the room area, divide by the coverage printed on the box and round up. A 15 × 12 ft room is 180 sq ft; with 10% waste that is 198 sq ft, and at 20 sq ft per box that is 9.9, so buy 10 boxes. Coverage per box differs between products, so always use the figure on the label.' },
       { q: 'Should I include closets?', a: 'Yes, if they will get the same floor. Measure them separately and add the areas together.' },
       { q: 'Do I need underlayment?', a: 'Most floating laminate and many vinyl floors need underlayment unless it is pre-attached. It is sold by area, so the same square footage applies (without the waste factor).' },
     ],

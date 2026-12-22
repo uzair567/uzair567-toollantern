@@ -208,7 +208,7 @@ export const energyTools: ToolContent[] = [
     title: 'Gaming PC Electricity Cost Calculator – Cost per Hour',
     description: 'Gaming PC electricity cost per hour, day and month. Enter your PC’s power draw while gaming and your price per kWh to see what play time costs.',
     lead: 'Estimate what your gaming PC costs to run per hour of play, and per month for your usual gaming time.',
-    keywords: ['how much electricity does a gaming pc use', 'gaming pc power consumption', 'pc running cost per hour', 'gpu power cost', 'computer electricity cost'],
+    keywords: ['how much electricity does a gaming pc use', 'gaming pc power consumption', 'pc running cost per hour', 'gpu electricity cost', 'computer electricity cost'],
     about: [
       'A gaming PC’s power draw depends mostly on the graphics card and processor. A mid-range system commonly pulls around 300–500 W from the wall while gaming, high-end builds can exceed 600 W, and the same PC idles at well under 100 W. The power supply rating (for example 750 W) is the maximum it can deliver, not what it actually uses.',
       'The defaults assume 400 W at the wall for 4 hours a day with an 80% average load. For a real figure, a plug-in power meter between the PC and the wall shows actual watts during play.',
@@ -220,6 +220,7 @@ export const energyTools: ToolContent[] = [
       { q: 'How much does a gaming PC cost in electricity per month?', a: 'A PC drawing about 400 W while gaming for 4 hours a day, averaging 80% of that, uses 1.28 kWh a day — about 22¢ a day or $6.50 a month at $0.17/kWh. A high-end 700 W rig at the same hours is closer to $11.'},
       { q: 'Does a 750 W power supply use 750 W?', a: 'No. The PSU only delivers what the parts demand. A system with a 750 W PSU might draw 350 W while gaming and 60 W at the desktop.' },
       { q: 'Is it expensive to leave a PC on overnight?', a: 'At idle, a desktop typically draws 50–100 W, so 8 hours overnight is roughly 0.4–0.8 kWh. Sleep mode cuts that to a few watts.' },
+      { q: 'How much does a graphics card (GPU) cost to run?', a: 'Multiply the card’s power by hours and your rate. At 4 hours a day and $0.17/kWh, a 115 W card (NVIDIA’s rated power for an RTX 4060) costs about 8¢ a day or $2.35 a month, a 200 W card (RTX 4070) about $4.08 a month, a 320 W card (RTX 4080) about $6.53 and a 450 W card (RTX 4090) about $9.18 — before the CPU, monitor and the rest of the PC. Enter the whole system’s wall draw above for the full cost.' },
       { q: 'Do consoles use less than a gaming PC?', a: 'Usually. Current consoles typically draw around 150–220 W while gaming, less than most mid-range gaming PCs.' },
     ],
     related: ['electricity-cost-calculator/tv', 'electricity-cost-calculator', 'electricity-cost-calculator/ac', 'electricity-cost-calculator/dehumidifier'],
