@@ -914,7 +914,35 @@ function metaDescription() {
     `<path d="M62 62 L140 140" stroke="${INK}" stroke-width="30" stroke-linecap="round"/><path d="M66 66 L136 136" stroke="${AMBER}" stroke-width="16" stroke-linecap="round"/></g>`);
 }
 
+function pngToJpg() {
+  // a transparent image card (checkerboard behind a landscape) turning into a solid-background card via a
+  // quality slider and arrow, with a green tick and a magnifying glass over a few soft pixel squares
+  // (generic shapes, no text or numbers)
+  const checker = (w: number, h: number, c: number) => {
+    let sq = '';
+    for (let y = 0; y < h; y += c) for (let x = 0; x < w; x += c) if (((x + y) / c) % 2 === 0) sq += `<rect x="${x}" y="${y}" width="${c}" height="${c}" fill="#cfd8e3"/>`;
+    return sq;
+  };
+  const scene = (w: number, h: number) =>
+    `<circle cx="${w * 0.72}" cy="${h * 0.3}" r="${h * 0.13}" fill="${AMBER}" stroke="${INK}" stroke-width="5"/>` +
+    `<path d="M${w * 0.06} ${h * 0.9} L${w * 0.36} ${h * 0.38} L${w * 0.54} ${h * 0.66} L${w * 0.68} ${h * 0.5} L${w * 0.94} ${h * 0.9} Z" fill="#6ab04c" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
+  const W = 300, H = 240;
+  const left = `<g transform="translate(110 150)"><clipPath id="pc"><rect x="0" y="0" width="${W}" height="${H}" rx="24"/></clipPath>` +
+    `<g clip-path="url(#pc)"><rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>${checker(W, H, 30)}</g>${scene(W, H)}<rect x="0" y="0" width="${W}" height="${H}" rx="24" fill="none" ${S}/></g>`;
+  const right = `<g transform="translate(790 150)"><rect x="0" y="0" width="${W}" height="${H}" rx="24" fill="#fff" ${S}/>${scene(W, H)}` +
+    `<circle cx="${W}" cy="0" r="32" fill="#6ab04c" ${S}/><path d="M${W - 15} 0 L${W - 4} 12 L${W + 16} -12" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  const middle = `<g transform="translate(450 230)"><path d="M0 40 L270 40" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><path d="M240 10 L280 40 L240 70" fill="none" stroke="${INK}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<rect x="10" y="-70" width="250" height="18" rx="9" fill="#fff" ${S}/><rect x="10" y="-70" width="200" height="18" rx="9" fill="${BLUE}" stroke="${INK}" stroke-width="6"/><circle cx="210" cy="-61" r="20" fill="${AMBER}" ${S}/></g>`;
+  let px = '';
+  const tones = ['#9cc8ff', '#b5d6ff', '#c9e0ff', '#ffd894', '#8fbf6a', '#ffc76b', '#9cc8ff', '#7fb0f0', '#a8d08a', '#8fbf6a', '#ffd894', '#b5d6ff', '#6ab04c', '#9ccc7a', '#a8d08a', '#8fbf6a'];
+  for (let i = 0; i < 16; i++) px += `<rect x="${-60 + (i % 4) * 30}" y="${-60 + Math.floor(i / 4) * 30}" width="30" height="30" fill="${tones[i]}"/>`;
+  const glass = `<g transform="translate(600 480)"><circle cx="0" cy="0" r="70" fill="#fff" stroke="${INK}" stroke-width="12"/><clipPath id="gc"><circle cx="0" cy="0" r="58"/></clipPath><g clip-path="url(#gc)">${px}</g>` +
+    `<path d="M50 50 L115 115" stroke="${INK}" stroke-width="28" stroke-linecap="round"/><path d="M54 54 L111 111" stroke="${AMBER}" stroke-width="14" stroke-linecap="round"/></g>`;
+  return wrap('#fde8f0', `<ellipse cx="600" cy="420" rx="520" ry="22" fill="${INK}" opacity=".07"/>` + left + middle + right + glass);
+}
+
 export const covers: Record<string, { svg: () => string; alt: string }> = {
+  'how-to-convert-png-to-jpg-without-losing-quality': { svg: pngToJpg, alt: 'Illustration of a landscape picture on a grey-and-white checkerboard transparent background turning, via a blue quality slider and an arrow, into the same picture on a solid white background with a green tick, and a magnifying glass over a few soft coloured pixels' },
   'how-to-write-a-meta-description': { svg: metaDescription, alt: 'Illustration of a browser window showing a search bar and three search results with blue title bars and grey snippet lines, an amber ruler measuring the width of the top result, red scissors at a dashed cut-off line and a magnifying glass' },
   'how-to-compress-images-for-a-website': { svg: compressImages, alt: 'Illustration of a browser window showing a landscape photo, a blue clamp squeezing a large landscape photo from both sides, a smaller finished photo with a green tick and a row of file icons getting smaller' },
   'what-is-a-unix-timestamp': { svg: unixTimestamp, alt: 'Illustration of a dark terminal window with coloured lines of code, a round wall clock, a red-topped calendar page with one day highlighted and a row of rolling counter wheels' },
@@ -1007,6 +1035,9 @@ const navyFig = `<svg viewBox="0 0 640 360" role="img" xmlns="http://www.w3.org/
 <text x="370" y="258">Hips (women only)</text><text x="370" y="278" font-size="13" font-weight="500" opacity=".75">widest part of the buttocks</text></svg>`;
 
 export const figures: Record<string, Record<string, { svg: string; caption: string; alt: string }>> = {
+  'how-to-convert-png-to-jpg-without-losing-quality': {
+    'What we measured: file size vs quality': { svg: barChart([{ label: 'PNG original', value: 456, text: '456' }, { label: 'JPG 100%', value: 338, text: '338' }, { label: 'JPG 92%', value: 77, text: '77' }, { label: 'JPG 85%', value: 55, text: '55' }, { label: 'JPG 75%', value: 40, text: '40' }, { label: 'JPG 60%', value: 30, text: '30' }], ' KB'), caption: 'File size of a 600 × 400 photo saved as PNG and as JPG at different quality settings, measured in Chrome. Most of the saving comes between 100% and 92%.', alt: 'Bar chart of file size: PNG original 456 KB, JPG at 100% quality 338 KB, 92% 77 KB, 85% 55 KB, 75% 40 KB and 60% 30 KB' },
+  },
   'how-to-write-a-meta-description': {
     'Why Google counts pixels, not characters': { svg: barChart([{ label: 'only i or l', value: 295, text: '295' }, { label: 'only spaces', value: 236, text: '236' }, { label: 'typical English', value: 148, text: '≈148' }, { label: 'only e, a or o', value: 118, text: '118' }, { label: 'only m', value: 78, text: '78' }, { label: 'only W', value: 69, text: '69' }], ' chars'), caption: 'How many characters fit in a 920 px snippet at 14 px Arial. Ordinary sentences average about 6.2 px a character, so roughly 148 fit.', alt: 'Bar chart of characters that fit in 920 pixels: 295 of i or l, 236 spaces, about 148 of typical English text, 118 of e, a or o, 78 of m and 69 of W' },
   },

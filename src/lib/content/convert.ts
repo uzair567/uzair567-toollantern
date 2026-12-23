@@ -215,6 +215,8 @@ export const unitTools: ToolContent[] = [
       { q: 'How many cm is a foot?', a: '12 inches × 2.54 = 30.48 cm.' },
       { q: 'How many cm is 2 inches?', a: '2 inches = 5.08 cm (2 × 2.54). Half an inch is 1.27 cm, a quarter inch is 0.635 cm and three quarters of an inch is 1.905 cm.' },
       { q: 'How do I convert 3 1/2 or 2 1/8 inches to cm?', a: 'Turn the fraction into a decimal first (divide the top by the bottom), add it to the whole inches, then multiply by 2.54. 3 1/2 in = 3.5 × 2.54 = 8.89 cm; 2 1/8 in = 2.125 × 2.54 = 5.40 cm; 5 1/2 in = 13.97 cm; 7 3/8 in = 18.73 cm. Half an inch on its own is 1.27 cm.' },
+      { q: 'How many cm is 3/8 inch, and other fractions of an inch?', a: '3/8 inch = 0.375 × 2.54 = 0.9525 cm, just under 1 cm (9.5 mm). The other eighths: 1/8 in = 0.3175 cm, 1/4 in = 0.635 cm, 1/2 in = 1.27 cm, 5/8 in = 1.5875 cm, 3/4 in = 1.905 cm and 7/8 in = 2.2225 cm. For a mixed number, add the whole inches first: 1 1/2 in (often typed “1 5 inch”, meaning 1.5) = 3.81 cm and 1 3/8 in = 3.49 cm.' },
+      { q: 'What is 24 × 36 inches in cm?', a: '24 × 2.54 = 60.96 and 36 × 2.54 = 91.44, so a 24 × 36 in poster is 60.96 × 91.44 cm — about 61 × 91 cm. Other common poster and print sizes: 18 × 24 in = 45.72 × 60.96 cm, 11 × 17 in = 27.94 × 43.18 cm and 27 × 40 in (a one-sheet film poster) = 68.58 × 101.6 cm. Convert each side separately and keep the order.' },
     ],
     related: ['cm-to-inches', 'length-converter', 'lbs-to-kg', 'flooring-calculator'],
   },
